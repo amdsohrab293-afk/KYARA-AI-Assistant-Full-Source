@@ -1,0 +1,14 @@
+{
+  "a2f497f05ea1": {
+    "id": "a2f497f05ea1",
+    "mistake": "kyara, yaad rakhna ki browser ke liye chrome use karna.",
+    "correct": "chrome",
+    "trigger": "browser",
+    "action": "pc_open_url",
+    "scope": "global",
+    "active": true,
+    "confirmed": true,
+    "created": 1795260416.3422842,
+    "updated": 1795260416.3422842
+  }
+}

@@ -1,0 +1,12 @@
+{
+ "tools": {},
+ "standing_approvals": {
+  "pc_whatsapp_save_contact": {
+   "approved": true,
+   "scope": "save_whatsapp_contact_only",
+   "granted_by": "user",
+   "note": "User explicitly authorized saving WhatsApp contacts without per-call confirmation; does not apply to sending messages or deleting contacts."
+  }
+ },
+ "updated": "2026-12-04T22:30:00"
+}

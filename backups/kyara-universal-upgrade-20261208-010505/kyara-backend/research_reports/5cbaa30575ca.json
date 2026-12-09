@@ -1,0 +1,30 @@
+{
+ "id": "5cbaa30575ca",
+ "question": "test question about topic",
+ "mode": "quick",
+ "ts": "2026-11-24T09:55:06",
+ "report": "Research could not produce a report: the model router returned no output. 1 sources were read; they are listed below without claims attached.",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Page uestio",
+   "domain": "example.org",
+   "url": "https://example.org/test-questio",
+   "published": "",
+   "verified": false
+  }
+ ],
+ "inaccessible": [],
+ "searches": 1,
+ "pages": 1,
+ "notes": [
+  {
+   "title": "Page uestio",
+   "url": "https://example.org/test-questio",
+   "domain": "example.org",
+   "excerpt": "Fact one about the topic. Fact one about the topic. Fact one about the topic. Fact one about the topic. Fact one about the topic. Fact one about the topic. Fact one about the topic. Fact one about the topic. Fact one about the topic. Fact one about the topic. Fact one about the topic. Fact one about the topic. Fact one about the topic. Fact one about the topic. Fact one about the topic. Fact one about the topic. Fact one about the topic. Fact one about the topic. Fact one about the topic. Fact one about the topic. Fact one about the topic. Fact one about the topic. Fact one about the topic. Fa",
+   "query": "test question about topic",
+   "verified": false
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "rules": [
+  {
+   "key": "mera-laptop-charger-table-par-hai",
+   "kind": "preference",
+   "value": "mera laptop charger table par hai",
+   "ts": "2026-11-28T01:52:49",
+   "hits": 0
+  },
+  {
+   "key": "default-song",
+   "kind": "default_song",
+   "value": "Barsaat",
+   "ts": "2026-12-06T01:50:48",
+   "hits": 0
+  }
+ ]
+}

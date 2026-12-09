@@ -1,0 +1,1545 @@
+from __future__ import annotations
+
+import asyncio
+import json
+import re
+import subprocess
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Callable
+
+from config import settings
+from approval import broker as approval_broker
+import execution
+import learning
+import ocr
+import policy
+import screen
+
+PC_SCRIPT = settings.workdir / ".opencode" / "skills" / "pc-control" / "scripts" / "pc.py"
+CLOUD_SCRIPT = settings.workdir / ".opencode" / "skills" / "cloud-drive" / "scripts" / "cloud.py"
+GMAIL_SCRIPT = settings.workdir / ".opencode" / "skills" / "gmail" / "scripts" / "gmail.py"
+TOOL_TIMEOUT = 30.0
+
+READ_ONLY_VERBS = {
+    "doctor",
+    "battery",
+    "volume",
+    "brightness",
+    "ip",
+    "apps",
+    "screenshot",
+    "clipboard",
+    "mic-test",
+    "speaker-test",
+}
+
+SIDE_EFFECT_VERBS = {
+    "app",
+    "web",
+    "youtube",
+    "keys",
+    "type",
+    "browser",
+    "yt",
+    "media",
+    "notify",
+    "say",
+}
+
+
+@dataclass
+class ToolSpec:
+    name: str
+    description: str
+    parameters: dict[str, Any]
+    handler: Callable[[dict[str, Any]], Any]
+    category: str = policy.SENSITIVE_SIDE_EFFECT
+    timeout: float = TOOL_TIMEOUT
+
+    @property
+    def argument_sensitive(self) -> bool:
+        """True when approval depends on the arguments, not only the tool."""
+        return self.name in policy.ARG_SENSITIVE
+
+    @property
+    def side_effecting(self) -> bool:
+        """True when this tool can require approval.
+
+        Argument-sensitive tools are included: a click on "Pay now" needs
+        approval even though the same tool on a plain button does not, so
+        advertising them as harmless would be misleading.
+        """
+        return policy.requires_approval(self.category) or self.argument_sensitive
+
+    def schema(self) -> dict[str, Any]:
+        return {
+            "type": "function",
+            "function": {
+                "name": self.name,
+                "description": self.description,
+                "parameters": self.parameters,
+            },
+        }
+
+
+@dataclass
+class ToolResult:
+    call_id: str
+    name: str
+    ok: bool
+    content: str
+    error: str = ""
+    status: str = ""
+    verified: str | None = None
+    duration_ms: int = 0
+    request_id: str = ""
+
+    def as_message(self) -> dict[str, Any]:
+        return {"role": "tool", "tool_call_id": self.call_id, "content": self.content}
+
+
+def _pc(verb: str, args: list[str]) -> dict[str, Any]:
+    if not PC_SCRIPT.is_file():
+        return {"ok": False, "error": f"pc-control script missing at {PC_SCRIPT}"}
+    command = [sys.executable, str(PC_SCRIPT), verb, *args, "--json"]
+    try:
+        completed = subprocess.run(
+            command,
+            capture_output=True,
+            text=True,
+            timeout=TOOL_TIMEOUT,
+            cwd=str(settings.workdir),
+        )
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "error": f"{verb} timed out after {TOOL_TIMEOUT}s"}
+    except OSError as exc:
+        return {"ok": False, "error": f"{verb} could not start: {type(exc).__name__}"}
+    stdout = (completed.stdout or "").strip()
+    if not stdout:
+        return {"ok": False, "error": f"{verb} produced no output (exit {completed.returncode})"}
+    try:
+        return json.loads(stdout)
+    except json.JSONDecodeError:
+        pass
+    for line in reversed(stdout.splitlines()):
+        candidate = line.strip()
+        if not candidate.startswith("{"):
+            continue
+        try:
+            return json.loads(candidate)
+        except json.JSONDecodeError:
+            continue
+    return {"ok": False, "error": f"{verb} returned non-json output"}
+
+
+def _cli(script: Path, verb: str, args: list[str]) -> dict[str, Any]:
+    """Run a skill CLI verb and return its parsed JSON result."""
+    if not script.is_file():
+        return {"ok": False, "error": f"skill script missing at {script}"}
+    command = [sys.executable, str(script), verb, *args, "--json"]
+    try:
+        completed = subprocess.run(
+            command,
+            capture_output=True,
+            text=True,
+            timeout=TOOL_TIMEOUT,
+            cwd=str(settings.workdir),
+        )
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "error": f"{verb} timed out after {TOOL_TIMEOUT}s"}
+    except OSError as exc:
+        return {"ok": False, "error": f"{verb} could not start: {type(exc).__name__}"}
+    stdout = (completed.stdout or "").strip()
+    if not stdout:
+        return {"ok": False, "error": f"{verb} produced no output (exit {completed.returncode})"}
+    try:
+        return json.loads(stdout)
+    except json.JSONDecodeError:
+        pass
+    for line in reversed(stdout.splitlines()):
+        candidate = line.strip()
+        if not candidate.startswith("{"):
+            continue
+        try:
+            return json.loads(candidate)
+        except json.JSONDecodeError:
+            continue
+    return {"ok": False, "error": f"{verb} returned non-json output"}
+
+
+def _str_list(values: Any) -> list[str]:
+    if not isinstance(values, list):
+        return []
+    return [str(item) for item in values]
+
+
+def _handle_pc(verb: str) -> Callable[[dict[str, Any]], Any]:
+    defaults = {"volume": ["get"], "brightness": ["get"], "media": ["play"]}
+    leading = {"open", "goto", "go", "visit", "launch"}
+
+    def handler(arguments: dict[str, Any]) -> Any:
+        if verb == "web":
+            url = str(arguments.get("url") or "").strip()
+            browser_name = str(arguments.get("browser") or "").strip()
+            if url:
+                return _browser_open(url, browser_name)
+            args = _str_list(arguments.get("args")) or []
+            if len(args) > 1 and args[0].strip().lower() in leading:
+                args = args[1:]
+            if browser_name and args:
+                return _browser_open(args[0], browser_name)
+            return _pc(verb, args)
+        args = _str_list(arguments.get("args")) or list(defaults.get(verb, []))
+        return _pc(verb, args)
+
+    return handler
+
+
+def _browser_open(url: str, browser_name: str = "") -> dict[str, Any]:
+    from adapters import browser as browser_adapter
+
+    target = (url or "").strip()
+    if not target:
+        return {"ok": False, "message": "no url given"}
+    if not target.lower().startswith(("http://", "https://", "about:")):
+        target = f"https://{target}"
+
+    chosen_browser = browser_name or "chrome"
+    from adapters import managed, tabs
+
+    name = browser_adapter.normalise(chosen_browser) or ""
+    if name in managed.PORTS:
+        result = tabs.navigate(name, target)
+        if not result.get("ok"):
+            return {**result, "verified": False, "navigation_verified": False}
+
+        port = int(result.get("port") or managed.PORTS.get(name) or 0)
+        pids = managed.owner_pids(port) if port else set()
+        focused = False
+        window_found = False
+        window_title = ""
+        window_matched = False
+        try:
+            w = browser_adapter.find_window(name, target, pids=pids, strict=True) if pids else None
+            if w is None:
+                w = browser_adapter.find_window(name, target, strict=True)
+            if w and w.get("hwnd"):
+                window_found = True
+                window_title = str(w.get("title") or "")
+                page_title = str(result.get("title") or "")
+                window_matched = browser_adapter.title_matches(window_title, page_title)
+                if window_matched:
+                    focused = browser_adapter.focus_window(w["hwnd"])
+        except Exception:
+            pass
+
+        label = result.get("label") or name
+        final_url = str(result.get("url") or target)
+        front = browser_adapter.foreground()
+        if window_matched:
+            msg = f"opened {final_url} in the Kyara-managed {label} session"
+            if focused:
+                msg += " and brought its window to front"
+            else:
+                msg += (
+                    f" but could not raise it above {front.get('title', '')[:40] or 'the current window'}"
+                )
+        else:
+            msg = (
+                f"navigated the Kyara-managed {label} session to {final_url}, "
+                "but no window showing that page could be confirmed on screen"
+            )
+        return {
+            **result,
+            "verified": bool(window_matched),
+            "navigation_verified": True,
+            "window_verified": bool(window_matched),
+            "focused": focused,
+            "window_found": window_found,
+            "foreground_hwnd": front.get("hwnd"),
+            "foreground_pid": front.get("pid"),
+            "foreground_title": front.get("title"),
+            "message": msg,
+        }
+    return browser_adapter.open_url(target, browser_name or None)
+
+
+def _youtube_media(action: str, value: float = 10, browser: str = "chrome") -> dict[str, Any]:
+    from adapters import youtube_media
+
+    verb = (action or "").strip().lower()
+    if verb in {"state", "status", "position"}:
+        return youtube_media.state(browser)
+    if verb in {"skip", "skip_ad", "skip_ads"}:
+        return youtube_media.skip_ad(browser=browser)
+    if verb in {"forward", "seek_forward", "ahead"}:
+        return youtube_media.seek(abs(value) or 10, browser)
+    if verb in {"back", "backward", "seek_back", "behind"}:
+        return youtube_media.seek(-(abs(value) or 10), browser)
+    if verb == "seek":
+        return youtube_media.seek(value, browser)
+    if verb in {"pause"}:
+        return youtube_media.pause(browser)
+    if verb in {"resume", "play"}:
+        return youtube_media.resume(browser)
+    if verb in {"mute"}:
+        return youtube_media.mute(browser)
+    if verb in {"unmute"}:
+        return youtube_media.unmute(browser)
+    if verb in {"volume", "set_volume"}:
+        return youtube_media.volume(int(value), browser)
+    return {"ok": False, "message": f"unknown media action {action!r}"}
+
+
+def _youtube_play_managed(query: str, browser: str = "chrome") -> dict[str, Any]:
+    """Play a video inside the Kyara-managed session so media control can reach it."""
+    import time
+
+    from adapters import managed as managed_adapter
+    from adapters import tabs, youtube_media
+
+    title = (query or "").strip()
+    if not title:
+        return {"ok": False, "message": "a song or video title is required"}
+    name = managed_adapter.browser_adapter.normalise(browser) or ""
+    if name not in managed_adapter.PORTS:
+        return {"ok": False, "message": f"unknown browser {browser!r}"}
+    if not managed_adapter._port_open(managed_adapter.PORTS[name]):
+        return {"ok": False, "message": f"no managed {name} session is running"}
+    try:
+        import apps_auto
+
+        video_id = str(apps_auto._resolve_video(title) or "")
+    except Exception as exc:
+        return {"ok": False, "message": f"could not resolve {title!r}: {exc}"}
+    if not video_id:
+        return {"ok": False, "message": f"no YouTube result found for {title!r}"}
+    url = f"https://www.youtube.com/watch?v={video_id}"
+    nav = tabs.navigate(name, url)
+    if not nav.get("ok"):
+        return {"ok": False, "message": str(nav.get("message") or "navigation failed")}
+    deadline = time.monotonic() + 20.0
+    last: dict[str, Any] = {}
+    while time.monotonic() < deadline:
+        last = youtube_media.state(name)
+        if last.get("ok"):
+            return {
+                "ok": True,
+                "message": f"playing {title}",
+                "query": title,
+                "video": video_id,
+                "url": url,
+                "browser": name,
+                "managed": True,
+                "verified": "player-state",
+                "state": last,
+            }
+        time.sleep(0.8)
+    return {
+        "ok": False,
+        "message": f"opened {url} but the player did not report a state",
+        "video": video_id,
+        "url": url,
+    }
+
+
+async def _learn(
+    action: str,
+    rule_id: str = "",
+    mistake: str = "",
+    correct: str = "",
+    trigger: str = "",
+    rule_action: str = "",
+) -> dict[str, Any]:
+    """Manage persistent correction rules."""
+    import learning
+
+    def _pick(hint: str) -> tuple[str, str]:
+        """Resolve a rule id from an explicit id, a text hint, or the only rule."""
+        hint = (hint or "").strip()
+        if not hint:
+            return "", "a rule_id or a hint is required"
+        if hint in learning.store._data:
+            return hint, ""
+        low = hint.lower()
+        hits = [
+            rid
+            for rid, rule in learning.store._data.items()
+            if low in f"{rule.get('trigger', '')} {rule.get('mistake', '')} {rule.get('correct', '')}".lower()
+        ]
+        if len(hits) == 1:
+            return hits[0], ""
+        if len(hits) > 1:
+            return "", f"{len(hits)} rules match {hint!r}; please name the rule id"
+        words = {w for w in re.findall(r"[a-z0-9]+", low) if len(w) > 2}
+        scored: list[tuple[int, str]] = []
+        for rid, rule in learning.store._data.items():
+            hay = set(
+                re.findall(
+                    r"[a-z0-9]+",
+                    f"{rule.get('trigger', '')} {rule.get('mistake', '')} {rule.get('correct', '')}".lower(),
+                )
+            )
+            score = len(words & hay)
+            if score:
+                scored.append((score, rid))
+        if scored:
+            scored.sort(reverse=True)
+            if len(scored) == 1 or scored[0][0] > scored[1][0]:
+                return scored[0][1], ""
+            return "", f"{len(scored)} rules match {hint!r}; please name the rule id"
+        if len(learning.store._data) == 1:
+            return next(iter(learning.store._data)), ""
+        if re.search(r"\b(?:is|this|ye|yahi|same)\s+rule\b", low):
+            newest = max(
+                learning.store._data.items(),
+                key=lambda kv: float(kv[1].get("updated") or kv[1].get("created") or 0),
+            )
+            return newest[0], ""
+        return "", f"no saved rule matches {hint!r}"
+
+    verb = (action or "").strip().lower()
+    if verb in ("list", "show", ""):
+        rules = await learning.store.all()
+        if not rules:
+            return {"ok": True, "message": "no saved correction rules", "rules": []}
+        lines = [
+            f"{r['id']}: {r.get('correct', '')[:80]}" + ("" if r.get("active", True) else " [disabled]")
+            for r in rules
+        ]
+        return {"ok": True, "message": "; ".join(lines), "rules": rules}
+    if verb == "active":
+        rules = await learning.store.active()
+        if not rules:
+            return {"ok": True, "message": "no active correction rules", "rules": []}
+        lines = [f"{r['id']}: {r.get('correct', '')[:80]}" for r in rules]
+        return {"ok": True, "message": "; ".join(lines), "rules": rules}
+    if verb == "add":
+        if not correct:
+            return {"ok": False, "message": "a correction needs the correct behaviour"}
+        if learning.is_temporary(mistake or correct):
+            return {
+                "ok": False,
+                "message": "that sounds temporary, so it was not saved as a permanent rule",
+                "saved": False,
+            }
+        return await learning.store.add(mistake, correct, trigger, action=rule_action)
+    if verb == "update":
+        rid, problem = _pick(rule_id)
+        if problem:
+            return {"ok": False, "message": problem}
+        fields: dict[str, Any] = {}
+        if mistake:
+            fields["mistake"] = mistake
+        if correct:
+            fields["correct"] = correct
+        if trigger:
+            fields["trigger"] = trigger
+        if not fields:
+            return {"ok": False, "message": "nothing to update"}
+        return await learning.store.update(rid, **fields)
+    if verb == "disable":
+        rid, problem = _pick(rule_id)
+        if problem:
+            return {"ok": False, "message": problem}
+        return await learning.store.disable(rid)
+    if verb == "enable":
+        rid, problem = _pick(rule_id)
+        if problem:
+            return {"ok": False, "message": problem}
+        return await learning.store.enable(rid)
+    if verb in ("delete", "forget"):
+        rid, problem = _pick(rule_id)
+        if problem:
+            return {"ok": False, "message": problem}
+        return await learning.store.delete(rid)
+    if verb == "match":
+        return await learning.store.match(mistake or correct)
+    return {"ok": False, "message": f"unknown learn action {action!r}"}
+
+
+def _browser_control(action: str, browser: str, target: str, engine: str = "google") -> dict[str, Any]:
+    from adapters import tabs
+
+    verb = (action or "").strip().lower()
+    if verb in {"status", "sessions"}:
+        from adapters import managed
+
+        return managed.status(browser)
+    if verb in {"tabs", "list", "list_tabs"}:
+        return tabs.list_tabs(browser)
+    if verb in {"read", "info", "title"}:
+        return tabs.read(browser, target or None)
+    if verb in {"navigate", "goto", "open"}:
+        if not target:
+            return {"ok": False, "message": "a url is required to navigate"}
+        return tabs.navigate(browser, target)
+    if verb in {"new_tab", "tab"}:
+        return tabs.new_tab(browser, target or "about:blank")
+    if verb in {"switch", "switch_tab", "activate"}:
+        if not target:
+            return {"ok": False, "message": "a tab index or title is required"}
+        return tabs.switch_tab(browser, target)
+    if verb in {"close", "close_tab"}:
+        return tabs.close_tab(browser, target or None)
+    if verb in {"next_tab", "tab_next"}:
+        return tabs.step_tab(browser, 1)
+    if verb in {"prev_tab", "previous_tab", "tab_prev"}:
+        return tabs.step_tab(browser, -1)
+    if verb in {"back"}:
+        return tabs.back(browser)
+    if verb in {"forward"}:
+        return tabs.forward(browser)
+    if verb in {"refresh", "reload"}:
+        return tabs.refresh(browser)
+    if verb in {"search"}:
+        if not target:
+            return {"ok": False, "message": "a search query is required"}
+        return tabs.search(browser, target, engine)
+    return {"ok": False, "message": f"unknown browser action {action!r}"}
+
+
+def _whatsapp(contact: str, message: str, send: bool) -> dict[str, Any]:
+    from adapters import whatsapp
+
+    ready = whatsapp.open_web()
+    if not ready.get("ok"):
+        return {"ok": False, "message": ready.get("message", "WhatsApp unavailable")}
+    picked = whatsapp.select_contact(contact)
+    if not picked.get("ok"):
+        return {"ok": False, "message": picked.get("message"), "contact": contact}
+    typed = whatsapp.compose(message)
+    if not typed.get("ok"):
+        return {"ok": False, "message": typed.get("message"), "contact": contact}
+    if not send:
+        return {
+            "ok": True,
+            "message": f"message typed for {picked.get('contact')} but not sent",
+            "contact": picked.get("contact"),
+            "sent": False,
+        }
+    delivered = whatsapp.send()
+    return {
+        "ok": bool(delivered.get("ok")),
+        "message": delivered.get("message"),
+        "contact": picked.get("contact"),
+        "sent": bool(delivered.get("ok")),
+    }
+
+
+def _uia_subprocess(payload: dict[str, Any], timeout: float = 75.0) -> dict[str, Any]:
+    """Run UI automation in a child process so a native crash cannot kill the server."""
+    script = str(Path(__file__).with_name("uia_run.py"))
+    try:
+        proc = subprocess.run(
+            [sys.executable, script, json.dumps(payload)],
+            capture_output=True,
+            timeout=timeout,
+        )
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "message": f"automation timed out after {timeout}s"}
+    except OSError as exc:
+        return {"ok": False, "message": f"could not start automation: {exc}"}
+    for line in reversed(proc.stdout.decode("utf-8", "replace").splitlines()):
+        line = line.strip()
+        if not line.startswith("{"):
+            continue
+        try:
+            return json.loads(line)
+        except json.JSONDecodeError:
+            continue
+    detail = proc.stderr.decode("utf-8", "replace").strip()[-200:]
+    return {"ok": False, "message": f"automation failed: {detail or 'no output'}"}
+
+
+def _auto(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
+    """Sync bridge: the executor runs handlers in a worker thread."""
+    import asyncio
+
+    import uia
+
+    def text(key: str, default: str = "") -> str:
+        value = arguments.get(key)
+        return default if value is None else str(value)
+
+    def number(key: str, default: float) -> float:
+        try:
+            return float(arguments.get(key, default))
+        except (TypeError, ValueError):
+            return default
+
+    def integer(key: str, default: int) -> int:
+        try:
+            return int(arguments.get(key, default))
+        except (TypeError, ValueError):
+            return default
+
+    verb_args = _str_list(arguments.get("args"))
+    target = verb_args[1] if len(verb_args) > 1 else (verb_args[0] if verb_args else "")
+
+    async def dispatch() -> dict[str, Any]:
+        if name == "pc_win_list":
+            return await uia.windows(integer("limit", 40))
+        if name == "pc_win_focus":
+            return _uia_subprocess({"action": "win_focus", "title": text("title"), "timeout": number("timeout", 8.0)})
+        if name == "pc_win_inspect":
+            return _uia_subprocess(
+                {
+                    "action": "win_controls",
+                    "title": text("title"),
+                    "depth": integer("depth", 3),
+                    "limit": integer("limit", 60),
+                }
+            )
+        if name == "pc_win_click":
+            return _uia_subprocess(
+                {"action": "win_click", "title": text("title"), "name": text("name"), "kind": text("kind")}
+            )
+        if name == "pc_win_locate":
+            return _uia_subprocess(
+                {
+                    "action": "win_locate",
+                    "title": text("title"),
+                    "name": text("name"),
+                    "kind": text("kind"),
+                    "limit": integer("limit", 20),
+                }
+            )
+        if name == "pc_screen_understand":
+            return await screen.understand(
+                text("title"),
+                depth=integer("depth", 3),
+                limit=integer("limit", 60),
+                with_ocr=bool(arguments.get("ocr")),
+            )
+        if name == "pc_ocr_status":
+            return ocr.status()
+        if name == "pc_win_type":
+            return _uia_subprocess(
+                {"action": "win_type", "title": text("title"), "text": text("text"), "name": text("name")}
+            )
+        if name == "pc_win_keys":
+            return _uia_subprocess({"action": "win_keys", "title": text("title"), "keys": text("keys")})
+        if name == "pc_win_read":
+            return _uia_subprocess(
+                {"action": "win_read", "title": text("title"), "limit": integer("limit", 40)}
+            )
+        if name == "pc_win_wait":
+            control = text("name") or None
+            return await uia.wait_for(text("title"), control, number("timeout", uia.DEFAULT_TIMEOUT))
+        if name == "pc_scroll":
+            return _uia_subprocess(
+                {
+                    "action": "scroll",
+                    "title": text("title"),
+                    "direction": text("direction", "down") or "down",
+                    "steps": integer("steps", 3),
+                    "delay": number("delay", 0.6),
+                },
+                timeout=45.0,
+            )
+        if name == "pc_explorer":
+            return await uia.explorer_open(target or "downloads")
+        if name == "pc_os_version":
+            return await uia.windows_version()
+        if name == "pc_youtube_play":
+            managed = await asyncio.to_thread(
+                _youtube_play_managed, text("query"), text("browser", "chrome") or "chrome"
+            )
+            if managed.get("ok"):
+                return managed
+            return _uia_subprocess(
+                {"action": "youtube_play", "query": text("query"), "browser": text("browser")},
+                timeout=75.0,
+            )
+        if name == "pc_open_url":
+            return await asyncio.to_thread(
+                _browser_open, text("url") or " ".join(arguments.get("args") or []), text("browser")
+            )
+        if name == "pc_youtube_media":
+            return await asyncio.to_thread(
+                _youtube_media, text("action"), number("value", 10), text("browser", "chrome") or "chrome"
+            )
+        if name == "pc_browser":
+            return await asyncio.to_thread(
+                _browser_control,
+                text("action"),
+                text("browser", "chrome") or "chrome",
+                text("target"),
+                text("engine", "google") or "google",
+            )
+        if name == "pc_whatsapp_compose":
+            return await asyncio.to_thread(
+                _whatsapp, text("contact"), text("message"), False
+            )
+        if name == "pc_whatsapp_send":
+            return await asyncio.to_thread(
+                _whatsapp, text("contact"), text("message"), True
+            )
+        if name == "pc_app_focus":
+            return _uia_subprocess({"action": "win_focus", "title": text("title"), "timeout": number("timeout", 8.0)})
+        if name == "pc_win_controls":
+            return _uia_subprocess(
+                {
+                    "action": "win_controls",
+                    "title": text("title"),
+                    "depth": integer("depth", 3),
+                    "limit": integer("limit", 60),
+                    "timeout": number("timeout", 8.0),
+                }
+            )
+        if name == "pc_task_run":
+            import tasks
+
+            return await tasks.run(arguments.get("tasks") or [])
+        if name == "pc_mouse":
+            return _uia_subprocess(
+                {
+                    "action": "mouse",
+                    "mouse": text("action"),
+                    "x": arguments.get("x"),
+                    "y": arguments.get("y"),
+                    "amount": integer("amount", 3),
+                    "to_x": arguments.get("to_x"),
+                    "to_y": arguments.get("to_y"),
+                    "window": text("window"),
+                    "expect_hwnd": arguments.get("expect_hwnd"),
+                    "expect_rect": arguments.get("expect_rect"),
+                    "tolerance": integer("tolerance", 8),
+                }
+            )
+        if name == "pc_window":
+            action = text("action")
+            if action == "active":
+                return _uia_subprocess({"action": "active_window"})
+            if action == "running":
+                from adapters import desktop
+
+                return await desktop.running(text("title"))
+            if action == "switch":
+                from adapters import desktop
+
+                return await desktop.switch_to(text("title"))
+            return _uia_subprocess(
+                {"action": "window_state", "title": text("title"), "state": action}
+            )
+        if name == "pc_explorer_nav":
+            from adapters import desktop
+
+            return await desktop.explorer(
+                text("action"), text("target"), number("timeout", desktop.DEFAULT_TIMEOUT)
+            )
+        if name == "pc_learn":
+            import learning
+
+            return await _learn(
+                text("action"),
+                text("rule_id"),
+                text("mistake"),
+                text("correct"),
+                text("trigger"),
+                text("rule_action"),
+            )
+        return {"ok": False, "message": f"unknown automation tool {name}"}
+
+    try:
+        return asyncio.run(dispatch())
+    except Exception as exc:
+        return {"ok": False, "message": f"{type(exc).__name__}: {exc}"}
+
+
+def _build() -> dict[str, ToolSpec]:
+    specs: dict[str, ToolSpec] = {}
+
+    def add(
+        name: str,
+        description: str,
+        verb: str,
+        properties: dict[str, Any] | None = None,
+        required: list[str] | None = None,
+    ) -> None:
+        specs[name] = ToolSpec(
+            name=name,
+            description=description,
+            parameters={
+                "type": "object",
+                "properties": (
+                    properties
+                    if properties is not None
+                    else {
+                        "args": {
+                            "type": "array",
+                            "items": {"type": "string"},
+                            "description": "Verb arguments, e.g. ['get'] or ['set', '50'].",
+                        }
+                    }
+                ),
+                "required": required or [],
+                "additionalProperties": False,
+            },
+            handler=_handle_pc(verb),
+            category=policy.classify(name, verb),
+        )
+
+    add("pc_doctor", "Report which PC control features work on this machine.", "doctor")
+    add("pc_battery", "Read battery level and charging state.", "battery")
+    add("pc_volume", "Read the current system volume level.", "volume")
+    add("pc_brightness", "Read the current display brightness.", "brightness")
+    add("pc_ip", "Read local and public IP addresses.", "ip")
+    add("pc_apps", "List installed applications that can be launched.", "apps")
+    add("pc_screenshot", "Capture a screenshot and return its file path.", "screenshot")
+    add("pc_clipboard", "Read the current clipboard text.", "clipboard")
+    add(
+        "pc_open_app",
+        "Open an installed application by name on this PC.",
+        "app",
+        {
+            "args": {
+                "type": "array",
+                "items": {"type": "string"},
+                "description": "Verb arguments, e.g. ['open', 'notepad'].",
+            }
+        },
+        ["args"],
+    )
+    add(
+        "pc_open_url",
+        "Open a website in a specific browser (chrome, edge or brave).",
+        "web",
+        {
+            "url": {"type": "string", "description": "URL to open."},
+            "browser": {
+                "type": "string",
+                "description": "Browser to use: chrome, edge or brave. Omit for the default browser.",
+            },
+            "args": {
+                "type": "array",
+                "items": {"type": "string"},
+                "description": "Legacy verb arguments, e.g. ['open', 'https://example.com'].",
+            },
+        },
+        [],
+    )
+    add(
+        "pc_youtube",
+        "Open YouTube or search YouTube for a query.",
+        "youtube",
+        {
+            "args": {
+                "type": "array",
+                "items": {"type": "string"},
+                "description": "Verb arguments, e.g. ['search', 'lofi beats'].",
+            }
+        },
+        ["args"],
+    )
+    add(
+        "pc_media",
+        "Control media playback: play, pause, next, previous.",
+        "media",
+        {
+            "args": {
+                "type": "array",
+                "items": {"type": "string"},
+                "description": "Verb arguments, e.g. ['play'] or ['next'].",
+            }
+        },
+        ["args"],
+    )
+    add(
+        "pc_notify",
+        "Show a desktop notification.",
+        "notify",
+        {
+            "args": {
+                "type": "array",
+                "items": {"type": "string"},
+                "description": "Verb arguments, e.g. ['Kyara', 'Task finished'].",
+            }
+        },
+        ["args"],
+    )
+    def add_cli(
+        name: str,
+        description: str,
+        script: Path,
+        verb: str,
+        side_effecting: bool,
+        properties: dict[str, Any] | None = None,
+        required: list[str] | None = None,
+    ) -> None:
+        specs[name] = ToolSpec(
+            name=name,
+            description=description,
+            parameters={
+                "type": "object",
+                "properties": properties or {},
+                "required": required or [],
+                "additionalProperties": False,
+            },
+            handler=lambda arguments: _cli(script, verb, _str_list(arguments.get("args"))),
+            category=policy.classify(name, verb),
+        )
+
+    args_schema = {
+        "args": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Verb arguments passed to the skill CLI.",
+        }
+    }
+
+    add_cli(
+        "cloud_status",
+        "Report cloud-drive readiness: rclone presence, configured remotes and auth state.",
+        CLOUD_SCRIPT,
+        "doctor",
+        False,
+    )
+    add_cli(
+        "cloud_ls",
+        "List files in a cloud-drive remote path.",
+        CLOUD_SCRIPT,
+        "files",
+        False,
+        args_schema,
+        ["args"],
+    )
+    add_cli(
+        "cloud_push",
+        "Upload a local file or folder to a cloud-drive remote.",
+        CLOUD_SCRIPT,
+        "files",
+        True,
+        args_schema,
+        ["args"],
+    )
+    add_cli(
+        "cloud_pull",
+        "Download a file or folder from a cloud-drive remote to local disk.",
+        CLOUD_SCRIPT,
+        "files",
+        True,
+        args_schema,
+        ["args"],
+    )
+    add_cli(
+        "cloud_sheets_export",
+        "Export a Google Sheet to a local file.",
+        CLOUD_SCRIPT,
+        "sheets",
+        True,
+        args_schema,
+        ["args"],
+    )
+    add_cli(
+        "cloud_sheets_upload",
+        "Upload a local file into a Google Sheet.",
+        CLOUD_SCRIPT,
+        "sheets",
+        True,
+        args_schema,
+        ["args"],
+    )
+    add_cli(
+        "cloud_sheets_list",
+        "List the worksheets inside a Google Sheet.",
+        CLOUD_SCRIPT,
+        "sheets",
+        False,
+        args_schema,
+        ["args"],
+    )
+    add_cli(
+        "gmail_list",
+        "List recent Gmail messages in the inbox.",
+        GMAIL_SCRIPT,
+        "messages",
+        False,
+        args_schema,
+        ["args"],
+    )
+    add_cli(
+        "gmail_search",
+        "Search Gmail with a query string.",
+        GMAIL_SCRIPT,
+        "messages",
+        False,
+        args_schema,
+        ["args"],
+    )
+    add_cli(
+        "gmail_read",
+        "Read a single Gmail message by id.",
+        GMAIL_SCRIPT,
+        "messages",
+        False,
+        args_schema,
+        ["args"],
+    )
+    add_cli(
+        "gmail_draft",
+        "Create a Gmail draft without sending it.",
+        GMAIL_SCRIPT,
+        "compose",
+        True,
+        args_schema,
+        ["args"],
+    )
+    add_cli(
+        "gmail_send",
+        "Send an email through Gmail.",
+        GMAIL_SCRIPT,
+        "compose",
+        True,
+        args_schema,
+        ["args"],
+    )
+    def add_auto(
+        name: str,
+        description: str,
+        side_effecting: bool,
+        properties: dict[str, Any] | None = None,
+        required: list[str] | None = None,
+        timeout: float | None = None,
+    ) -> None:
+        specs[name] = ToolSpec(
+            name=name,
+            description=description,
+            parameters={
+                "type": "object",
+                "properties": properties or {},
+                "required": required or [],
+                "additionalProperties": False,
+            },
+            handler=lambda arguments: _auto(name, arguments),
+            category=policy.classify(name),
+            **({"timeout": timeout} if timeout else {}),
+        )
+
+    str_prop = {"type": "string"}
+    add_auto("pc_win_list", "List visible top-level windows with titles and process ids.", False)
+    add_auto(
+        "pc_win_focus",
+        "Bring a window to the foreground by (partial) title.",
+        False,
+        {"title": {**str_prop, "description": "Part of the window title."}},
+        ["title"],
+    )
+    add_auto(
+        "pc_win_inspect",
+        "List named controls inside a window so they can be clicked or typed into.",
+        False,
+        {
+            "title": {**str_prop, "description": "Part of the window title."},
+            "depth": {"type": "integer", "description": "Tree depth, 1-6."},
+            "limit": {"type": "integer", "description": "Maximum controls to return."},
+        },
+        ["title"],
+    )
+    add_auto(
+        "pc_win_locate",
+        "Locate a control by name and return its screen rectangle and centre point.",
+        False,
+        {
+            "title": {**str_prop, "description": "Part of the window title."},
+            "name": {**str_prop, "description": "Control name or label to locate."},
+            "kind": {**str_prop, "description": "Optional control type filter, e.g. Button."},
+            "limit": {"type": "integer", "description": "Maximum matches to inspect."},
+        },
+        ["title", "name"],
+    )
+    add_auto(
+        "pc_screen_understand",
+        "Describe a window using UI Automation geometry, with optional local OCR.",
+        False,
+        {
+            "title": {**str_prop, "description": "Part of the window title."},
+            "depth": {"type": "integer", "description": "Tree depth, 1-6."},
+            "limit": {"type": "integer", "description": "Maximum controls to return."},
+            "ocr": {"type": "boolean", "description": "Also read visible text with local OCR."},
+        },
+        ["title"],
+    )
+    add_auto(
+        "pc_ocr_status",
+        "Report whether local OCR is available on this machine.",
+        False,
+        {},
+        [],
+    )
+    add_auto(
+        "pc_win_click",
+        "Click a named control inside a window.",
+        True,
+        {
+            "title": {**str_prop, "description": "Part of the window title."},
+            "name": {**str_prop, "description": "Control name or label to click."},
+            "kind": {**str_prop, "description": "Optional control type filter, e.g. Button."},
+        },
+        ["title", "name"],
+    )
+    add_auto(
+        "pc_win_type",
+        "Type text into a window, optionally into a named control.",
+        True,
+        {
+            "title": {**str_prop, "description": "Part of the window title."},
+            "text": {**str_prop, "description": "Text to type."},
+            "name": {**str_prop, "description": "Optional control to focus first."},
+        },
+        ["title", "text"],
+    )
+    add_auto(
+        "pc_win_keys",
+        "Send keyboard keys to a window, e.g. {Enter} or ^s. Defaults to the active window.",
+        True,
+        {
+            "title": {**str_prop, "description": "Part of the window title; omit for the active window."},
+            "keys": {**str_prop, "description": "Key sequence to send."},
+        },
+        ["keys"],
+    )
+    add_auto(
+        "pc_win_read",
+        "Read visible text from a window.",
+        False,
+        {
+            "title": {**str_prop, "description": "Part of the window title."},
+            "limit": {"type": "integer", "description": "Maximum text nodes."},
+        },
+        ["title"],
+    )
+    add_auto(
+        "pc_win_wait",
+        "Wait until a window, or a named control inside it, appears.",
+        False,
+        {
+            "title": {**str_prop, "description": "Part of the window title."},
+            "name": {**str_prop, "description": "Optional control name to wait for."},
+            "timeout": {"type": "number", "description": "Seconds to wait."},
+        },
+        ["title"],
+    )
+    add_auto(
+        "pc_explorer",
+        "Open a Windows folder such as Downloads, Documents or Desktop, or an absolute path.",
+        False,
+        {"args": {"type": "array", "items": {"type": "string"}, "description": "['open', 'downloads']"}},
+        ["args"],
+    )
+    add_auto("pc_os_version", "Report the Windows version and build.", False)
+    add_auto(
+        "pc_youtube_play",
+        "Search YouTube for a title and start playing the first matching result.",
+        False,
+        {
+            "query": {**str_prop, "description": "Song or video title to play."},
+            "browser": {
+                **str_prop,
+                "description": "Browser to use: chrome, edge or brave. Omit for the default browser.",
+            },
+        },
+        ["query"],
+        timeout=75.0,
+    )
+    add_auto(
+        "pc_youtube_media",
+        "Control the active YouTube player: state, skip_ad, forward, back, pause, resume, mute, unmute, volume.",
+        False,
+        {
+            "action": {
+                **str_prop,
+                "description": "state, skip_ad, forward, back, pause, resume, mute, unmute or volume.",
+            },
+            "value": {
+                "type": "number",
+                "description": "Seconds for forward/back, or percent for volume.",
+            },
+            "browser": {
+                **str_prop,
+                "description": "Browser whose managed session to control: chrome, edge or brave.",
+            },
+        },
+        ["action"],
+        timeout=45.0,
+    )
+    add_auto(
+        "pc_browser",
+        "Control browser tabs and navigation: status, tabs, read, navigate, new_tab, switch, close, back, forward, refresh, search.",
+        False,
+        {
+            "action": {
+                **str_prop,
+                "description": "status, tabs, read, navigate, new_tab, switch, close, back, forward, refresh or search.",
+            },
+            "browser": {
+                **str_prop,
+                "description": "Browser to control: chrome, edge or brave.",
+            },
+            "target": {
+                **str_prop,
+                "description": "URL, tab index or title, or search query, depending on the action.",
+            },
+            "engine": {
+                **str_prop,
+                "description": "Search engine for the search action: google, bing, duckduckgo or youtube.",
+            },
+        },
+        ["action"],
+        timeout=45.0,
+    )
+    add_auto(
+        "pc_youtube_search",
+        "Search YouTube and show the results page without starting playback.",
+        False,
+        {"query": {**str_prop, "description": "Search terms to look up."}},
+        ["query"],
+        timeout=45.0,
+    )
+    add_auto(
+        "pc_scroll",
+        "Scroll a window in small controlled steps so the user can inspect content.",
+        False,
+        {
+            "title": {**str_prop, "description": "Window title fragment to scroll."},
+            "direction": {**str_prop, "description": "down or up."},
+            "steps": {"type": "integer", "description": "Number of screen steps."},
+            "delay": {"type": "number", "description": "Seconds to pause between steps."},
+        },
+        ["title"],
+    )
+    add_auto(
+        "pc_whatsapp_compose",
+        "Open a WhatsApp chat and type a message without sending it.",
+        True,
+        {
+            "contact": {**str_prop, "description": "Contact name to open."},
+            "message": {**str_prop, "description": "Message text to type."},
+        },
+        ["contact", "message"],
+    )
+    add_auto(
+        "pc_whatsapp_send",
+        "Open a WhatsApp chat, type a message and send it.",
+        True,
+        {
+            "contact": {**str_prop, "description": "Contact name to open."},
+            "message": {**str_prop, "description": "Message text to send."},
+        },
+        ["contact", "message"],
+    )
+    add_auto(
+        "pc_task_run",
+        "Run several desktop tasks with dependencies, concurrency and serialized input.",
+        True,
+        {
+            "tasks": {
+                "type": "array",
+                "description": "Tasks with id, tool, arguments and optional depends_on.",
+                "items": {"type": "object"},
+            }
+        },
+        ["tasks"],
+    )
+    add_auto(
+        "pc_mouse",
+        "Move, click, double-click, right-click, scroll or drag the mouse.",
+        True,
+        {
+            "action": {
+                **str_prop,
+                "description": "move, click, double_click, right_click, scroll or drag.",
+            },
+            "x": {"type": "integer", "description": "Screen x coordinate."},
+            "y": {"type": "integer", "description": "Screen y coordinate."},
+            "amount": {"type": "integer", "description": "Scroll steps; negative scrolls up."},
+            "to_x": {"type": "integer", "description": "Drag destination x."},
+            "to_y": {"type": "integer", "description": "Drag destination y."},
+            "window": {
+                **str_prop,
+                "description": "Target window title fragment; when set the click is refused if the window moved, resized, closed or changed identity.",
+            },
+            "expect_hwnd": {
+                "type": "integer",
+                "description": "Expected window handle from an earlier locate; a mismatch aborts the click.",
+            },
+            "expect_rect": {
+                "type": "object",
+                "description": "Expected window rectangle from an earlier locate; drift beyond tolerance aborts the click.",
+            },
+            "tolerance": {
+                "type": "integer",
+                "description": "Allowed pixel drift before the target counts as stale (default 8).",
+            },
+        },
+        ["action"],
+    )
+    add_auto(
+        "pc_window",
+        "Report the active window, check whether an app is running, switch apps, or minimize, maximize, restore and close a window.",
+        True,
+        {
+            "action": {
+                **str_prop,
+                "description": "active, running, switch, minimize, maximize, restore or close.",
+            },
+            "title": {**str_prop, "description": "Window title fragment or application name."},
+            "timeout": {"type": "number", "description": "Seconds to wait for the window."},
+        },
+        ["action"],
+    )
+    add_auto(
+        "pc_explorer_nav",
+        "Navigate an open File Explorer window: open a path, select an item, or go back, forward and up.",
+        False,
+        {
+            "action": {**str_prop, "description": "open, select, back, forward or up."},
+            "target": {**str_prop, "description": "Path or item name."},
+            "timeout": {"type": "number", "description": "Seconds to wait for Explorer."},
+        },
+        ["action"],
+    )
+    add_auto(
+        "pc_learn",
+        "List, add, update, disable or delete persistent correction rules learned from the user.",
+        False,
+        {
+            "action": {
+                **str_prop,
+                "description": "list, active, add, update, enable, disable, delete or match.",
+            },
+            "rule_id": {**str_prop, "description": "Rule identifier, or a text hint to find it."},
+            "mistake": {**str_prop, "description": "What went wrong."},
+            "correct": {**str_prop, "description": "The behaviour to apply next time."},
+            "trigger": {**str_prop, "description": "When the rule should apply."},
+            "rule_action": {
+                **str_prop,
+                "description": "Tool the rule governs, for example pc_open_url.",
+            },
+        },
+        ["action"],
+    )
+    add_auto(
+        "pc_app_focus",
+        "Bring a running application window to the foreground by title.",
+        False,
+        {
+            "title": {**str_prop, "description": "Part of the window title."},
+            "timeout": {"type": "number", "description": "Seconds to wait."},
+        },
+        ["title"],
+    )
+    add_auto(
+        "pc_win_controls",
+        "Inspect the accessible controls of any window: buttons, fields, menus, lists.",
+        False,
+        {
+            "title": {**str_prop, "description": "Part of the window title."},
+            "depth": {"type": "integer", "description": "Tree depth to walk."},
+            "limit": {"type": "integer", "description": "Maximum controls to return."},
+            "timeout": {"type": "number", "description": "Seconds to wait."},
+        },
+        ["title"],
+    )
+    add_auto(
+        "pc_task_run",
+        "Run an ordered multi-application plan. Independent tasks run concurrently, "
+        "dependent ones in order, and input actions are serialized.",
+        False,
+        {
+            "tasks": {
+                "type": "array",
+                "description": "Ordered tasks: [{tool, arguments, depends_on}].",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "tool": {"type": "string"},
+                        "arguments": {"type": "object"},
+                        "depends_on": {"type": "array", "items": {"type": "integer"}},
+                    },
+                    "required": ["tool"],
+                    "additionalProperties": False,
+                },
+            }
+        },
+        ["tasks"],
+    )
+    return specs
+
+
+REGISTRY: dict[str, ToolSpec] = _build()
+
+
+def specs() -> list[dict[str, Any]]:
+    return [spec.schema() for spec in REGISTRY.values()]
+
+
+def names() -> list[str]:
+    return sorted(REGISTRY)
+
+
+def get(name: str) -> ToolSpec | None:
+    return REGISTRY.get(name)
+
+
+def _validate(spec: ToolSpec, arguments: dict[str, Any]) -> str:
+    schema = spec.parameters
+    properties = schema.get("properties") or {}
+    for key in schema.get("required") or []:
+        if key not in arguments:
+            return f"missing required argument {key!r}"
+    if schema.get("additionalProperties") is False:
+        for key in arguments:
+            if key not in properties:
+                return f"unexpected argument {key!r}"
+    for key, value in arguments.items():
+        rule = properties.get(key) or {}
+        expected = rule.get("type")
+        if expected == "array" and not isinstance(value, list):
+            return f"argument {key!r} must be an array"
+        if expected == "string" and not isinstance(value, str):
+            return f"argument {key!r} must be a string"
+        if expected == "array":
+            items = (rule.get("items") or {}).get("type")
+            if items == "string" and any(not isinstance(item, str) for item in value):
+                return f"argument {key!r} must contain only strings"
+    return ""
+
+
+def parse_arguments(raw: Any) -> tuple[dict[str, Any], str]:
+    if isinstance(raw, dict):
+        return raw, ""
+    if raw is None or raw == "":
+        return {}, ""
+    if not isinstance(raw, str):
+        return {}, "arguments must be a JSON object"
+    try:
+        parsed = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        return {}, f"invalid JSON arguments: {exc.msg}"
+    if not isinstance(parsed, dict):
+        return {}, "arguments must be a JSON object"
+    return parsed, ""
+
+
+async def execute(name: str, arguments: dict[str, Any], request_id: str | None = None) -> ToolResult:
+    spec = REGISTRY.get(name)
+    if spec is None:
+        return ToolResult("", name, False, json.dumps({"ok": False, "error": f"unknown tool {name!r}"}), "unknown tool")
+    problem = _validate(spec, arguments)
+    if problem:
+        return ToolResult("", name, False, json.dumps({"ok": False, "error": problem}), problem)
+    rule = learning.resolve(name, arguments)
+    if rule.get("conflict"):
+        message = str(rule.get("message") or "saved rules conflict")
+        return ToolResult(
+            "",
+            name,
+            False,
+            json.dumps({"ok": False, "error": message, "conflict": True}),
+            message,
+        )
+    arguments = rule.get("arguments") or arguments
+    applied_rules = [str(r.get("id") or "") for r in (rule.get("applied") or [])]
+    category = (
+        policy.classify(name, arguments=arguments)
+        if name in policy._ARG_SENSITIVE
+        else spec.category
+    )
+    if policy.requires_approval(category):
+        if not settings.tools_allow_side_effects:
+            message = f"{name} is {category} and side effects are disabled; it was not executed"
+            return ToolResult("", name, False, json.dumps({"ok": False, "error": message}), message)
+        token = await approval_broker.request(
+            name, arguments, f"{spec.description} ({policy.describe(category)})"
+        )
+        approved = await approval_broker.wait(token)
+        if not approved:
+            message = f"{name} was not approved; the action was cancelled"
+            return ToolResult(
+                "",
+                name,
+                False,
+                json.dumps({"ok": False, "error": message, "approval": "denied_or_timeout"}),
+                message,
+            )
+    def _summarise(out: Any) -> str:
+        text = ""
+        if isinstance(out, dict):
+            text = str(out.get("message") or out.get("error") or "")
+        else:
+            text = str(out)[:160]
+        if applied_rules:
+            text = f"{text} [rules: {','.join(applied_rules)}]"
+        return text
+
+    outcome, record = await execution.run(
+        name,
+        lambda: asyncio.to_thread(spec.handler, arguments),
+        request_id=request_id,
+        timeout=spec.timeout,
+        side_effecting=policy.requires_approval(category),
+        lock_key=f"tool:{name}" if policy.requires_approval(category) else None,
+        summarise=_summarise,
+    )
+    if record.status is execution.Status.UNCERTAIN:
+        message = record.error or f"{name} did not complete"
+        return ToolResult(
+            "",
+            name,
+            False,
+            json.dumps({"ok": False, "error": message, "status": "uncertain"}),
+            message,
+            status=record.status.value,
+            duration_ms=record.duration_ms,
+            request_id=record.request_id,
+        )
+    ok = bool(outcome.get("ok")) if isinstance(outcome, dict) else True
+    if applied_rules and isinstance(outcome, dict):
+        outcome = {**outcome, "rules_applied": applied_rules}
+    return ToolResult(
+        "",
+        name,
+        ok,
+        json.dumps(outcome, ensure_ascii=False, default=str),
+        status=record.status.value,
+        verified=record.verification,
+        duration_ms=record.duration_ms,
+        request_id=record.request_id,
+    )
+
+
+@dataclass
+class ExecutionState:
+    """Per-logical-request tool execution ledger.
+
+    Guarantees a side-effecting tool runs at most once per request even when a
+    provider fails mid-cycle and the next model replays the same tool call.
+    """
+
+    results: dict[str, ToolResult] = field(default_factory=dict)
+    executed: set[str] = field(default_factory=set)
+    _lock: asyncio.Lock = field(default_factory=asyncio.Lock)
+
+    def key(self, call_id: str, name: str, arguments: dict[str, Any]) -> str:
+        if call_id:
+            return call_id
+        return f"{name}:{json.dumps(arguments, sort_keys=True, default=str)}"
+
+    async def run(self, call_id: str, name: str, arguments: dict[str, Any]) -> ToolResult:
+        key = self.key(call_id, name, arguments)
+        async with self._lock:
+            cached = self.results.get(key)
+            if cached is not None:
+                return cached
+            if key in self.executed:
+                return ToolResult(call_id, name, False, json.dumps({"ok": False, "error": "already executed"}), "already executed")
+            self.executed.add(key)
+        result = await execute(name, arguments)
+        result.call_id = call_id or key
+        async with self._lock:
+            self.results[key] = result
+        return result

@@ -1,0 +1,208 @@
+"""Regression: explicit-instruction auto-send carve-out and WhatsApp compose gates.
+
+Mocked only: no real WhatsApp, network or broker is touched.
+"""
+from __future__ import annotations
+
+import asyncio
+import json
+import sys
+import types
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import policy  # noqa: E402
+import tools  # noqa: E402
+
+_CHECKS: list[tuple[bool, str, str]] = []
+
+
+def check(name: str, ok: bool, detail: str = "") -> None:
+    _CHECKS.append((bool(ok), name, str(detail)[:160]))
+    print(("PASS" if ok else "FAIL"), name, detail)
+
+
+# ---------------------------------------------------------------- intent ---
+def test_intent() -> None:
+    cases_true = [
+        "send hello to Panoti on whatsapp",
+        "whatsapp kholo, amit ko search karo, likho ki main aaj late aaunga, aur bhej do",
+        "Panoti ko message bhejo",
+        "amit ko send kar do ki meeting hai",
+        "forward this video to Papa",
+        "whatsapp par bhej do",
+    ]
+    cases_false = [
+        "",
+        "what is photosynthesis",
+        "likho ki hello, par bhejo mat",
+        "whatsapp mein message mat bhejo",
+        "bhejo mat abhi",
+        "don't send anything to anyone",
+        "draft a message to Panoti saying hi",
+    ]
+    for text in cases_true:
+        policy.note_user_instruction(text)
+        check(f"intent true: {text[:40]}", policy.has_explicit_send_intent())
+    for text in cases_false:
+        policy.note_user_instruction(text)
+        check(f"intent false: {text[:40]}", not policy.has_explicit_send_intent())
+    policy._INSTRUCTION["ts"] = 0.0
+    check("intent expires with stale context", not policy.has_explicit_send_intent())
+    policy.note_user_instruction("bhej do")
+
+
+# ------------------------------------------------------------------- gate ---
+class _StubBroker:
+    def __init__(self) -> None:
+        self.requested: list[str] = []
+
+    async def request(self, name, arguments, description=""):
+        self.requested.append(name)
+        return "tok"
+
+    async def wait(self, token):
+        return self.approve
+
+
+async def test_gate() -> None:
+    broker = _StubBroker()
+    broker.approve = True
+    calls: list[dict] = []
+
+    def fake_uia(payload: dict, timeout: float = 75.0):
+        calls.append(payload)
+        return {"ok": True, "sent": True, "sent_verified": True, "message": "sent"}
+
+    from config import settings as cfg
+
+    fake_settings = types.SimpleNamespace(**vars(cfg))
+    fake_settings.tools_allow_side_effects = True
+
+    with patch.object(tools, "_uia_subprocess", fake_uia), \
+         patch.object(tools.approval_broker, "request", broker.request), \
+         patch.object(tools.approval_broker, "wait", broker.wait), \
+         patch.object(tools, "settings", fake_settings):
+        tools._SEND_LEDGER.clear()
+
+        policy.note_user_instruction("whatsapp pe amit ko bhej do ki hello")
+        r1 = await tools.execute("pc_whatsapp_send", {"contact": "Amit", "message": "hello"})
+        check("explicit instruction sends without approval card", not broker.requested and len(calls) == 1, f"requested={broker.requested}")
+
+        r2 = await tools.execute("pc_whatsapp_send", {"contact": "Amit", "message": "hello"})
+        check("duplicate identical send is blocked", len(calls) == 1 and r2.ok, f"calls={len(calls)}")
+        check("duplicate flagged already_sent", '"already_sent": true' in r2.content)
+
+        broker.requested.clear()
+        policy.note_user_instruction("likho ki hello, par bhejo mat")
+        r3 = await tools.execute("pc_whatsapp_send", {"contact": "B", "message": "yo"})
+        check("negated instruction still parks for approval", len(broker.requested) == 1, str(broker.requested))
+
+        broker.requested.clear()
+        policy.note_user_instruction("draft a message to Panoti")
+        calls.clear()
+        r3c = await tools.execute("pc_whatsapp_compose", {"contact": "P", "message": "x"})
+        check("compose dispatches draft-only (send=False in payload)", r3c.ok and calls and calls[-1].get("send") is False, str(calls[-1])[:90] if calls else "no call")
+        check("compose attempt did not send", all(p.get("send") is False for p in calls))
+
+        broker.requested.clear()
+        policy.note_user_instruction("bhej do")
+        await tools.execute("pc_whatsapp_menu", {"contact": "P"})
+        check("carve-out is send-tool only (menu still parks)", len(broker.requested) == 1)
+
+        broker.requested.clear()
+        broker.approve = False
+        r4 = await tools.execute("pc_system", {"action": "shutdown"})
+        check("other sensitive tools still require approval", len(broker.requested) == 1 and not r4.ok)
+        broker.approve = True
+
+
+# ------------------------------------------------------------ apps_auto ---
+def _fake_uia_module(flow: dict) -> types.SimpleNamespace:
+    calls: list[str] = []
+
+    async def click(title, name, kind=None, timeout=6.0):
+        calls.append(f"click:{name}")
+        return {"ok": True, "message": "clicked"}
+
+    async def type_text(title, value, timeout=6.0):
+        calls.append(f"type:{value}")
+        return {"ok": True, "message": "typed"}
+
+    async def keys(title, value, timeout=6.0):
+        calls.append(f"keys:{value}")
+        return {"ok": True, "message": "key"}
+
+    async def locate(title, name, kind=None, timeout=6.0, limit=20):
+        calls.append(f"locate:{name}")
+        if flow.get("header_missing"):
+            if not flow.get("_row_done"):
+                flow["_row_done"] = True
+                return {"matches": [{"located": True, "name": name, "type": "DataItem", "rect": {"center_x": 100, "center_y": 60}}]}
+            return {"matches": []}
+        hits = flow.get("header_hits", [{"located": True, "name": name, "type": "DataItem", "rect": {"center_x": 100, "center_y": 60}}])
+        return {"matches": hits}
+
+    async def read(title, limit=40, timeout=6.0):
+        calls.append("read")
+        if flow.get("read_text") is None:
+            return {"text": []}
+        return {"text": flow["read_text"]}
+
+    async def focus(title, timeout=6.0):
+        return {"ok": True, "message": "focused"}
+
+    async def window_rect(title, timeout=6.0):
+        return {"left": 0, "top": 0, "right": 1382, "bottom": 744}
+
+    return types.SimpleNamespace(click=click, type_text=type_text, keys=keys, locate=locate, read=read, focus=focus, window_rect=window_rect), calls
+
+
+async def test_compose_gates() -> None:
+    import apps_auto
+
+    async def found(title, timeout):
+        return {"title": "WhatsApp"}
+
+    with patch.object(apps_auto, "_find_window", found), \
+         patch.object(apps_auto, "_nudge_accessibility", _async_true):
+        good, _ = _fake_uia_module({"read_text": ["Panoti", "hello world"]})
+        with patch.object(apps_auto, "uia", good):
+            out = await apps_auto.whatsapp_compose("Panoti", "hello world", send=True)
+            check("verified compose sends", out.get("ok") and out.get("sent") is True and out.get("sent_verified") is True, out.get("message", ""))
+
+        missing, calls_missing = _fake_uia_module({"header_missing": True})
+        with patch.object(apps_auto, "uia", missing):
+            out = await apps_auto.whatsapp_compose("Panoti", "hello world", send=True)
+            check("unverified chat header aborts before typing", not out.get("ok") and out.get("step") == "chat_header_verify", out.get("message", ""))
+            check("nothing typed when header unverified", not any(c.startswith("type:hello") for c in calls_missing))
+
+        bad, calls_bad = _fake_uia_module({"read_text": ["unrelated screen content"]})
+        with patch.object(apps_auto, "uia", bad):
+            out = await apps_auto.whatsapp_compose("Panoti", "hello world", send=True)
+            check("unverified composer text never sends", not out.get("ok") and out.get("step") == "compose_verify", out.get("message", ""))
+            check("no Enter pressed when text unverified", not any(c.startswith("keys:{Enter}") for c in calls_bad))
+
+        draft, _ = _fake_uia_module({"read_text": ["Panoti", "hello world"]})
+        with patch.object(apps_auto, "uia", draft):
+            out = await apps_auto.whatsapp_compose("Panoti", "hello world", send=False)
+            check("draft mode types but never sends", out.get("ok") and out.get("sent") is False)
+
+
+async def _async_true(window_title: str, timeout: float = 8.0) -> bool:
+    return True
+
+
+def main() -> int:
+    test_intent()
+    asyncio.run(test_gate())
+    asyncio.run(test_compose_gates())
+    failed = [c for c in _CHECKS if not c[0]]
+    print(f"\n{len(_CHECKS) - len(failed)}/{len(_CHECKS)} auto-send checks passed")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

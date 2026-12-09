@@ -1,0 +1,336 @@
+{
+  "sessions": {
+    "np_trace": {
+      "task_id": "a76d8c74336e",
+      "user_request": "Open Notepad, type KYARA_DISK_VERIFY_2026, save it to C:\\Users\\HP\\.gemini\\antigravity\\brain\\e0c4e57e-654d-405e-a36c-22feff525409\\scratch\\notepad_live2.txt, and read the file back to verify.",
+      "objective": "Open Notepad, type KYARA_DISK_VERIFY_2026, save it to C:\\Users\\HP\\.gemini\\antigravity\\brain\\e0c4e57e-654d-405e-a36c-22feff525409\\scratch\\notepad_live2.txt, and read the file back to verify.",
+      "status": "checkpointed",
+      "phase": "acting",
+      "completed_steps": [
+        "pc_open_app: {\"ok\": true, \"message\": \"notepad already running (pid 1844) but no window could be identified\", \"app\": \"notepad\", \"pid\":",
+        "pc_win_list: {\"ok\": true, \"message\": \"5 windows\", \"windows\": [{\"title\": \"Activate Windows.Go to Settings to activate Windows.\", \"type",
+        "pc_open_app: {\"ok\": true, \"message\": \"notepad.exe already running (pid 1844) but no window could be identified\", \"app\": \"notepad.exe\"",
+        "pc_win_keys: {\"ok\": true, \"message\": \"sent ^{Esc}\", \"_timing\": {\"worker_ms\": 2252}}",
+        "pc_open_app: {\"ok\": true, \"message\": \"notepad already running (pid 1844) but no window could be identified\", \"app\": \"notepad\", \"pid\":",
+        "pc_win_keys: {\"ok\": true, \"message\": \"sent ^{Esc}#r\", \"_timing\": {\"worker_ms\": 1387}}",
+        "pc_win_keys: {\"ok\": true, \"message\": \"sent notepad{Enter}\", \"_timing\": {\"worker_ms\": 1344}}",
+        "pc_screen_vision: {\"ok\": true, \"status\": \"completed\", \"message\": \"1 located controls, 0 ocr words\", \"window\": \"Kyara AI Assistant Projec..",
+        "pc_win_keys: {\"ok\": true, \"message\": \"sent #{r}\", \"_timing\": {\"worker_ms\": 1482}}",
+        "pc_win_list: {\"ok\": true, \"message\": \"5 windows\", \"windows\": [{\"title\": \"Activate Windows.Go to Settings to activate Windows.\", \"type"
+      ],
+      "pending_steps": [
+        "no progress after repeated or failing tool calls (limit reached)"
+      ],
+      "verified_outcomes": [],
+      "unverified_outcomes": [
+        "pc_open_app: {\"ok\": true, \"message\": \"notepad already running (pid 1844) but no window could be identified\", \"app\": \"notepad\", \"pid\":",
+        "pc_open_app: {\"ok\": true, \"message\": \"notepad.exe already running (pid 1844) but no window could be identified\", \"app\": \"notepad.exe\"",
+        "pc_win_keys: {\"ok\": true, \"message\": \"sent ^{Esc}\", \"_timing\": {\"worker_ms\": 2252}}",
+        "pc_open_app: {\"ok\": true, \"message\": \"notepad already running (pid 1844) but no window could be identified\", \"app\": \"notepad\", \"pid\":",
+        "pc_win_keys: {\"ok\": true, \"message\": \"sent ^{Esc}#r\", \"_timing\": {\"worker_ms\": 1387}}",
+        "pc_win_keys: {\"ok\": true, \"message\": \"sent notepad{Enter}\", \"_timing\": {\"worker_ms\": 1344}}",
+        "pc_win_keys: {\"ok\": true, \"message\": \"sent #{r}\", \"_timing\": {\"worker_ms\": 1482}}"
+      ],
+      "screen_context": "{\"ok\": true, \"status\": \"completed\", \"message\": \"1 located controls, 0 ocr words\", \"window\": \"Kyara AI Assistant Projec...\", \"window_rect\": {\"left\": -8, \"top\": -",
+      "tool_history": [
+        {
+          "tool": "pc_open_app",
+          "ok": true,
+          "summary": "{\"ok\": true, \"message\": \"notepad already running (pid 1844) but no window could be identified\", \"app\": \"notepad\", \"pid\": 1844, \"verified\": false, \"activated\": f"
+        },
+        {
+          "tool": "pc_win_focus",
+          "ok": false,
+          "summary": "{\"ok\": false, \"message\": \"no window matching 'Notepad' within 8.0s\", \"_timing\": {\"worker_ms\": 10352}}"
+        },
+        {
+          "tool": "pc_win_list",
+          "ok": true,
+          "summary": "{\"ok\": true, \"message\": \"5 windows\", \"windows\": [{\"title\": \"Activate Windows.Go to Settings to activate Windows.\", \"type\": \"PaneControl\", \"handle\": 197462, \"pid"
+        },
+        {
+          "tool": "pc_open_app",
+          "ok": true,
+          "summary": "{\"ok\": true, \"message\": \"notepad.exe already running (pid 1844) but no window could be identified\", \"app\": \"notepad.exe\", \"pid\": 1844, \"verified\": false, \"activ"
+        },
+        {
+          "tool": "pc_app_focus",
+          "ok": false,
+          "summary": "{\"ok\": false, \"message\": \"no window matching 'Notepad' within 10.0s\", \"_timing\": {\"worker_ms\": 11440}}"
+        },
+        {
+          "tool": "pc_task_run",
+          "ok": false,
+          "summary": "{\"ok\": false, \"message\": \"1 done, 1 failed, 0 skipped\", \"partial\": true, \"sensitive_tools\": [], \"tasks\": [{\"index\": 0, \"tool\": \"pc_open_app\", \"status\": \"done\", "
+        },
+        {
+          "tool": "pc_win_keys",
+          "ok": true,
+          "summary": "{\"ok\": true, \"message\": \"sent ^{Esc}\", \"_timing\": {\"worker_ms\": 2252}}"
+        },
+        {
+          "tool": "pc_open_app",
+          "ok": true,
+          "summary": "{\"ok\": true, \"message\": \"notepad already running (pid 1844) but no window could be identified\", \"app\": \"notepad\", \"pid\": 1844, \"verified\": false, \"activated\": f"
+        },
+        {
+          "tool": "pc_open_url",
+          "ok": false,
+          "summary": "{\"ok\": false, \"browser\": \"chrome\", \"label\": \"Chrome\", \"port\": 9222, \"attached\": true, \"managed\": true, \"owner\": \"kyara-managed\", \"profile\": \"C:\\\\Users\\\\HP\\\\AppD"
+        },
+        {
+          "tool": "pc_win_keys",
+          "ok": true,
+          "summary": "{\"ok\": true, \"message\": \"sent ^{Esc}#r\", \"_timing\": {\"worker_ms\": 1387}}"
+        },
+        {
+          "tool": "pc_win_keys",
+          "ok": true,
+          "summary": "{\"ok\": true, \"message\": \"sent notepad{Enter}\", \"_timing\": {\"worker_ms\": 1344}}"
+        },
+        {
+          "tool": "pc_win_wait",
+          "ok": false,
+          "summary": "{\"ok\": false, \"message\": \"window 'Notepad' did not appear within 5.0s\", \"_timing\": {\"worker_ms\": 5756}}"
+        },
+        {
+          "tool": "pc_screen_vision",
+          "ok": true,
+          "summary": "{\"ok\": true, \"status\": \"completed\", \"message\": \"1 located controls, 0 ocr words\", \"window\": \"Kyara AI Assistant Projec...\", \"window_rect\": {\"left\": -8, \"top\": -"
+        },
+        {
+          "tool": "pc_win_keys",
+          "ok": true,
+          "summary": "{\"ok\": true, \"message\": \"sent #{r}\", \"_timing\": {\"worker_ms\": 1482}}"
+        },
+        {
+          "tool": "pc_win_list",
+          "ok": true,
+          "summary": "{\"ok\": true, \"message\": \"5 windows\", \"windows\": [{\"title\": \"Activate Windows.Go to Settings to activate Windows.\", \"type\": \"PaneControl\", \"handle\": 197462, \"pid"
+        }
+      ],
+      "failures": [
+        {
+          "tool": "pc_win_focus",
+          "error": "{\"ok\": false, \"message\": \"no window matching 'Notepad' within 8.0s\", \"_timing\": {\"worker_ms\": 10352}}"
+        },
+        {
+          "tool": "pc_app_focus",
+          "error": "{\"ok\": false, \"message\": \"no window matching 'Notepad' within 10.0s\", \"_timing\": {\"worker_ms\": 11440}}"
+        },
+        {
+          "tool": "pc_task_run",
+          "error": "{\"ok\": false, \"message\": \"1 done, 1 failed, 0 skipped\", \"partial\": true, \"sensitive_tools\": [], \"tasks\": [{\"index\": 0, \"tool\": \"pc_open_app\", \"status\": \"done\", "
+        },
+        {
+          "tool": "pc_open_url",
+          "error": "{\"ok\": false, \"browser\": \"chrome\", \"label\": \"Chrome\", \"port\": 9222, \"attached\": true, \"managed\": true, \"owner\": \"kyara-managed\", \"profile\": \"C:\\\\Users\\\\HP\\\\AppD"
+        },
+        {
+          "tool": "pc_win_wait",
+          "error": "{\"ok\": false, \"message\": \"window 'Notepad' did not appear within 5.0s\", \"_timing\": {\"worker_ms\": 5756}}"
+        }
+      ],
+      "uncertain_actions": [],
+      "completed_side_effect_sigs": [
+        "pc_win_keys:{\"keys\": \"#{r}\"}",
+        "pc_win_keys:{\"keys\": \"^{Esc}\"}",
+        "pc_win_keys:{\"keys\": \"^{Esc}#r\"}",
+        "pc_win_keys:{\"keys\": \"notepad{Enter}\"}"
+      ],
+      "approval_state": {
+        "denied": []
+      },
+      "protected_values": {
+        "numbers": [],
+        "names": []
+      },
+      "budget": {
+        "complexity": "complex",
+        "initial_rounds": 30,
+        "current_budget": 30,
+        "hard_rounds": 36,
+        "rounds_used": 17,
+        "remaining_rounds": 13,
+        "tool_calls": 15,
+        "tool_budget": 60,
+        "elapsed_s": 306.0,
+        "time_budget_s": 360,
+        "window_index": 1,
+        "max_windows": 2,
+        "provider_errors": 0
+      },
+      "session": "np_trace",
+      "updated_at": "2026-12-06T12:07:00Z"
+    },
+    "np_trace2": {
+      "task_id": "78972beced3f",
+      "user_request": "Open Notepad, type KYARA_DISK_VERIFY_2026, save it to C:\\Users\\HP\\.gemini\\antigravity\\brain\\e0c4e57e-654d-405e-a36c-22feff525409\\scratch\\notepad_live2.txt, and read the file back to verify.",
+      "objective": "Open Notepad, type KYARA_DISK_VERIFY_2026, save it to C:\\Users\\HP\\.gemini\\antigravity\\brain\\e0c4e57e-654d-405e-a36c-22feff525409\\scratch\\notepad_live2.txt, and read the file back to verify.",
+      "status": "checkpointed",
+      "phase": "observing",
+      "completed_steps": [
+        "pc_open_app: {\"ok\": true, \"message\": \"opened notepad (pid 18944) via shortcut but no window could be identified\", \"app\": \"notepad\", \"",
+        "pc_file_mkdir: {\"ok\": true, \"path\": \"C:\\\\Users\\\\HP\\\\.gemini\\\\antigravity\\\\brain\\\\e0c4e57e-654d-405e-a36c-22feff525409\\\\scratch\", \"messa",
+        "pc_win_list: {\"ok\": true, \"message\": \"5 windows\", \"windows\": [{\"title\": \"Activate Windows.Go to Settings to activate Windows.\", \"type",
+        "pc_open_app: {\"ok\": true, \"message\": \"notepad already running (pid 18944) but no window could be identified\", \"app\": \"notepad\", \"pid\"",
+        "pc_win_list: {\"ok\": true, \"message\": \"5 windows\", \"windows\": [{\"title\": \"Activate Windows.Go to Settings to activate Windows.\", \"type",
+        "pc_screen_vision: {\"ok\": true, \"status\": \"completed\", \"message\": \"1 located controls, 0 ocr words\", \"window\": \"Kyara AI Assistant Projec.."
+      ],
+      "pending_steps": [
+        "no progress after repeated or failing tool calls (limit reached)"
+      ],
+      "verified_outcomes": [],
+      "unverified_outcomes": [
+        "pc_open_app: {\"ok\": true, \"message\": \"opened notepad (pid 18944) via shortcut but no window could be identified\", \"app\": \"notepad\", \"",
+        "pc_file_mkdir: {\"ok\": true, \"path\": \"C:\\\\Users\\\\HP\\\\.gemini\\\\antigravity\\\\brain\\\\e0c4e57e-654d-405e-a36c-22feff525409\\\\scratch\", \"messa",
+        "pc_open_app: {\"ok\": true, \"message\": \"notepad already running (pid 18944) but no window could be identified\", \"app\": \"notepad\", \"pid\""
+      ],
+      "screen_context": "{\"ok\": true, \"status\": \"completed\", \"message\": \"1 located controls, 0 ocr words\", \"window\": \"Kyara AI Assistant Projec...\", \"window_rect\": {\"left\": -8, \"top\": -",
+      "tool_history": [
+        {
+          "tool": "pc_open_app",
+          "ok": true,
+          "summary": "{\"ok\": true, \"message\": \"opened notepad (pid 18944) via shortcut but no window could be identified\", \"app\": \"notepad\", \"pid\": 18944, \"source\": \"shortcut\", \"targ"
+        },
+        {
+          "tool": "pc_file_mkdir",
+          "ok": true,
+          "summary": "{\"ok\": true, \"path\": \"C:\\\\Users\\\\HP\\\\.gemini\\\\antigravity\\\\brain\\\\<redacted>\\\\scratch\", \"message\": \"folder ready\"}"
+        },
+        {
+          "tool": "pc_win_list",
+          "ok": true,
+          "summary": "{\"ok\": true, \"message\": \"5 windows\", \"windows\": [{\"title\": \"Activate Windows.Go to Settings to activate Windows.\", \"type\": \"PaneControl\", \"handle\": 197462, \"pid"
+        },
+        {
+          "tool": "pc_win_wait",
+          "ok": false,
+          "summary": "{\"ok\": false, \"message\": \"window 'Notepad' did not appear within 15.0s\", \"_timing\": {\"worker_ms\": 16089}}"
+        },
+        {
+          "tool": "pc_open_app",
+          "ok": true,
+          "summary": "{\"ok\": true, \"message\": \"notepad already running (pid 18944) but no window could be identified\", \"app\": \"notepad\", \"pid\": 18944, \"verified\": false, \"activated\":"
+        },
+        {
+          "tool": "pc_win_list",
+          "ok": true,
+          "summary": "{\"ok\": true, \"message\": \"5 windows\", \"windows\": [{\"title\": \"Activate Windows.Go to Settings to activate Windows.\", \"type\": \"PaneControl\", \"handle\": 197462, \"pid"
+        },
+        {
+          "tool": "pc_app_focus",
+          "ok": false,
+          "summary": "{\"ok\": false, \"message\": \"no window matching 'Notepad' within 10.0s\", \"_timing\": {\"worker_ms\": 11088}}"
+        },
+        {
+          "tool": "pc_screen_vision",
+          "ok": true,
+          "summary": "{\"ok\": true, \"status\": \"completed\", \"message\": \"1 located controls, 0 ocr words\", \"window\": \"Kyara AI Assistant Projec...\", \"window_rect\": {\"left\": -8, \"top\": -"
+        }
+      ],
+      "failures": [
+        {
+          "tool": "pc_win_wait",
+          "error": "{\"ok\": false, \"message\": \"window 'Notepad' did not appear within 15.0s\", \"_timing\": {\"worker_ms\": 16089}}"
+        },
+        {
+          "tool": "pc_app_focus",
+          "error": "{\"ok\": false, \"message\": \"no window matching 'Notepad' within 10.0s\", \"_timing\": {\"worker_ms\": 11088}}"
+        }
+      ],
+      "uncertain_actions": [],
+      "completed_side_effect_sigs": [],
+      "approval_state": {
+        "denied": []
+      },
+      "protected_values": {
+        "numbers": [],
+        "names": []
+      },
+      "budget": {
+        "complexity": "complex",
+        "initial_rounds": 30,
+        "current_budget": 30,
+        "hard_rounds": 36,
+        "rounds_used": 7,
+        "remaining_rounds": 23,
+        "tool_calls": 8,
+        "tool_budget": 60,
+        "elapsed_s": 134.2,
+        "time_budget_s": 360,
+        "window_index": 1,
+        "max_windows": 2,
+        "provider_errors": 0
+      },
+      "session": "np_trace2",
+      "updated_at": "2026-12-06T12:11:46Z"
+    },
+    "kyara-ui": {
+      "task_id": "57ae80c7ae7b",
+      "user_request": "matlab tum mera full pc control kar sakti ho",
+      "objective": "matlab tum mera full pc control kar sakti ho",
+      "status": "uncertain_recovery",
+      "phase": "acting",
+      "completed_steps": [
+        "pc_win_list: {\"ok\": true, \"message\": \"8 windows\", \"windows\": [{\"title\": \"Activate Windows.Go to Settings to activate Windows.\", \"type"
+      ],
+      "pending_steps": [
+        "pc_whatsapp_search timed out or uncertain"
+      ],
+      "verified_outcomes": [],
+      "unverified_outcomes": [],
+      "screen_context": "",
+      "tool_history": [
+        {
+          "tool": "pc_win_list",
+          "ok": true,
+          "summary": "{\"ok\": true, \"message\": \"8 windows\", \"windows\": [{\"title\": \"Activate Windows.Go to Settings to activate Windows.\", \"type\": \"PaneControl\", \"handle\": 65932, \"pid\""
+        },
+        {
+          "tool": "pc_whatsapp_search",
+          "ok": false,
+          "summary": "{\"ok\": false, \"error\": \"pc_whatsapp_search timed out\", \"status\": \"uncertain\"}"
+        }
+      ],
+      "failures": [
+        {
+          "tool": "pc_whatsapp_search",
+          "error": "{\"ok\": false, \"error\": \"pc_whatsapp_search timed out\", \"status\": \"uncertain\"}"
+        }
+      ],
+      "uncertain_actions": [
+        {
+          "tool": "pc_whatsapp_search",
+          "sig": "pc_whatsapp_search:{\"open_chat\": false, \"query\": \"sohrab\", \"timeout\": 30}",
+          "error": "{\"ok\": false, \"error\": \"pc_whatsapp_search timed out\", \"status\": \"uncertain\"}"
+        }
+      ],
+      "completed_side_effect_sigs": [],
+      "approval_state": {
+        "denied": []
+      },
+      "protected_values": {
+        "numbers": [],
+        "names": []
+      },
+      "budget": {
+        "complexity": "medium",
+        "initial_rounds": 20,
+        "current_budget": 20,
+        "hard_rounds": 24,
+        "rounds_used": 1,
+        "remaining_rounds": 19,
+        "tool_calls": 2,
+        "tool_budget": 40,
+        "elapsed_s": 69.5,
+        "time_budget_s": 240,
+        "window_index": 1,
+        "max_windows": 2,
+        "provider_errors": 0
+      },
+      "session": "kyara-ui",
+      "updated_at": "2026-12-07T07:19:56Z"
+    }
+  }
+}

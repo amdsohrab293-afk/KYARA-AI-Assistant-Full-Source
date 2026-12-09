@@ -1,0 +1,269 @@
+from __future__ import annotations
+
+import json
+import re
+from typing import Any
+
+import nvidia_router
+import orchestrator
+import policy
+import tools
+from config import settings
+
+MAX_ROUNDS = 10
+
+
+_TOOL_ALIASES = {
+    "whatsapp_send": "pc_whatsapp_send",
+    "whatsapp_compose": "pc_whatsapp_compose",
+    "whatsapp_draft": "pc_whatsapp_compose",
+    "whatsapp_menu": "pc_whatsapp_menu",
+    "whatsapp_open": "pc_whatsapp_open",
+}
+
+
+
+
+def _text_calls(text: str | None) -> list[dict[str, Any]]:
+    """Recover tool calls the model emitted as plain text instead of tool_calls.
+
+    Supports ``{"tool": name, "arguments": {...}}`` and ``["name", {...}]``
+    shapes (optionally fenced). Only calls to registered tools are recovered;
+    anything else is left for the leak guard to handle.
+    """
+    if not text:
+        return []
+    stripped = text.strip()
+    if stripped.startswith("```"):
+        stripped = re.sub(r"^```[a-zA-Z0-9]*\s*", "", stripped)
+        stripped = re.sub(r"\s*```$", "", stripped).strip()
+    if not (
+        (stripped.startswith("{") and stripped.endswith("}"))
+        or (stripped.startswith("[") and stripped.endswith("]"))
+    ):
+        return []
+    try:
+        parsed = json.loads(stripped)
+    except Exception:
+        return []
+    name = None
+    arguments: Any = None
+    if isinstance(parsed, dict):
+        raw_name = parsed.get("tool") or parsed.get("name") or parsed.get("tool_name")
+        if isinstance(raw_name, str):
+            name = raw_name
+            arguments = parsed.get("arguments", parsed.get("args", parsed.get("parameters", {})))
+    elif (
+        isinstance(parsed, list)
+        and len(parsed) == 2
+        and isinstance(parsed[0], str)
+        and isinstance(parsed[1], dict)
+    ):
+        name = parsed[0]
+        arguments = parsed[1]
+    if not isinstance(name, str):
+        return []
+    name = _TOOL_ALIASES.get(name.strip(), name.strip())
+    if name not in tools.REGISTRY:
+        return []
+    if not isinstance(arguments, dict):
+        arguments = {}
+    return [
+        {
+            "id": f"text_{name}",
+            "name": name,
+            "arguments": arguments,
+            "parse_error": None,
+        }
+    ]
+
+
+def _looks_like_tool_json(text: str | None) -> bool:
+    """True when a reply is a JSON tool call (object or array shape), not prose."""
+    if not text:
+        return False
+    stripped = text.strip()
+    if stripped.startswith("{") and stripped.endswith("}"):
+        try:
+            return isinstance(json.loads(stripped), dict)
+        except Exception:
+            return False
+    return bool(_text_calls(text))
+
+
+def _normalise_calls(raw: Any) -> list[dict[str, Any]]:
+    """Normalise provider tool_calls into one internal shape."""
+    calls: list[dict[str, Any]] = []
+    if not isinstance(raw, list):
+        return calls
+    for index, item in enumerate(raw):
+        if not isinstance(item, dict):
+            continue
+        function = item.get("function") or {}
+        if not isinstance(function, dict):
+            continue
+        name = str(function.get("name") or "").strip()
+        name = _TOOL_ALIASES.get(name, name)
+        if not name:
+            continue
+        arguments, problem = tools.parse_arguments(function.get("arguments"))
+        calls.append(
+            {
+                "id": str(item.get("id") or f"call_{index}"),
+                "name": name,
+                "arguments": arguments,
+                "parse_error": problem,
+            }
+        )
+    return calls
+
+
+async def run(
+    messages: list[dict[str, Any]],
+    *,
+    state: tools.ExecutionState | None = None,
+    max_rounds: int | None = None,
+    engine_task: Any | None = None,
+) -> dict[str, Any]:
+    """Drive the model -> tool -> model loop with failover-safe execution.
+
+    Returns {'reply', 'error', 'tool_calls', 'rounds'}. Tool results are reused
+    across model switches, so a provider failure after execution never repeats
+    a side effect. An optional ``engine_task`` adds pause/cancel gates at round
+    and step boundaries plus one step per tool call.
+    """
+    ledger = state or tools.ExecutionState()
+    rounds_limit = max(1, max_rounds or settings.tools_max_rounds or MAX_ROUNDS)
+    conversation = list(messages)
+    executed_total = 0
+    side_effects = 0
+    denied: set[str] = set()
+
+    for round_index in range(rounds_limit):
+        if engine_task is not None:
+            await engine_task.gate()
+        result = await orchestrator.orchestrator.complete(
+            conversation,
+            tools=tools.specs() if settings.tools_enabled else None,
+            tool_choice="auto" if settings.tools_enabled else None,
+            max_tokens=1024,
+        )
+        if result["error"]:
+            return {
+                "reply": None,
+                "error": result["error"],
+                "tool_calls": executed_total,
+                "side_effects": side_effects,
+                "rounds": round_index + 1,
+            }
+
+        calls = _normalise_calls(result.get("tool_calls"))
+        if not calls:
+            recovered = _text_calls(result["reply"])
+            if recovered:
+                # Model emitted a tool call as TEXT: run it through the normal
+                # path so policy, approval and the dedupe ledger all apply,
+                # and the raw JSON never reaches the user.
+                calls = recovered
+        if not calls:
+            if result.get("finish_reason") == "length":
+                return {
+                    "reply": None,
+                    "error": "content too long for the tool path; falling back to streaming",
+                    "tool_calls": executed_total,
+                    "side_effects": side_effects,
+                    "rounds": round_index + 1,
+                }
+            reply_text = result["reply"]
+            if _looks_like_tool_json(reply_text):
+                # Model emitted a tool-call as TEXT: never show raw JSON to the user.
+                return {
+                    "reply": None,
+                    "error": "the assistant could not complete this request cleanly; please try again",
+                    "tool_calls": executed_total,
+                    "side_effects": side_effects,
+                    "rounds": round_index + 1,
+                }
+            leak = nvidia_router.reply_leak_category(reply_text)
+            if leak:
+                # Raw tool-call syntax or special-token garbage: never surface it,
+                # report a clean failure so the caller can fail over or recover.
+                return {
+                    "reply": None,
+                    "error": "the assistant could not complete this request cleanly; please try again",
+                    "tool_calls": executed_total,
+                    "side_effects": side_effects,
+                    "rounds": round_index + 1,
+                    "leak": leak,
+                }
+            return {
+                "reply": reply_text,
+                "error": None,
+                "tool_calls": executed_total,
+                "side_effects": side_effects,
+                "rounds": round_index + 1,
+            }
+
+        conversation.append(
+            {
+                "role": "assistant",
+                "content": result["reply"] or "",
+                "tool_calls": [
+                    {
+                        "id": call["id"],
+                        "type": "function",
+                        "function": {
+                            "name": call["name"],
+                            "arguments": json.dumps(call["arguments"], ensure_ascii=False),
+                        },
+                    }
+                    for call in calls
+                ],
+            }
+        )
+
+        for call in calls:
+            if engine_task is not None:
+                engine_task.step_begin(call["name"], call["arguments"])
+            if call["parse_error"]:
+                outcome = tools.ToolResult(
+                    call["id"],
+                    call["name"],
+                    False,
+                    json.dumps({"ok": False, "error": call["parse_error"]}),
+                    call["parse_error"],
+                )
+            elif call["name"] in denied:
+                message = f"{call['name']} was already denied this turn; it was not executed again"
+                outcome = tools.ToolResult(
+                    call["id"],
+                    call["name"],
+                    False,
+                    json.dumps({"ok": False, "error": message, "approval": "denied_earlier"}),
+                    message,
+                )
+            else:
+                if engine_task is not None:
+                    category = policy.classify(call["name"], arguments=call["arguments"])
+                    if policy.requires_approval(category) and not settings.tools_auto_approve:
+                        engine_task.approval_pre(call["name"], call["arguments"], category)
+                outcome = await ledger.run(call["id"], call["name"], call["arguments"])
+                if '"approval": "denied_or_timeout"' in outcome.content:
+                    denied.add(call["name"])
+                elif outcome.ok and tools.REGISTRY.get(call["name"]) is not None:
+                    if tools.REGISTRY[call["name"]].side_effecting:
+                        side_effects += 1
+            executed_total += 1
+            conversation.append(
+                {"role": "tool", "tool_call_id": outcome.call_id or call["id"], "content": outcome.content}
+            )
+            if engine_task is not None:
+                engine_task.step_end(call["name"], ok=outcome.ok, detail=outcome.content[:200])
+
+    return {
+        "reply": None,
+        "error": f"tool call limit reached after {rounds_limit} rounds",
+        "tool_calls": executed_total,
+        "side_effects": side_effects,
+        "rounds": rounds_limit,
+    }

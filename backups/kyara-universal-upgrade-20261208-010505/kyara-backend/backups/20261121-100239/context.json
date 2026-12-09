@@ -1,0 +1,304 @@
+{
+  "t2": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "another song",
+    "youtube_mode": "play",
+    "updated": 1795080924.847326
+  },
+  "c1": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "believer",
+    "youtube_mode": "play",
+    "updated": 1795081235.069357
+  },
+  "s1": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "believer",
+    "youtube_mode": "play",
+    "updated": 1795081333.7107866
+  },
+  "w1": {
+    "last_tool": "pc_scroll",
+    "youtube_query": "believer",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795081431.6737819,
+    "scrolled": true
+  },
+  "tg:9224170958": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "tarak mehta ka ooltah chasmah ep 3000",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795084093.1113
+  },
+  "ui-dup": {
+    "last_tool": "pc_battery",
+    "updated": 1795243965.7934856
+  },
+  "p12": {
+    "last_tool": "pc_battery",
+    "updated": 1795245026.527342
+  },
+  "p14u": {
+    "last_tool": "pc_battery",
+    "updated": 1795247822.5818675
+  },
+  "p15u": {
+    "last_tool": "pc_battery",
+    "updated": 1795248526.185188
+  },
+  "n1": {
+    "last_tool": "pc_open_url",
+    "updated": 1795249105.5904884
+  },
+  "n2": {
+    "last_tool": "pc_browser",
+    "updated": 1795249107.3608024
+  },
+  "f1": {
+    "last_tool": "pc_browser",
+    "updated": 1795249158.0600934
+  },
+  "f2": {
+    "last_tool": "pc_browser",
+    "updated": 1795249158.1142101
+  },
+  "f3": {
+    "last_tool": "pc_browser",
+    "updated": 1795249160.0062177
+  },
+  "g1": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "believer",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795249182.7556503
+  },
+  "h1": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "believer",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795249313.7722986
+  },
+  "h2": {
+    "last_tool": "pc_youtube_media",
+    "updated": 1795249316.400048
+  },
+  "h3": {
+    "last_tool": "pc_youtube_media",
+    "updated": 1795249318.45823
+  },
+  "d1": {
+    "last_tool": "pc_open_app",
+    "app": "notepad",
+    "updated": 1795256830.355595
+  },
+  "d2": {
+    "last_tool": "pc_open_app",
+    "app": "calc",
+    "updated": 1795256831.5638678
+  },
+  "d3": {
+    "last_tool": "pc_window",
+    "updated": 1795256832.3285723
+  },
+  "d4": {
+    "last_tool": "pc_open_app",
+    "app": "explorer",
+    "updated": 1795256833.775794
+  },
+  "d5": {
+    "last_tool": "pc_explorer",
+    "updated": 1795256833.8246572
+  },
+  "e1": {
+    "last_tool": "pc_win_type",
+    "updated": 1795256898.6470582
+  },
+  "e3": {
+    "last_tool": "pc_window",
+    "updated": 1795256909.1958072
+  },
+  "e4": {
+    "last_tool": "pc_window",
+    "updated": 1795256911.0451453
+  },
+  "r1": {
+    "last_tool": "pc_open_app",
+    "app": "notepad",
+    "updated": 1795257203.7378285
+  },
+  "r2": {
+    "last_tool": "pc_window",
+    "updated": 1795257206.0643435
+  },
+  "r3": {
+    "last_tool": "pc_win_keys",
+    "updated": 1795257207.9181356
+  },
+  "L3": {
+    "last_tool": "pc_learn",
+    "updated": 1795257515.14144
+  },
+  "L4": {
+    "last_tool": "pc_learn",
+    "updated": 1795257515.1535332
+  },
+  "L5": {
+    "last_tool": "pc_learn",
+    "updated": 1795257544.3407953
+  },
+  "S1": {
+    "last_tool": "pc_learn",
+    "updated": 1795258074.710399
+  },
+  "S2": {
+    "last_tool": "pc_open_url",
+    "updated": 1795258106.1695318
+  },
+  "S3": {
+    "last_tool": "pc_open_app",
+    "app": "notepad",
+    "updated": 1795258107.8949645
+  },
+  "T1": {
+    "last_tool": "pc_open_url",
+    "updated": 1795258147.4262762
+  },
+  "T2": {
+    "last_tool": "pc_open_app",
+    "app": "notepad",
+    "updated": 1795258148.8991895
+  },
+  "V1": {
+    "last_tool": "pc_open_url",
+    "updated": 1795258666.7222307
+  },
+  "V2": {
+    "last_tool": "pc_open_app",
+    "app": "notepad",
+    "updated": 1795258667.8956692
+  },
+  "A1": {
+    "last_tool": "pc_learn",
+    "updated": 1795259115.281937
+  },
+  "A2": {
+    "last_tool": "pc_learn",
+    "updated": 1795259115.2920418
+  },
+  "B1": {
+    "last_tool": "pc_open_url",
+    "updated": 1795259132.4891875
+  },
+  "B2": {
+    "last_tool": "pc_open_app",
+    "app": "notepad",
+    "updated": 1795259133.624235
+  },
+  "C1": {
+    "last_tool": "pc_learn",
+    "updated": 1795259165.0516708
+  },
+  "C2": {
+    "last_tool": "pc_learn",
+    "updated": 1795259165.0753226
+  },
+  "D1": {
+    "last_tool": "pc_learn",
+    "updated": 1795259262.9825394
+  },
+  "D2": {
+    "last_tool": "pc_open_url",
+    "updated": 1795259263.9556575
+  },
+  "D3": {
+    "last_tool": "pc_learn",
+    "updated": 1795259263.9718432
+  },
+  "D4": {
+    "last_tool": "pc_open_url",
+    "updated": 1795259265.081738
+  },
+  "U2": {
+    "last_tool": "pc_open_url",
+    "updated": 1795260172.186882
+  },
+  "W2": {
+    "last_tool": "pc_open_url",
+    "updated": 1795260238.970746
+  },
+  "X1": {
+    "last_tool": "pc_learn",
+    "updated": 1795260318.147574
+  },
+  "X2": {
+    "last_tool": "pc_open_url",
+    "updated": 1795260319.0932438
+  },
+  "Y1": {
+    "last_tool": "pc_open_url",
+    "updated": 1795260361.2958834
+  },
+  "Y2": {
+    "last_tool": "pc_learn",
+    "updated": 1795260361.3425248
+  },
+  "Y3": {
+    "last_tool": "pc_open_url",
+    "updated": 1795260365.276643
+  },
+  "Y4": {
+    "last_tool": "pc_learn",
+    "updated": 1795260365.46923
+  },
+  "Y5": {
+    "last_tool": "pc_open_url",
+    "updated": 1795260366.4385777
+  },
+  "Z1": {
+    "last_tool": "pc_learn",
+    "updated": 1795260374.7300746
+  },
+  "Z2": {
+    "last_tool": "pc_learn",
+    "updated": 1795260374.7428246
+  },
+  "AA1": {
+    "last_tool": "pc_learn",
+    "updated": 1795260416.3482318
+  },
+  "AA2": {
+    "last_tool": "pc_open_url",
+    "updated": 1795260417.2010968
+  },
+  "AA3": {
+    "last_tool": "pc_open_app",
+    "app": "notepad",
+    "updated": 1795260418.7229903
+  },
+  "P1": {
+    "last_tool": "pc_open_url",
+    "updated": 1795269894.6982496
+  },
+  "P2": {
+    "last_tool": "pc_open_app",
+    "app": "notepad",
+    "updated": 1795269895.7009706
+  },
+  "U1": {
+    "last_tool": "pc_open_url",
+    "updated": 1795269940.8490589
+  },
+  "kyara-ui": {
+    "last_tool": "pc_open_url",
+    "updated": 1795283754.1556187,
+    "app": "notepad"
+  }
+}

@@ -1,0 +1,122 @@
+from __future__ import annotations
+
+from typing import Any
+
+READ_ONLY = "READ_ONLY"
+HARMLESS_REVERSIBLE = "HARMLESS_REVERSIBLE"
+SENSITIVE_SIDE_EFFECT = "SENSITIVE_SIDE_EFFECT"
+DESTRUCTIVE_OR_FINANCIAL = "DESTRUCTIVE_OR_FINANCIAL"
+
+CATEGORIES = (READ_ONLY, HARMLESS_REVERSIBLE, SENSITIVE_SIDE_EFFECT, DESTRUCTIVE_OR_FINANCIAL)
+
+NEEDS_APPROVAL = {SENSITIVE_SIDE_EFFECT, DESTRUCTIVE_OR_FINANCIAL}
+
+# Central classification. Every registered tool resolves here, never from the
+# model's own judgement and never from a per-call boolean.
+_TOOL_CATEGORY: dict[str, str] = {
+    # read-only inspection
+    "pc_doctor": READ_ONLY,
+    "pc_battery": READ_ONLY,
+    "pc_volume": READ_ONLY,
+    "pc_brightness": READ_ONLY,
+    "pc_ip": READ_ONLY,
+    "pc_apps": READ_ONLY,
+    "pc_screenshot": READ_ONLY,
+    "pc_clipboard": READ_ONLY,
+    "pc_os_version": READ_ONLY,
+    "pc_windows": READ_ONLY,
+    "pc_win_read": READ_ONLY,
+    "pc_win_controls": READ_ONLY,
+    "pc_win_inspect": READ_ONLY,
+    "pc_win_list": READ_ONLY,
+    "pc_win_wait": READ_ONLY,
+    "pc_app_list": READ_ONLY,
+    "pc_task_status": READ_ONLY,
+    "cloud_status": READ_ONLY,
+    "cloud_ls": READ_ONLY,
+    "cloud_sheets_list": READ_ONLY,
+    "gmail_list": READ_ONLY,
+    "gmail_search": READ_ONLY,
+    "gmail_read": READ_ONLY,
+    # harmless and reversible
+    "pc_open_app": HARMLESS_REVERSIBLE,
+    "pc_open_url": HARMLESS_REVERSIBLE,
+    "pc_youtube": HARMLESS_REVERSIBLE,
+    "pc_youtube_play": HARMLESS_REVERSIBLE,
+    "pc_youtube_media": HARMLESS_REVERSIBLE,
+    "pc_youtube_search": HARMLESS_REVERSIBLE,
+    "pc_scroll": HARMLESS_REVERSIBLE,
+    "pc_media": HARMLESS_REVERSIBLE,
+    "pc_notify": HARMLESS_REVERSIBLE,
+    "pc_explorer": HARMLESS_REVERSIBLE,
+    "pc_explorer_list": HARMLESS_REVERSIBLE,
+    "pc_app_focus": HARMLESS_REVERSIBLE,
+    "pc_win_focus": HARMLESS_REVERSIBLE,
+    "pc_win_click": HARMLESS_REVERSIBLE,
+    "pc_win_type": HARMLESS_REVERSIBLE,
+    "pc_win_keys": HARMLESS_REVERSIBLE,
+    "pc_whatsapp_compose": HARMLESS_REVERSIBLE,
+    "pc_task_run": HARMLESS_REVERSIBLE,
+    "gmail_draft": HARMLESS_REVERSIBLE,
+    # sensitive external side effects
+    "pc_whatsapp_send": SENSITIVE_SIDE_EFFECT,
+    "gmail_send": SENSITIVE_SIDE_EFFECT,
+    "cloud_push": SENSITIVE_SIDE_EFFECT,
+    "cloud_sheets_upload": SENSITIVE_SIDE_EFFECT,
+    "cloud_sheets_export": SENSITIVE_SIDE_EFFECT,
+    # destructive or financial
+    "cloud_pull": DESTRUCTIVE_OR_FINANCIAL,
+}
+
+# Verb fallback for pc-control verbs that are not named above.
+_VERB_CATEGORY: dict[str, str] = {
+    "doctor": READ_ONLY,
+    "battery": READ_ONLY,
+    "volume": READ_ONLY,
+    "brightness": READ_ONLY,
+    "ip": READ_ONLY,
+    "apps": READ_ONLY,
+    "screenshot": READ_ONLY,
+    "clipboard": READ_ONLY,
+    "app": HARMLESS_REVERSIBLE,
+    "web": HARMLESS_REVERSIBLE,
+    "youtube": HARMLESS_REVERSIBLE,
+    "media": HARMLESS_REVERSIBLE,
+    "notify": HARMLESS_REVERSIBLE,
+    "keys": HARMLESS_REVERSIBLE,
+    "type": HARMLESS_REVERSIBLE,
+    "browser": HARMLESS_REVERSIBLE,
+    "yt": HARMLESS_REVERSIBLE,
+    "say": HARMLESS_REVERSIBLE,
+}
+
+_DESTRUCTIVE_WORDS = ("delete", "remove", "erase", "format", "overwrite", "purchase", "pay", "checkout")
+_SENSITIVE_WORDS = ("send", "submit", "upload", "share", "post", "publish", "invite")
+
+
+def classify(name: str, verb: str | None = None, arguments: dict[str, Any] | None = None) -> str:
+    """Resolve a tool to exactly one category. Unknown tools are treated as sensitive."""
+    known = _TOOL_CATEGORY.get(name)
+    if known:
+        return known
+    if verb and verb in _VERB_CATEGORY:
+        return _VERB_CATEGORY[verb]
+    text = " ".join(str(v) for v in (arguments or {}).values()).lower()
+    if any(word in text for word in _DESTRUCTIVE_WORDS):
+        return DESTRUCTIVE_OR_FINANCIAL
+    if any(word in text for word in _SENSITIVE_WORDS):
+        return SENSITIVE_SIDE_EFFECT
+    return SENSITIVE_SIDE_EFFECT
+
+
+def requires_approval(category: str) -> bool:
+    return category in NEEDS_APPROVAL
+
+
+def describe(category: str) -> str:
+    return {
+        READ_ONLY: "reads information only",
+        HARMLESS_REVERSIBLE: "harmless and reversible",
+        SENSITIVE_SIDE_EFFECT: "sends or shares data outside this PC",
+        DESTRUCTIVE_OR_FINANCIAL: "destructive or financial",
+    }.get(category, "unclassified")

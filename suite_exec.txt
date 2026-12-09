@@ -1,0 +1,25 @@
+PASS 01 duplicate request suppressed - executions=1
+PASS 02 different request id executes - executions=2
+PASS 03 identical text inside window suppressed - executions=1
+PASS 04 lifecycle completed - transitions=['validating', 'running', 'verifying', 'completed']
+PASS 05 clean failure is failed - nope
+PASS 06 exception is uncertain - demo_boom raised RuntimeError
+PASS 07 timeout is uncertain - demo_slow timed out
+PASS 08 cancellation propagates
+PASS 09 verification recorded - verified
+PASS 10 unverified recorded - unverified
+PASS 11 secrets redacted - {"key": "<redacted>", "nested": ["<redacted>"]}
+PASS 12 side effect marked - transitions=['validating', 'awaiting_confirmation', 'running', 'verifying', 'completed']
+PASS 13 per-action lock serialises - executions=2 (lock is per key)
+PASS 14 tool result carries status - status=completed rid=rid-x
+PASS 15 tool exception is uncertain - uncertain
+PASS 16 unknown tool rejected - unknown tool
+PASS 17 sensitive needs approval - SENSITIVE_SIDE_EFFECT
+PASS 18 harmless needs no approval - HARMLESS_REVERSIBLE
+PASS 19 action log written - lines=12
+[nvidia] {"ts": "2026-11-26T22:36:54", "event": "router_built", "router": "nvidia", "slots": 4, "distinct_keys": 4, "equal_priority": true}
+PASS 20 tool loop reports side effects - key present
+PASS 21 no fallback after side effect - guards=0
+
+21/21 execution checks passed
+exec exit 0

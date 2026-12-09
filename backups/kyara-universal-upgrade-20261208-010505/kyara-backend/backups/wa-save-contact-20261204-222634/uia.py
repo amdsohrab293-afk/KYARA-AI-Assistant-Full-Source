@@ -1,0 +1,1069 @@
+from __future__ import annotations
+
+import asyncio
+import os
+import re
+import subprocess
+import time
+from pathlib import Path
+from typing import Any
+
+DEFAULT_TIMEOUT = 8.0
+POLL = 0.25
+
+
+def _uia() -> Any:
+    try:
+        import ctypes
+
+        u32 = ctypes.windll.user32
+        h_input = u32.OpenInputDesktop(0, False, 0x01FF)
+        if h_input:
+            u32.SetThreadDesktop(h_input)
+    except Exception:
+        pass
+    import uiautomation as auto
+
+    return auto
+
+
+def _norm(text: str) -> str:
+    return " ".join((text or "").lower().split())
+
+
+def _result(ok: bool, message: str, **extra: Any) -> dict[str, Any]:
+    return {"ok": ok, "message": message, **extra}
+
+
+def _windows_sync(limit: int = 40) -> list[dict[str, Any]]:
+    auto = _uia()
+    root = auto.GetRootControl()
+    found: list[dict[str, Any]] = []
+    for child in root.GetChildren():
+        try:
+            name = (child.Name or "").strip()
+            if not name:
+                continue
+            found.append(
+                {
+                    "title": name[:120],
+                    "type": child.ControlTypeName,
+                    "handle": int(child.NativeWindowHandle or 0),
+                    "pid": int(child.ProcessId or 0),
+                }
+            )
+        except Exception:
+            continue
+        if len(found) >= limit:
+            break
+    return found
+
+
+def _find_window_sync(title: str, timeout: float) -> Any:
+    if not (title or "").strip():
+        return None  # caller reports a clear "no window title given" error
+    auto = _uia()
+    needle = _norm(title)
+    tokens = [t for t in needle.split() if len(t) > 3]
+    deadline = time.monotonic() + timeout
+    while True:
+        root = auto.GetRootControl()
+        fallback = None
+        for child in root.GetChildren():
+            try:
+                name = _norm(child.Name or "")
+            except Exception:
+                continue
+            if not name:
+                continue
+            if needle and needle in name:
+                return child
+            if fallback is None and tokens and any(t in name for t in tokens):
+                fallback = child
+        if fallback is not None:
+            return fallback
+        if time.monotonic() >= deadline:
+            return None
+        time.sleep(POLL)
+
+
+def _focus_sync(title: str, timeout: float) -> dict[str, Any]:
+    window = _find_window_sync(title, timeout)
+    if window is None:
+        if not (title or "").strip():
+            return _result(
+                False,
+                "no window title was given for this action; the command did not say which app to use",
+                status="no_window_title",
+            )
+        return _result(False, f"no window matching {title!r} within {timeout}s")
+    hwnd = 0
+    try:
+        hwnd = int(getattr(window, "NativeWindowHandle", 0) or 0)
+    except Exception:
+        hwnd = 0
+    try:
+        window.SetActive()
+        window.SetTopmost(False)
+    except Exception as exc:
+        return _result(False, f"focus failed: {type(exc).__name__}: {exc}")
+    if hwnd:
+        from adapters import browser as browser_adapter
+
+        if not browser_adapter.focus_window(hwnd):
+            front = browser_adapter.foreground()
+            return _result(
+                False,
+                f"could not raise {(window.Name or '')[:60]} above "
+                f"{(front.get('title') or 'the current window')[:60]}",
+                title=(window.Name or "")[:120],
+                foreground_title=front.get("title"),
+            )
+    return _result(True, f"focused {(window.Name or '')[:80]}", title=(window.Name or "")[:120])
+
+
+def _rect_of(control: Any) -> dict[str, int] | None:
+    """Return a validated screen rectangle for a control, or None.
+
+    UIA reports an empty or inverted rectangle for controls that are not laid
+    out (collapsed, virtualised or off-screen). Those are rejected rather than
+    returned as a plausible-looking box.
+    """
+    try:
+        box = control.BoundingRectangle
+        left, top = int(box.left), int(box.top)
+        right, bottom = int(box.right), int(box.bottom)
+    except Exception:
+        return None
+    width, height = right - left, bottom - top
+    if width <= 0 or height <= 0:
+        return None
+    if left < -32768 or top < -32768 or right > 32767 or bottom > 32767:
+        return None
+    return {
+        "left": left,
+        "top": top,
+        "right": right,
+        "bottom": bottom,
+        "width": width,
+        "height": height,
+        "center_x": left + width // 2,
+        "center_y": top + height // 2,
+    }
+
+
+def _focus_snapshot() -> dict[str, Any]:
+    """Observable focus state, used to tell whether a click did anything."""
+    auto = _uia()
+    try:
+        control = auto.GetFocusedControl()
+        return {
+            "name": (control.Name or "").strip()[:80],
+            "type": control.ControlTypeName,
+        }
+    except Exception:
+        return {}
+
+
+def _walk(control: Any, depth: int, limit: int, out: list[dict[str, Any]]) -> None:
+    if depth <= 0 or len(out) >= limit:
+        return
+    try:
+        children = control.GetChildren()
+    except Exception:
+        return
+    for child in children:
+        if len(out) >= limit:
+            return
+        try:
+            name = (child.Name or "").strip()
+            kind = child.ControlTypeName
+        except Exception:
+            continue
+        if name:
+            out.append(
+                {
+                    "name": name[:80],
+                    "type": kind,
+                    "depth": depth,
+                    "rect": _rect_of(child),
+                }
+            )
+        _walk(child, depth - 1, limit, out)
+
+
+def _inspect_sync(title: str, depth: int, limit: int, timeout: float) -> dict[str, Any]:
+    window = _find_window_sync(title, timeout)
+    if window is None:
+        return _result(False, f"no window matching {title!r}")
+    out: list[dict[str, Any]] = []
+    _walk(window, max(1, min(depth, 6)), max(1, min(limit, 200)), out)
+    return _result(True, f"{len(out)} controls", controls=out)
+
+
+def _find_control_sync(window: Any, name: str, kind: str | None, timeout: float) -> Any:
+    auto = _uia()
+    needle = _norm(name)
+    deadline = time.monotonic() + timeout
+    while True:
+        stack = [window]
+        while stack:
+            current = stack.pop()
+            try:
+                children = current.GetChildren()
+            except Exception:
+                children = []
+            for child in children:
+                try:
+                    label = _norm(child.Name or "")
+                    ctype = child.ControlTypeName
+                except Exception:
+                    continue
+                if needle and needle in label and (kind is None or kind.lower() in ctype.lower()):
+                    return child
+                stack.append(child)
+        if time.monotonic() >= deadline:
+            return None
+        time.sleep(POLL)
+
+
+def _locate_sync(
+    title: str,
+    name: str,
+    kind: str | None,
+    timeout: float,
+    limit: int,
+    y_min: int | None = None,
+    y_max: int | None = None,
+) -> dict[str, Any]:
+    """Find controls by accessible name and return their geometry.
+
+    Ambiguity is reported, never resolved by picking a match at random.
+    ``y_min``/``y_max`` restrict matches to an on-screen vertical band AND let the
+    walk stop at the first in-band hit (the WebView2 full-tree scan costs 4-6 s).
+    """
+    window = _find_window_sync(title, timeout)
+    if window is None:
+        return _result(False, f"no window matching {title!r}", status="no_window")
+    needle = _norm(name)
+    matches: list[dict[str, Any]] = []
+    # DFS order means the first subtree usually holds the topmost match; for limit==1
+    # callers a full-tree walk is wasted WebView2 time, so stop at the first located hit.
+    early = limit == 1
+    stack = [window]
+    while stack and len(matches) < limit:
+        current = stack.pop()
+        try:
+            children = current.GetChildren()
+        except Exception:
+            children = []
+        for child in children:
+            try:
+                label = _norm(child.Name or "")
+                ctype = child.ControlTypeName
+            except Exception:
+                continue
+            if needle and needle in label and (kind is None or kind.lower() in ctype.lower()):
+                rect = _rect_of(child)
+                cy = (rect or {}).get("center_y")
+                in_band = (y_min is None or (cy is not None and cy >= y_min)) and (
+                    y_max is None or (cy is not None and cy <= y_max)
+                )
+                if y_min is not None or y_max is not None:
+                    # Band-restricted: skip out-of-band elements, stop at first in-band hit.
+                    if in_band:
+                        matches.append(
+                            {
+                                "name": (child.Name or "").strip()[:80],
+                                "type": ctype,
+                                "rect": rect,
+                                "located": rect is not None,
+                            }
+                        )
+                        if matches and matches[-1]["located"]:
+                            return _result(True, f"located {name!r}", matches=matches)
+                else:
+                    matches.append(
+                        {
+                            "name": (child.Name or "").strip()[:80],
+                            "type": ctype,
+                            "rect": rect,
+                            "located": rect is not None,
+                        }
+                    )
+                    if early and matches and matches[-1]["located"]:
+                        return _result(True, f"located {name!r}", matches=matches)
+            stack.append(child)
+    if not matches:
+        return _result(
+            False, f"no control matching {name!r} in {title!r}", status="not_found", matches=[]
+        )
+    located = [m for m in matches if m["located"]]
+    if not located:
+        return _result(
+            False,
+            f"{len(matches)} match(es) for {name!r} but none has a valid rectangle",
+            status="no_geometry",
+            matches=matches,
+        )
+    if len(located) > 1:
+        return _result(
+            False,
+            f"{len(located)} matches for {name!r}; refusing to pick one",
+            status="ambiguous",
+            matches=located,
+        )
+    return _result(
+        True,
+        f"located {located[0]['name']!r}",
+        status="unique",
+        window=title,
+        element=located[0],
+        matches=located,
+    )
+
+
+def _foreground_win(title: str, timeout: float = 4.0) -> Any:
+    """Force a window to the true foreground (UIA SetActive silently fails on WebView2)."""
+    window = _find_window_sync(title, timeout)
+    if window is None:
+        return None
+    hwnd = getattr(window, "NativeWindowHandle", 0) or 0
+    try:
+        import ctypes
+        user32 = ctypes.windll.user32
+        if hwnd:
+            user32.ShowWindow(hwnd, 9)  # SW_RESTORE
+            time.sleep(0.25)
+            user32.keybd_event(0x12, 0, 0, 0)      # Alt down: satisfy foreground lock
+            user32.SetForegroundWindow(hwnd)
+            user32.keybd_event(0x12, 0, 2, 0)      # Alt up
+            time.sleep(0.45)
+    except Exception:
+        pass
+    return window
+
+
+def _real_press(combo: str) -> None:
+    """Send a key chord through real SendInput (WebView2 drops UIA-synthesized keys)."""
+    import os
+    import sys as _sys
+    pc_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".opencode", "skills", "pc-control", "scripts")
+    if pc_dir not in _sys.path:
+        _sys.path.insert(0, pc_dir)
+    try:
+        from pcwin.input import press as _press
+    except Exception as exc:
+        raise RuntimeError(f"pcwin.input unavailable: {exc}") from exc
+    _press(combo)
+
+
+def _real_type(text: str) -> None:
+    import os
+    import sys as _sys
+    pc_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".opencode", "skills", "pc-control", "scripts")
+    if pc_dir not in _sys.path:
+        _sys.path.insert(0, pc_dir)
+    from pcwin.input import type_text as _type
+    _type(text)
+
+
+def _set_clipboard(text: str) -> None:
+    import win32clipboard as wcb
+    wcb.OpenClipboard()
+    try:
+        wcb.SetClipboardData(wcb.CF_UNICODETEXT, text)
+    finally:
+        wcb.CloseClipboard()
+
+
+_ROW_SPLIT_RE = re.compile(
+    r"(?i)\s*(?:\d{1,2}:\d{2}\s*(?:am|pm)?\b|yesterday\b|today\b|(?:mon|tues|wednes|thurs|fri|satur|sun)day\b|\d{1,2}/\d{1,2}/\d{2,4}\b)"
+)
+_ROW_BADGE_RE = re.compile(r"(?i)^\s*\d+\s+unread messages?\s+")
+_SECTION_HEADERS = {"chats", "contacts", "messages", "groups", "status", "frequently contacted"}
+
+
+def _row_contact(name: str) -> str:
+    """Display contact name from a search-result row name (drops preview text)."""
+    base = str(name).split("\n", 1)[0]
+    base = _ROW_SPLIT_RE.split(base, 1)[0]
+    base = _ROW_BADGE_RE.sub("", base).strip(" \u00b7\u2022,-")
+    if base.lower() in _SECTION_HEADERS:
+        return ""
+    return base
+
+
+def _wa_search_common(title: str, person: str, timeout: float) -> tuple[dict, list, dict | None]:
+    """Shared real-input search for WhatsApp: Esc,Esc (leaves any open conversation,
+    so the active chat is never a target) -> Ctrl+F -> paste the query (replaces any
+    previous one) -> poll visible on-screen result rows. Full display names often
+    find nothing while the leading tokens hit, so a second poll with the leading
+    tokens runs when needed — broadening the SEARCH never broadens the TARGET.
+    Returns (window_rect, rows, error_result)."""
+    try:
+        _real_press("esc")
+    except Exception as exc:
+        return {}, [], _result(False, f"real-input module unavailable: {exc}")
+    window = _foreground_win(title, timeout)
+    if window is None:
+        return {}, [], _result(False, f"no window matching {title!r}")
+    try:
+        _real_press("esc")
+        time.sleep(0.5)
+        _real_press("esc")
+        time.sleep(0.4)
+        _real_press("ctrl+f")
+        time.sleep(0.9)
+        _set_clipboard(person)
+        _real_press("ctrl+v")
+        time.sleep(0.6)
+    except Exception as exc:
+        return {}, [], _result(False, f"search input failed: {type(exc).__name__}: {exc}", step="search_type")
+    try:
+        wr = _window_rect_sync(title, 3.0) or {}
+
+        def _poll(term: str) -> list[tuple[int, int, str]]:
+            collected: list[tuple[int, int, str]] = []
+            deadline = time.monotonic() + 4.5
+            first_seen: float | None = None
+            while time.monotonic() < deadline:
+                loc = _locate_sync(title, term, None, 2.0, 30)
+                for m in loc.get("matches") or []:
+                    if not m.get("located") or "dataitem" not in str(m.get("type", "")).lower():
+                        continue
+                    r = m.get("rect") or {}
+                    cy, cx = r.get("center_y"), r.get("center_x")
+                    if cy is None or cx is None or not wr:
+                        continue
+                    if not (wr.get("top", -10**9) <= cy <= wr.get("bottom", 10**9)):
+                        continue
+                    entry = (int(cx), int(cy), str(m.get("name", ""))[:60])
+                    if entry not in collected:
+                        collected.append(entry)
+                if collected and first_seen is None:
+                    first_seen = time.monotonic()
+                if collected and first_seen and time.monotonic() - first_seen > 1.2:
+                    break
+                if not collected:
+                    time.sleep(0.3)
+            return collected
+
+        rows = _poll(person)
+        tokens = person.split()
+        if len(tokens) > 1 and not rows:
+            rows = _poll(" ".join(tokens[:2]))
+        if not rows:
+            # A previous search can leave text in the overlay (Esc only clears the
+            # box, then closes it) so this Ctrl+F landed nowhere. Full reset:
+            # clear/close/leave-chat, reopen the search box fresh and retry once.
+            try:
+                _real_press("esc")
+                time.sleep(0.4)
+                _real_press("esc")
+                time.sleep(0.4)
+                _real_press("esc")
+                time.sleep(0.4)
+                _real_press("ctrl+f")
+                time.sleep(0.9)
+                _set_clipboard(person)
+                _real_press("ctrl+v")
+                time.sleep(0.6)
+            except Exception:
+                pass
+            rows = _poll(person)
+            if not rows and len(tokens) > 1:
+                rows = _poll(" ".join(tokens[:2]))
+    except Exception as exc:
+        return {}, [], _result(False, f"result lookup failed: {type(exc).__name__}: {exc}", step="search_read")
+    return wr, rows, None
+
+
+def _wa_filter_rows(rows: list[tuple[int, int, str]], person: str) -> dict[str, str]:
+    """Distinct contact names from result rows, keeping only chats whose CONTACT
+    NAME relates to the query. WhatsApp's search also lists chats whose message
+    previews match ("physics wallah" can surface the active chat that merely
+    discusses it); picking one of those would message the wrong conversation."""
+    distinct: dict[str, str] = {}
+    for entry in rows:
+        display = _row_contact(entry[2])
+        if display:
+            distinct.setdefault(display.lower(), display)
+    q_tokens = set(re.findall(r"[a-z0-9]+", person.lower()))
+
+    def _name_relevant(name: str) -> bool:
+        n = name.lower()
+        return person.lower() in n or all(tok in n for tok in q_tokens)
+
+    return {k: v for k, v in distinct.items() if _name_relevant(v)}
+
+
+def _composer_value_sync(title: str, timeout: float) -> dict[str, Any]:
+    """Read the message composer's current text via UIA ValuePattern.
+
+    The composer still holds the typed message until Enter actually sends it, so
+    its value — not window-wide text — is the honest signal for both "the paste
+    landed" and "the send went out" (empty again). value=None means unreadable.
+    """
+    window = _find_window_sync(title, timeout)
+    if window is None:
+        return {"ok": False, "value": None}
+    hit = None
+    deadline = time.monotonic() + max(1.5, timeout)
+    while time.monotonic() < deadline and hit is None:
+        stack = [window]
+        while stack and hit is None:
+            try:
+                children = stack.pop().GetChildren()
+            except Exception:
+                continue
+            for child in children:
+                try:
+                    if "edit" in str(child.ControlTypeName or "").lower() and (
+                        "type a message" in _norm(child.Name or "")
+                    ):
+                        hit = child
+                        break
+                except Exception:
+                    continue
+                stack.append(child)
+        if hit is None:
+            time.sleep(0.3)
+    if hit is None:
+        return {"ok": False, "value": None}
+    try:
+        return {"ok": True, "value": str(hit.GetValuePattern().Value or "")}
+    except Exception:
+        return {"ok": False, "value": None}
+
+
+def _search_read_sync(title: str, person: str, timeout: float) -> dict[str, Any]:
+    """Search WhatsApp and READ the visible matching chats — nothing is clicked."""
+    person = (person or "").strip()
+    _, rows, err = _wa_search_common(title, person, timeout)
+    if err is not None:
+        return err
+    distinct = _wa_filter_rows(rows, person)
+    candidates = sorted(distinct.values())
+    # Esc restores the chat list: the search overlay must not stay open under the
+    # user's fingers after a read-only query.
+    try:
+        _real_press("esc")
+        time.sleep(0.3)
+    except Exception:
+        pass
+    if not candidates:
+        return _result(
+            False,
+            f"no WhatsApp chat is NAMED {person!r} (only message previews matched, which are never used)",
+            status="no_results",
+            step="search_read",
+            candidates=[],
+        )
+    return _result(
+        True,
+        f"{len(candidates)} WhatsApp chat(s) visible for {person!r}: {', '.join(candidates[:6])}",
+        status="ambiguous" if len(candidates) > 1 else "found",
+        candidates=candidates[:6],
+    )
+
+
+def _search_pick_sync(title: str, person: str, timeout: float) -> dict[str, Any]:
+    """Search for a contact and open their chat, all with REAL foreground + input."""
+    person = (person or "").strip()
+    wr, rows, err = _wa_search_common(title, person, timeout)
+    if err is not None:
+        return err
+    distinct = _wa_filter_rows(rows, person)
+    candidates = sorted(distinct.values())
+    if not candidates:
+        return _result(
+            False,
+            f"no WhatsApp chat is NAMED {person!r} (only message previews matched, which are never used)",
+            status="no_results",
+            step="contact_pick",
+            candidates=[],
+        )
+    if len(distinct) > 1 and person.lower() not in distinct:
+        return _result(
+            False,
+            f"multiple contacts matched {person!r}: {', '.join(candidates)}. Please tell me which one to use.",
+            status="ambiguous",
+            step="contact_pick",
+            candidates=candidates,
+        )
+    key = person.lower() if person.lower() in distinct else next(iter(distinct))
+    row = next(entry for entry in rows if _row_contact(entry[2]).lower() == key)
+    row_name = _row_contact(row[2])
+
+    try:
+        # Target the EXACT resolved row: keyboard selection always opens the first
+        # result, which can be a different chat than the one the flow resolved (or
+        # the user picked). Use the row's own captured viewport rect and double-click
+        # it with real mouse input. Verification below still gates what actually
+        # opened, so a stale rect fails safe instead of typing into a wrong chat.
+        try:
+            from pcwin.input import mouse_click as _mouse_click
+
+            _mouse_click(row[0], row[1], double=True)
+        except Exception:
+            _real_press("down")
+            time.sleep(0.3)
+            _real_press("enter")
+        # Verify what opened (same anchor as whatsapp_compose): the conversation
+        # HEADER in the top strip must name the resolved contact, AND a message
+        # composer edit box must be present. The composer's caption is NOT an
+        # identity signal — for business chats it reads "Type a message to +91 ..."
+        # (a phone number), never the display name. Each UIA probe is a 4-6 s
+        # WebView2 tree walk, so the deadline spans several slow iterations.
+        deadline = time.monotonic() + 25.0
+        opened = False
+        header_found = False
+        while time.monotonic() < deadline:
+            head = _locate_sync(
+                title, row_name, None, 1.0, 3, y_min=wr.get("top", 0) - 20, y_max=wr.get("top", 0) + 180
+            )
+            header_found = any(m.get("located") for m in head.get("matches") or [])
+            if header_found:
+                comp = _locate_sync(title, "Type a message", "edit", 1.0, 2)
+                comp_hits = [m for m in comp.get("matches") or [] if m.get("located")]
+                if comp_hits:
+                    opened = True
+                    break
+            time.sleep(0.8)
+        return _result(
+            True,
+            f"opened {row_name!r} chat from search results",
+            row=row[2],
+            picked="row_double_click",
+            composer_verified=opened,
+        )
+    except Exception as exc:
+        return _result(False, f"pick failed: {type(exc).__name__}: {exc}", step="contact_pick")
+
+
+async def search_pick(title: str, person: str, timeout: float = DEFAULT_TIMEOUT) -> dict[str, Any]:
+    return await _run(_search_pick_sync, title, person, timeout)
+
+
+async def composer_value(title: str, timeout: float = DEFAULT_TIMEOUT) -> dict[str, Any]:
+    return await _run(_composer_value_sync, title, timeout)
+
+
+async def search_read(title: str, person: str, timeout: float = DEFAULT_TIMEOUT) -> dict[str, Any]:
+    return await _run(_search_read_sync, title, person, timeout)
+
+
+def _click_sync(title: str, name: str, kind: str | None, timeout: float) -> dict[str, Any]:
+    window = _find_window_sync(title, timeout)
+    if window is None:
+        return _result(False, f"no window matching {title!r}")
+    control = _find_control_sync(window, name, kind, timeout)
+    if control is None:
+        return _result(False, f"no control matching {name!r} in {title!r}")
+    before = _focus_snapshot()
+    try:
+        control.Click(simulateMove=False)
+    except Exception as exc:
+        return _result(False, f"click failed: {type(exc).__name__}: {exc}")
+    after = _focus_snapshot()
+    changed = before != after
+    return _result(
+        True,
+        f"clicked {name!r}" + (" (state changed)" if changed else " (no observable change)"),
+        verified=changed,
+        before=before,
+        after=after,
+    )
+
+
+def _type_sync(title: str, name: str | None, text: str, timeout: float) -> dict[str, Any]:
+    window = _find_window_sync(title, timeout)
+    if window is None:
+        return _result(False, f"no window matching {title!r}")
+    try:
+        window.SetActive()
+    except Exception:
+        pass
+    if name:
+        control = _find_control_sync(window, name, None, timeout)
+        if control is None:
+            return _result(False, f"no control matching {name!r}")
+        try:
+            control.SetFocus()
+            control.SendKeys(text, waitTime=0.01)
+            return _result(True, f"typed into {name!r}")
+        except Exception as exc:
+            return _result(False, f"type failed: {type(exc).__name__}: {exc}")
+    try:
+        auto = _uia()
+        auto.SendKeys(text, waitTime=0.01)
+        return _result(True, "typed into focused window")
+    except Exception as exc:
+        return _result(False, f"type failed: {type(exc).__name__}: {exc}")
+
+
+def _keys_sync(title: str, keys: str, timeout: float) -> dict[str, Any]:
+    window = _find_window_sync(title, timeout)
+    if window is None:
+        return _result(False, f"no window matching {title!r}")
+    try:
+        window.SetActive()
+        auto = _uia()
+        auto.SendKeys(keys, waitTime=0.02)
+        return _result(True, f"sent {keys}")
+    except Exception as exc:
+        return _result(False, f"keys failed: {type(exc).__name__}: {exc}")
+
+
+def _read_sync(title: str, limit: int, timeout: float) -> dict[str, Any]:
+    window = _find_window_sync(title, timeout)
+    if window is None:
+        return _result(False, f"no window matching {title!r}")
+    texts: list[str] = []
+    stack = [window]
+    while stack and len(texts) < limit:
+        current = stack.pop()
+        try:
+            children = current.GetChildren()
+        except Exception:
+            children = []
+        for child in children:
+            try:
+                name = (child.Name or "").strip()
+                kind = child.ControlTypeName
+            except Exception:
+                continue
+            if name and kind in {"TextControl", "EditControl", "DocumentControl", "ListItemControl"}:
+                texts.append(name[:200])
+            stack.append(child)
+    return _result(True, f"{len(texts)} text nodes", text=texts[:limit])
+
+
+def _wait_sync(title: str, name: str | None, timeout: float) -> dict[str, Any]:
+    window = _find_window_sync(title, timeout)
+    if window is None:
+        return _result(False, f"window {title!r} did not appear within {timeout}s")
+    if not name:
+        return _result(True, f"window {title!r} is present")
+    control = _find_control_sync(window, name, None, timeout)
+    if control is None:
+        return _result(False, f"control {name!r} did not appear within {timeout}s")
+    return _result(True, f"control {name!r} is present")
+
+
+def _scroll_sync(
+    title: str, direction: str, steps: int, delay: float, timeout: float
+) -> dict[str, Any]:
+    """Scroll a window in small increments with a pause between each."""
+    window = _find_window_sync(title, timeout)
+    if window is None:
+        return _result(False, f"no window matching {title!r}")
+    code = 0x22 if direction == "down" else 0x21
+    try:
+        window.SetActive()
+        auto = _uia()
+        for _ in range(max(1, steps)):
+            auto.SendKey(code)
+            time.sleep(max(0.0, delay))
+        return _result(
+            True,
+            f"scrolled {direction} {steps} step(s)",
+            direction=direction,
+            steps=steps,
+            delay=delay,
+        )
+    except Exception as exc:
+        return _result(False, f"scroll failed: {type(exc).__name__}: {exc}")
+
+
+async def _run(fn: Any, *args: Any) -> dict[str, Any]:
+    try:
+        return await asyncio.to_thread(fn, *args)
+    except Exception as exc:
+        return _result(False, f"{type(exc).__name__}: {exc}")
+
+
+async def windows(limit: int = 40) -> dict[str, Any]:
+    found = await _run(_windows_sync, limit)
+    if isinstance(found, list):
+        return _result(True, f"{len(found)} windows", windows=found)
+    return found
+
+
+async def focus(title: str, timeout: float = DEFAULT_TIMEOUT) -> dict[str, Any]:
+    return await _run(_focus_sync, title, timeout)
+
+
+async def inspect(title: str, depth: int = 3, limit: int = 60, timeout: float = DEFAULT_TIMEOUT) -> dict[str, Any]:
+    return await _run(_inspect_sync, title, depth, limit, timeout)
+
+
+async def locate(
+    title: str,
+    name: str,
+    kind: str | None = None,
+    timeout: float = DEFAULT_TIMEOUT,
+    limit: int = 20,
+    y_min: int | None = None,
+    y_max: int | None = None,
+) -> dict[str, Any]:
+    return await _run(_locate_sync, title, name, kind, timeout, limit, y_min, y_max)
+
+
+def _window_rect_sync(title: str, timeout: float = DEFAULT_TIMEOUT) -> dict[str, int] | None:
+    """Screen rectangle of the first top-level window matching ``title``."""
+    window = _find_window_sync(title, timeout)
+    if window is None:
+        return None
+    return _rect_of(window)
+
+
+async def window_rect(title: str, timeout: float = DEFAULT_TIMEOUT):
+    return await _run(_window_rect_sync, title, timeout)
+
+
+async def real_press(title: str, combo: str, timeout: float = DEFAULT_TIMEOUT) -> dict[str, Any]:
+    """Run a real SendInput key chord against a force-foregrounded window."""
+    def _op() -> dict[str, Any]:
+        try:
+            _foreground_win(title, timeout)
+            _real_press(combo)
+            return _result(True, f"sent {combo}")
+        except Exception as exc:
+            return _result(False, f"{type(exc).__name__}: {exc}")
+    return await _run(_op)
+
+
+async def set_clipboard(text: str) -> dict[str, Any]:
+    def _op() -> dict[str, Any]:
+        try:
+            _set_clipboard(text)
+            return _result(True, "clipboard set")
+        except Exception as exc:
+            return _result(False, f"{type(exc).__name__}: {exc}")
+    return await _run(_op)
+
+
+async def click(title: str, name: str, kind: str | None = None, timeout: float = DEFAULT_TIMEOUT) -> dict[str, Any]:
+    return await _run(_click_sync, title, name, kind, timeout)
+
+
+async def type_text(title: str, text: str, name: str | None = None, timeout: float = DEFAULT_TIMEOUT) -> dict[str, Any]:
+    return await _run(_type_sync, title, name, text, timeout)
+
+
+async def keys(title: str, keys: str, timeout: float = DEFAULT_TIMEOUT) -> dict[str, Any]:
+    return await _run(_keys_sync, title, keys, timeout)
+
+
+async def read(title: str, limit: int = 40, timeout: float = DEFAULT_TIMEOUT) -> dict[str, Any]:
+    return await _run(_read_sync, title, limit, timeout)
+
+
+async def wait_for(title: str, name: str | None = None, timeout: float = DEFAULT_TIMEOUT) -> dict[str, Any]:
+    return await _run(_wait_sync, title, name, timeout)
+
+
+async def scroll(
+    title: str,
+    direction: str = "down",
+    steps: int = 3,
+    delay: float = 0.6,
+    timeout: float = DEFAULT_TIMEOUT,
+) -> dict[str, Any]:
+    return await _run(_scroll_sync, title, direction, steps, delay, timeout)
+
+
+def _navigate_sync(title: str, url: str, timeout: float) -> dict[str, Any]:
+    """Point an existing window at ``url`` through its address bar."""
+    window = _find_window_sync(title, timeout)
+    if window is None:
+        return _result(False, f"no window matching {title!r}")
+    try:
+        window.SetActive()
+        auto = _uia()
+        auto.SendKeys("{Ctrl}l", waitTime=0.05)
+        time.sleep(0.25)
+        auto.SendKeys(url, waitTime=0.02)
+        time.sleep(0.15)
+        auto.SendKey(0x0D)
+        time.sleep(0.4)
+    except Exception as exc:
+        return _result(False, f"{type(exc).__name__}: {exc}")
+    return _result(True, f"navigated to {url}", url=url)
+
+
+async def navigate(title: str, url: str, timeout: float = DEFAULT_TIMEOUT) -> dict[str, Any]:
+    return await _run(_navigate_sync, title, url, timeout)
+
+
+KNOWN_FOLDERS = {
+    "downloads": "Downloads",
+    "documents": "Documents",
+    "desktop": "Desktop",
+    "pictures": "Pictures",
+    "music": "Music",
+    "videos": "Videos",
+}
+
+
+def _folder_path(name: str) -> Path | None:
+    key = _norm(name)
+    if key in KNOWN_FOLDERS:
+        candidate = Path.home() / KNOWN_FOLDERS[key]
+        if candidate.is_dir():
+            return candidate
+        onedrive = Path(os.environ.get("OneDrive", "")) / KNOWN_FOLDERS[key]
+        if onedrive.is_dir():
+            return onedrive
+        return None
+    candidate = Path(os.path.expandvars(os.path.expanduser(name)))
+    return candidate if candidate.is_dir() else None
+
+
+def _explorer_sync(target: str) -> dict[str, Any]:
+    path = _folder_path(target)
+    if path is None:
+        return _result(False, f"folder not found: {target}")
+    try:
+        subprocess.Popen(["explorer.exe", str(path)])
+    except OSError as exc:
+        return _result(False, f"explorer failed: {exc}")
+    return _result(True, f"opened {path}", path=str(path))
+
+
+async def explorer_open(target: str) -> dict[str, Any]:
+    return await _run(_explorer_sync, target)
+
+
+def _windows_version_sync() -> dict[str, Any]:
+    import platform
+
+    return _result(
+        True,
+        f"{platform.system()} {platform.release()} {platform.version()}",
+        system=platform.system(),
+        release=platform.release(),
+        version=platform.version(),
+        build=platform.win32_ver()[1] if hasattr(platform, "win32_ver") else "",
+        machine=platform.machine(),
+    )
+
+
+async def windows_version() -> dict[str, Any]:
+    return await _run(_windows_version_sync)
+
+
+def _click_ui_sync(
+    description: str, action: str, window_title: str, timeout: float
+) -> dict[str, Any]:
+    """Find a visible element by its accessible name, move the real cursor to
+    it and click — never a guessed coordinate."""
+    import ctypes
+
+    description = (description or "").strip()
+    if not description:
+        return _result(False, "describe which button or control to click", status="no_description")
+    auto = _uia()
+    tokens = [t for t in _norm(description).split() if len(t) > 2]
+    if not tokens:
+        tokens = [_norm(description)]
+    host = _find_window_sync(window_title, timeout) if (window_title or "").strip() else None
+    root = host if host is not None else auto.GetForegroundControl()
+    if root is None:
+        return _result(False, "no window to search; name the app or click somewhere visible", status="no_window")
+
+    matches: list[tuple[int, Any, str]] = []
+    scanned = 0
+
+    def _walk(control, depth):
+        nonlocal scanned
+        if depth > 9 or scanned > 900:
+            return
+        for child in control.GetChildren():
+            scanned += 1
+            if scanned > 900:
+                return
+            try:
+                name = _norm(child.Name or "")
+            except Exception:
+                continue
+            if name:
+                hit = sum(1 for t in tokens if t in name)
+                if hit:
+                    matches.append((hit, child, name))
+            _walk(child, depth + 1)
+
+    deadline = time.monotonic() + max(1.5, timeout)
+    while time.monotonic() < deadline and not matches:
+        matches.clear()
+        _walk(root, 0)
+        if not matches:
+            time.sleep(0.5)
+
+    if not matches:
+        return _result(
+            False,
+            f"no element matching {description!r} was found on screen — nothing was clicked",
+            status="element_not_found",
+        )
+    matches.sort(key=lambda m: m[0], reverse=True)
+    top = matches[0][0]
+    tied = [m for m in matches if m[0] == top]
+    distinct = []
+    seen: set[str] = set()
+    for _, _, name in tied:
+        if name not in seen:
+            seen.add(name)
+            distinct.append(name)
+    if len(distinct) > 1:
+        return _result(
+            False,
+            f"multiple controls match {description!r}: {distinct[:5]} — tell me which one",
+            status="ambiguous",
+            candidates=distinct[:5],
+        )
+    control = tied[0][1]
+    try:
+        x, y = control.GetClickablePoint()
+    except Exception:
+        rect = control.BoundingRectangle
+        x, y = (rect.left + rect.right) // 2, (rect.top + rect.bottom) // 2
+    x, y = int(x), int(y)
+    u32 = ctypes.windll.user32
+    u32.SetCursorPos(x, y)
+    time.sleep(0.15)
+    actions = {
+        "click": (2, 4),
+        "left": (2, 4),
+        "double": (2 | 4, 2 | 4),  # handled below
+        "right": (8, 16),
+    }
+    if action == "double":
+        for _ in range(2):
+            u32.mouse_event(2, 0, 0, 0, 0)
+            u32.mouse_event(4, 0, 0, 0, 0)
+    else:
+        down, up = actions.get(action or "click", (2, 4))
+        u32.mouse_event(down, 0, 0, 0, 0)
+        u32.mouse_event(up, 0, 0, 0, 0)
+    time.sleep(0.3)
+    cx, cy = ctypes.c_long(0), ctypes.c_long(0)
+    u32.GetCursorPos(ctypes.byref(cx), ctypes.byref(cy))
+    return _result(
+        True,
+        f"{action or 'click'}ed {tied[0][2][:60]!r} at ({x}, {y}); cursor is there now",
+        element=tied[0][2][:80],
+        x=x,
+        y=y,
+        cursor=(int(cx.value), int(cy.value)),
+        action=action or "click",
+        scanned=scanned,
+    )
+
+
+async def click_ui(
+    description: str, action: str = "click", window_title: str = "", timeout: float = 12.0
+) -> dict[str, Any]:
+    return await _run(_click_ui_sync, description, action, window_title, timeout)

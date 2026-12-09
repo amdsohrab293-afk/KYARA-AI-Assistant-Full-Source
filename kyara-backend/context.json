@@ -1,0 +1,920 @@
+{
+  "t2": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "another song",
+    "youtube_mode": "play",
+    "updated": 1795080924.847326
+  },
+  "c1": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "believer",
+    "youtube_mode": "play",
+    "updated": 1795081235.069357
+  },
+  "s1": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "believer",
+    "youtube_mode": "play",
+    "updated": 1795081333.7107866
+  },
+  "w1": {
+    "last_tool": "pc_scroll",
+    "youtube_query": "believer",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795081431.6737819,
+    "scrolled": true
+  },
+  "tg:9224170958": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "tarak mehta ka ooltah chasmah ep 3000",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795084093.1113
+  },
+  "ui-dup": {
+    "last_tool": "pc_battery",
+    "updated": 1795243965.7934856
+  },
+  "p12": {
+    "last_tool": "pc_battery",
+    "updated": 1795245026.527342
+  },
+  "p14u": {
+    "last_tool": "pc_battery",
+    "updated": 1795247822.5818675
+  },
+  "p15u": {
+    "last_tool": "pc_battery",
+    "updated": 1795248526.185188
+  },
+  "n1": {
+    "last_tool": "pc_open_url",
+    "updated": 1795249105.5904884
+  },
+  "n2": {
+    "last_tool": "pc_browser",
+    "updated": 1795249107.3608024
+  },
+  "f1": {
+    "last_tool": "pc_browser",
+    "updated": 1795249158.0600934
+  },
+  "f2": {
+    "last_tool": "pc_browser",
+    "updated": 1795249158.1142101
+  },
+  "f3": {
+    "last_tool": "pc_browser",
+    "updated": 1795249160.0062177
+  },
+  "g1": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "believer",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795249182.7556503
+  },
+  "h1": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "believer",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795249313.7722986
+  },
+  "h2": {
+    "last_tool": "pc_youtube_media",
+    "updated": 1795249316.400048
+  },
+  "h3": {
+    "last_tool": "pc_youtube_media",
+    "updated": 1795249318.45823
+  },
+  "d1": {
+    "last_tool": "pc_open_app",
+    "app": "notepad",
+    "updated": 1795256830.355595
+  },
+  "d2": {
+    "last_tool": "pc_open_app",
+    "app": "calc",
+    "updated": 1795256831.5638678
+  },
+  "d3": {
+    "last_tool": "pc_window",
+    "updated": 1795256832.3285723
+  },
+  "d4": {
+    "last_tool": "pc_open_app",
+    "app": "explorer",
+    "updated": 1795256833.775794
+  },
+  "d5": {
+    "last_tool": "pc_explorer",
+    "updated": 1795256833.8246572
+  },
+  "e1": {
+    "last_tool": "pc_win_type",
+    "updated": 1795256898.6470582
+  },
+  "e3": {
+    "last_tool": "pc_window",
+    "updated": 1795256909.1958072
+  },
+  "e4": {
+    "last_tool": "pc_window",
+    "updated": 1795256911.0451453
+  },
+  "r1": {
+    "last_tool": "pc_open_app",
+    "app": "notepad",
+    "updated": 1795257203.7378285
+  },
+  "r2": {
+    "last_tool": "pc_window",
+    "updated": 1795257206.0643435
+  },
+  "r3": {
+    "last_tool": "pc_win_keys",
+    "updated": 1795257207.9181356
+  },
+  "L3": {
+    "last_tool": "pc_learn",
+    "updated": 1795257515.14144
+  },
+  "L4": {
+    "last_tool": "pc_learn",
+    "updated": 1795257515.1535332
+  },
+  "L5": {
+    "last_tool": "pc_learn",
+    "updated": 1795257544.3407953
+  },
+  "S1": {
+    "last_tool": "pc_open_url",
+    "updated": 1795416161.4759161
+  },
+  "S2": {
+    "last_tool": "pc_open_url",
+    "updated": 1795258106.1695318
+  },
+  "S3": {
+    "last_tool": "pc_open_app",
+    "app": "notepad",
+    "updated": 1795258107.8949645
+  },
+  "T1": {
+    "last_tool": "pc_open_url",
+    "updated": 1795258147.4262762
+  },
+  "T2": {
+    "last_tool": "pc_open_app",
+    "app": "notepad",
+    "updated": 1795258148.8991895
+  },
+  "V1": {
+    "last_tool": "pc_open_url",
+    "updated": 1795258666.7222307
+  },
+  "V2": {
+    "last_tool": "pc_open_app",
+    "app": "notepad",
+    "updated": 1795258667.8956692
+  },
+  "A1": {
+    "last_tool": "pc_learn",
+    "updated": 1795259115.281937
+  },
+  "A2": {
+    "last_tool": "pc_learn",
+    "updated": 1795259115.2920418
+  },
+  "B1": {
+    "last_tool": "pc_open_url",
+    "updated": 1795259132.4891875
+  },
+  "B2": {
+    "last_tool": "pc_open_app",
+    "app": "notepad",
+    "updated": 1795259133.624235
+  },
+  "C1": {
+    "last_tool": "pc_learn",
+    "updated": 1795259165.0516708
+  },
+  "C2": {
+    "last_tool": "pc_learn",
+    "updated": 1795259165.0753226
+  },
+  "D1": {
+    "last_tool": "pc_learn",
+    "updated": 1795259262.9825394
+  },
+  "D2": {
+    "last_tool": "pc_open_url",
+    "updated": 1795259263.9556575
+  },
+  "D3": {
+    "last_tool": "pc_learn",
+    "updated": 1795259263.9718432
+  },
+  "D4": {
+    "last_tool": "pc_open_url",
+    "updated": 1795259265.081738
+  },
+  "U2": {
+    "last_tool": "pc_open_url",
+    "updated": 1795260172.186882
+  },
+  "W2": {
+    "last_tool": "pc_open_url",
+    "updated": 1795260238.970746
+  },
+  "X1": {
+    "last_tool": "pc_learn",
+    "updated": 1795260318.147574
+  },
+  "X2": {
+    "last_tool": "pc_open_url",
+    "updated": 1795260319.0932438
+  },
+  "Y1": {
+    "last_tool": "pc_open_url",
+    "updated": 1795260361.2958834
+  },
+  "Y2": {
+    "last_tool": "pc_learn",
+    "updated": 1795260361.3425248
+  },
+  "Y3": {
+    "last_tool": "pc_open_url",
+    "updated": 1795260365.276643
+  },
+  "Y4": {
+    "last_tool": "pc_learn",
+    "updated": 1795260365.46923
+  },
+  "Y5": {
+    "last_tool": "pc_open_url",
+    "updated": 1795260366.4385777
+  },
+  "Z1": {
+    "last_tool": "pc_learn",
+    "updated": 1795260374.7300746
+  },
+  "Z2": {
+    "last_tool": "pc_learn",
+    "updated": 1795260374.7428246
+  },
+  "AA1": {
+    "last_tool": "pc_learn",
+    "updated": 1795260416.3482318
+  },
+  "AA2": {
+    "last_tool": "pc_open_url",
+    "updated": 1795260417.2010968
+  },
+  "AA3": {
+    "last_tool": "pc_open_app",
+    "app": "notepad",
+    "updated": 1795260418.7229903
+  },
+  "P1": {
+    "last_tool": "pc_open_url",
+    "updated": 1795420854.8694453
+  },
+  "P2": {
+    "last_tool": "pc_learn",
+    "app": "notepad",
+    "updated": 1795420855.1172206
+  },
+  "U1": {
+    "last_tool": "pc_open_url",
+    "updated": 1795269940.8490589
+  },
+  "kyara-ui": {
+    "last_tool": "pc_browser",
+    "updated": 1796369884.263766,
+    "app": "chrome",
+    "youtube_query": "barsat karna",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "settings_page": "home",
+    "whatsapp_contact": "sohrab",
+    "last_contact": "sohrab"
+  },
+  "default": {
+    "last_tool": "pc_whatsapp_search",
+    "updated": 1796553109.865388,
+    "app": "notepad"
+  },
+  "stream-test": {
+    "last_tool": "pc_open_app",
+    "updated": 1795324465.1115625,
+    "app": "notepad"
+  },
+  "chat-test": {
+    "last_tool": "pc_open_app",
+    "updated": 1795324475.9999435,
+    "app": "notepad"
+  },
+  "test_184": {
+    "last_tool": "pc_open_app",
+    "updated": 1795335305.28425,
+    "app": "notepad"
+  },
+  "test_debug": {
+    "last_tool": "pc_open_url",
+    "updated": 1795335316.31909
+  },
+  "test_chat_184": {
+    "last_tool": "pc_open_app",
+    "updated": 1795335382.4550822,
+    "app": "notepad"
+  },
+  "fix1": {
+    "last_tool": "pc_learn",
+    "updated": 1795410367.2250547
+  },
+  "N1": {
+    "last_tool": "pc_open_url",
+    "updated": 1795416125.1791918
+  },
+  "N2": {
+    "last_tool": "pc_open_app",
+    "app": "notepad",
+    "updated": 1795416128.296052
+  },
+  "Q1": {
+    "last_tool": "pc_open_url",
+    "updated": 1795416240.1463928
+  },
+  "Q2": {
+    "last_tool": "pc_open_url",
+    "updated": 1795416241.2600477
+  },
+  "Q3": {
+    "last_tool": "pc_open_app",
+    "app": "notepad",
+    "updated": 1795416245.2125437
+  },
+  "UI1": {
+    "last_tool": "pc_open_url",
+    "updated": 1795416737.3307676
+  },
+  "FG1": {
+    "last_tool": "pc_open_url",
+    "updated": 1795417269.6410592
+  },
+  "FG2": {
+    "last_tool": "pc_open_url",
+    "updated": 1795417279.9764967
+  },
+  "FG3": {
+    "last_tool": "pc_open_url",
+    "updated": 1795417299.4233303
+  },
+  "G2": {
+    "last_tool": "pc_open_url",
+    "updated": 1795417476.4771526
+  },
+  "G3": {
+    "last_tool": "pc_open_app",
+    "app": "notepad",
+    "updated": 1795417489.0836265
+  },
+  "G4": {
+    "last_tool": "pc_open_url",
+    "updated": 1795417550.2366614
+  },
+  "UI9": {
+    "last_tool": "pc_open_url",
+    "updated": 1795417946.4156475
+  },
+  "fg-notepad": {
+    "last_tool": "pc_open_app",
+    "app": "notepad",
+    "updated": 1795419310.509436
+  },
+  "fg-calculator": {
+    "last_tool": "pc_open_app",
+    "app": "calc",
+    "updated": 1795419312.139363
+  },
+  "fg-explorer": {
+    "last_tool": "pc_open_app",
+    "app": "explorer",
+    "updated": 1795419314.871198
+  },
+  "fg2-edge": {
+    "last_tool": "pc_open_app",
+    "app": "msedge",
+    "updated": 1795419324.5825784
+  },
+  "fg2-youtube": {
+    "last_tool": "pc_open_url",
+    "updated": 1795419342.9720812
+  },
+  "fg2-chrome": {
+    "last_tool": "pc_open_app",
+    "app": "chrome",
+    "updated": 1795419337.3246915
+  },
+  "P20B": {
+    "last_tool": "pc_screenshot",
+    "updated": 1795443964.1492245
+  },
+  "P20D": {
+    "last_tool": "pc_screenshot",
+    "updated": 1795444899.1440384
+  },
+  "P20R1": {
+    "last_tool": "pc_screenshot",
+    "updated": 1795446262.8388495
+  },
+  "P20R2": {
+    "last_tool": "pc_screenshot",
+    "updated": 1795446263.5374715
+  },
+  "OCR9": {
+    "last_tool": "pc_open_app",
+    "app": "notepad",
+    "updated": 1795447416.1035779
+  },
+  "RK1": {
+    "last_tool": "pc_screen_understand",
+    "updated": 1795499259.312842
+  },
+  "RL1": {
+    "last_tool": "pc_screen_understand",
+    "updated": 1795499446.0517852
+  },
+  "RN1": {
+    "last_tool": "pc_screen_understand",
+    "updated": 1795499976.9580522
+  },
+  "t1-live-test": {
+    "last_tool": "pc_battery",
+    "updated": 1795590487.252952
+  },
+  "t1-sse-test": {
+    "last_tool": "pc_volume",
+    "updated": 1795590497.8511732
+  },
+  "t2-live": {
+    "last_tool": "pc_battery",
+    "updated": 1795593578.9145956
+  },
+  "t2-live-test": {
+    "last_tool": "pc_settings",
+    "updated": 1795592815.9039674,
+    "settings_page": "display"
+  },
+  "t2-chain-test": {
+    "last_tool": "pc_settings",
+    "updated": 1795592886.0465271,
+    "settings_page": "display"
+  },
+  "probe-1795593648884": {
+    "last_tool": "pc_volume",
+    "updated": 1795593650.4477873
+  },
+  "t2-live-verify": {
+    "last_tool": "pc_volume",
+    "updated": 1795593738.3208244
+  },
+  "t2drain13044": {
+    "last_tool": "pc_battery",
+    "updated": 1795593939.8188212
+  },
+  "t2-restore": {
+    "last_tool": "pc_volume",
+    "updated": 1795593966.4512246
+  },
+  "wtest": {
+    "last_tool": "pc_open_first",
+    "updated": 1795601710.4451833
+  },
+  "wprobe": {
+    "last_tool": "pc_window",
+    "updated": 1795705035.1437023
+  },
+  "as8": {
+    "last_tool": "pc_whatsapp_send",
+    "updated": 1795758318.099067
+  },
+  "as9": {
+    "last_tool": "pc_whatsapp_send",
+    "updated": 1795758321.92682
+  },
+  "as12": {
+    "last_tool": "pc_win_type",
+    "updated": 1795758371.9764462
+  },
+  "dup1": {
+    "last_tool": "pc_whatsapp_send",
+    "updated": 1795761755.8876693
+  },
+  "soh1": {
+    "last_tool": "pc_whatsapp_send",
+    "updated": 1795762628.3597865
+  },
+  "soh2": {
+    "last_tool": "pc_whatsapp_send",
+    "updated": 1795762661.200309
+  },
+  "rt1": {
+    "last_tool": "pc_whatsapp_send",
+    "updated": 1795770570.1125863
+  },
+  "rt3": {
+    "last_tool": "pc_whatsapp_compose",
+    "whatsapp_contact": "panoti",
+    "whatsapp_draft": "kal milte hain",
+    "updated": 1795770614.054986
+  },
+  "rt4": {
+    "last_tool": "pc_whatsapp_send",
+    "updated": 1795770644.8038957
+  },
+  "rt5": {
+    "last_tool": "pc_whatsapp_send",
+    "updated": 1795770644.8255718
+  },
+  "rtf4": {
+    "last_tool": "pc_whatsapp_send",
+    "updated": 1795771474.417922
+  },
+  "rb1": {
+    "last_tool": "pc_whatsapp_send",
+    "updated": 1795772587.0449324
+  },
+  "rb2": {
+    "last_tool": "pc_whatsapp_send",
+    "updated": 1795772625.9264255
+  },
+  "rb3": {
+    "last_tool": "pc_whatsapp_compose",
+    "whatsapp_contact": "panoti",
+    "whatsapp_draft": "kal milte hain",
+    "updated": 1795772661.6064024
+  },
+  "rb4": {
+    "last_tool": "pc_whatsapp_send",
+    "updated": 1795772688.869466
+  },
+  "rb5": {
+    "last_tool": "pc_whatsapp_send",
+    "updated": 1795772688.8918962
+  },
+  "sohrab-final-1": {
+    "last_tool": "pc_learn",
+    "updated": 1795776580.1058617
+  },
+  "wafix-final": {
+    "last_tool": "pc_whatsapp_send",
+    "updated": 1795795078.0075557
+  },
+  "univ-1": {
+    "last_tool": "pc_whatsapp_send",
+    "updated": 1795796526.60453
+  },
+  "univ-2": {
+    "last_tool": "pc_whatsapp_send",
+    "updated": 1795796709.9316971
+  },
+  "autonomy-test": {
+    "last_tool": "pc_open_first",
+    "updated": 1795844241.910552
+  },
+  "yt-ad-2": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "lofi hip hop",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795847637.8465939
+  },
+  "yt-ad-3": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "lofi hip hop",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795848109.3511345
+  },
+  "yt-ad-4": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "lofi hip hop",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795848375.1781056
+  },
+  "yt-ad-5": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "lofi hip hop",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795848441.8379164
+  },
+  "yt-ad-6": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "lofi hip hop",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795848637.8503768
+  },
+  "yt-ad-7": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "lofi hip hop",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795848798.8555439
+  },
+  "yt-ad-8": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "lofi hip hop",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795848959.9495435
+  },
+  "yt-ad-9": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "lofi hip hop",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795849108.5698364
+  },
+  "yt-ad-10": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "lofi hip hop",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795849231.1417441
+  },
+  "yt-ad-11": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "lofi hip hop",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795849382.3470347
+  },
+  "yt-ad-final": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "lofi hip hop",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795849834.45263
+  },
+  "operator-1": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "karo, no ads",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795853251.3283207
+  },
+  "operator-2": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "karo, no ads",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795853328.0791624
+  },
+  "operator-3": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "barsaat song play",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795853423.9631667
+  },
+  "operator-4": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "barsaat song play",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795853572.1448092
+  },
+  "uitest-1": {
+    "last_tool": "pc_screen_understand",
+    "updated": 1795855076.0640357
+  },
+  "yt-verify": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "kesariya song play",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795855127.2026281
+  },
+  "perf-fresh-1": {
+    "last_tool": "pc_open_first",
+    "updated": 1795859219.1165347
+  },
+  "perf-fresh-2": {
+    "last_tool": "pc_volume",
+    "updated": 1795859227.905493
+  },
+  "perf-open c-31800": {
+    "last_tool": "pc_open_first",
+    "updated": 1795859265.388266
+  },
+  "perf-set vo-88500": {
+    "last_tool": "pc_volume",
+    "updated": 1795859276.1402242
+  },
+  "mem-2": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "kesariya",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795859788.142974
+  },
+  "mem10": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "barsaat",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795860073.0968843
+  },
+  "mem11": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "kesariya",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795860092.2543683
+  },
+  "persist-test": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "barsaat",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795860309.0632966
+  },
+  "final-check": {
+    "last_tool": "pc_youtube_play",
+    "updated": 1795863423.041807,
+    "youtube_query": "kesariya",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome"
+  },
+  "wa-e2e": {
+    "last_tool": "pc_whatsapp_send",
+    "updated": 1795881176.078294
+  },
+  "wa-rand": {
+    "last_tool": "pc_whatsapp_send",
+    "updated": 1795881326.9224277
+  },
+  "wa-univ": {
+    "last_tool": "pc_whatsapp_send",
+    "updated": 1795882775.5438826
+  },
+  "wa-univ2": {
+    "last_tool": "pc_whatsapp_send",
+    "updated": 1795883271.5488482
+  },
+  "wa-panoti": {
+    "last_tool": "pc_whatsapp_send",
+    "updated": 1795884341.2888587
+  },
+  "wa-panoti2": {
+    "last_tool": "pc_whatsapp_send",
+    "updated": 1795884615.1310167
+  },
+  "wa-11": {
+    "last_tool": "pc_whatsapp_send",
+    "updated": 1795884649.3107748
+  },
+  "wa-music2": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "mind relaxing songs",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795928173.2055905
+  },
+  "wa-music3": {
+    "last_tool": "pc_youtube_play",
+    "youtube_query": "sad hindi songs",
+    "youtube_mode": "play",
+    "window": "YouTube",
+    "app": "chrome",
+    "updated": 1795928602.921063
+  },
+  "wa-tabs": {
+    "last_tool": "pc_open_first",
+    "updated": 1795929484.366455
+  },
+  "wa-tabfix": {
+    "last_tool": "pc_open_first",
+    "updated": 1795929609.8319428
+  },
+  "wa-t2": {
+    "last_tool": "pc_open_first",
+    "updated": 1795929679.3271801
+  },
+  "cmp-main": {
+    "last_tool": "pc_browser",
+    "updated": 1795932534.4088907
+  },
+  "cmp-focus": {
+    "last_tool": "pc_browser",
+    "updated": 1795932535.4682167
+  },
+  "ui": {
+    "last_tool": "pc_browser",
+    "updated": 1795932650.066014
+  },
+  "tts-test": {
+    "last_tool": "pc_open_first",
+    "updated": 1795934581.8800917
+  },
+  "sem-live": {
+    "last_tool": "pc_whatsapp_send",
+    "whatsapp_contact": "sohrab",
+    "last_contact": "sohrab",
+    "updated": 1795936757.3251805
+  },
+  "sem-live2": {
+    "last_tool": "pc_whatsapp_send",
+    "whatsapp_contact": "sohrab",
+    "last_contact": "sohrab",
+    "updated": 1795936745.96726
+  },
+  "sem-browser": {
+    "last_tool": "pc_open_first",
+    "updated": 1795936787.055466
+  },
+  "sem-b2": {
+    "last_tool": "pc_open_first",
+    "updated": 1795936870.8433974
+  },
+  "sem-b3": {
+    "last_tool": "pc_open_first",
+    "updated": 1795936938.0048587
+  },
+  "wa-kholo2": {
+    "last_tool": "pc_whatsapp_send",
+    "whatsapp_contact": "sohrab",
+    "last_contact": "sohrab",
+    "updated": 1795938341.2993
+  },
+  "wa-uni1147": {
+    "last_tool": "pc_whatsapp_send",
+    "whatsapp_contact": "sohrab",
+    "last_contact": "sohrab",
+    "updated": 1795939017.9338348
+  },
+  "wa-uni1147b": {
+    "last_tool": "pc_whatsapp_send",
+    "whatsapp_contact": "sohrab",
+    "last_contact": "sohrab",
+    "updated": 1795939019.9528375
+  },
+  "wa-tab3": {
+    "last_tool": "pc_browser",
+    "updated": 1795940141.7365167
+  },
+  "wa-tab4": {
+    "last_tool": "pc_browser",
+    "updated": 1795940318.8273144
+  },
+  "wa-nosess": {
+    "last_tool": "pc_open_first",
+    "updated": 1795940756.6032174
+  },
+  "stage0-verify": {
+    "last_tool": "pc_battery",
+    "updated": 1796297662.1796849
+  },
+  "restart-verify": {
+    "last_tool": "pc_battery",
+    "updated": 1796361539.126757
+  },
+  "autonomy-live": {
+    "last_tool": "pc_battery",
+    "updated": 1796365174.5775297
+  }
+}

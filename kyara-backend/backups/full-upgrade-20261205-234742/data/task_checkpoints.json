@@ -1,0 +1,203 @@
+{
+  "sessions": {
+    "kyara-ui": {
+      "task_id": "39ef8fdd2b51",
+      "user_request": "mai kah raha is number ko whasapp mein save karo new contact par click karo form fill karo aur save karo aur save hone ke bad usi number par hi likhkar bhej dena taki wo number front pe show hone lage.",
+      "objective": "mai kah raha is number ko whasapp mein save karo new contact par click karo form fill karo aur save karo aur save hone ke bad usi number par hi likhkar bhej dena taki wo number front pe show hone lage",
+      "status": "checkpointed",
+      "phase": "acting",
+      "completed_steps": [
+        "pc_open_app: {\"ok\": true, \"message\": \"whatsapp already running, activated 'WhatsApp'\", \"app\": \"whatsapp\", \"pid\": 17148, \"activated\": ",
+        "pc_win_inspect: {\"ok\": true, \"message\": \"13 controls\", \"controls\": [{\"name\": \"Non Client Input Sink Window\", \"type\": \"PaneControl\", \"dep",
+        "pc_screen_understand: {\"ok\": true, \"status\": \"completed\", \"message\": \"10 located controls, 61 ocr words\", \"window\": \"WhatsApp\", \"window_rect\":",
+        "pc_mouse: {\"ok\": true, \"message\": \"click at 523,428\", \"x\": 523, \"y\": 428, \"_timing\": {\"worker_ms\": 1147}}",
+        "pc_screen_understand: {\"ok\": true, \"status\": \"completed\", \"message\": \"10 located controls, 43 ocr words\", \"window\": \"WhatsApp\", \"window_rect\":",
+        "pc_mouse: {\"ok\": true, \"message\": \"click at 154,236\", \"x\": 154, \"y\": 236, \"_timing\": {\"worker_ms\": 1114}}",
+        "pc_win_type: {\"ok\": true, \"message\": \"typed into focused window\", \"_timing\": {\"worker_ms\": 1294}}",
+        "pc_win_keys: {\"ok\": true, \"message\": \"sent {TAB}\", \"_timing\": {\"worker_ms\": 1220}}",
+        "pc_screen_understand: {\"ok\": true, \"status\": \"completed\", \"message\": \"10 located controls, 40 ocr words\", \"window\": \"WhatsApp\", \"window_rect\":"
+      ],
+      "pending_steps": [
+        "no progress after repeated or failing tool calls (limit reached)"
+      ],
+      "verified_outcomes": [
+        "pc_open_app: {\"ok\": true, \"message\": \"whatsapp already running, activated 'WhatsApp'\", \"app\": \"whatsapp\", \"pid\": 17148, \"activated\": "
+      ],
+      "unverified_outcomes": [
+        "pc_mouse: {\"ok\": true, \"message\": \"click at 523,428\", \"x\": 523, \"y\": 428, \"_timing\": {\"worker_ms\": 1147}}",
+        "pc_mouse: {\"ok\": true, \"message\": \"click at 154,236\", \"x\": 154, \"y\": 236, \"_timing\": {\"worker_ms\": 1114}}",
+        "pc_win_type: {\"ok\": true, \"message\": \"typed into focused window\", \"_timing\": {\"worker_ms\": 1294}}",
+        "pc_win_keys: {\"ok\": true, \"message\": \"sent {TAB}\", \"_timing\": {\"worker_ms\": 1220}}"
+      ],
+      "screen_context": "{\"ok\": true, \"status\": \"completed\", \"message\": \"10 located controls, 40 ocr words\", \"window\": \"WhatsApp\", \"window_rect\": {\"left\": 0, \"top\": 65, \"right\": 800, \"b",
+      "tool_history": [
+        {
+          "tool": "pc_whatsapp_save_contact",
+          "ok": false,
+          "summary": "{\"ok\": false, \"error\": \"pc_whatsapp_save_contact timed out\", \"status\": \"uncertain\"}"
+        },
+        {
+          "tool": "pc_win_list",
+          "ok": false,
+          "summary": "{\"ok\": false, \"message\": \"automation worker failed (exit 1): Traceback (most recent call last):\\r\\n  File \\\"C:\\\\Users\\\\HP\\\\Desktop\\\\Kyara AI assistant\\\\kyara-ba"
+        },
+        {
+          "tool": "pc_open_app",
+          "ok": true,
+          "summary": "{\"ok\": true, \"message\": \"whatsapp already running, activated 'WhatsApp'\", \"app\": \"whatsapp\", \"pid\": 17148, \"activated\": true, \"verified\": true, \"window\": \"Whats"
+        },
+        {
+          "tool": "pc_win_inspect",
+          "ok": true,
+          "summary": "{\"ok\": true, \"message\": \"13 controls\", \"controls\": [{\"name\": \"Non Client Input Sink Window\", \"type\": \"PaneControl\", \"depth\": 4, \"rect\": {\"left\": 8, \"top\": 65, \""
+        },
+        {
+          "tool": "pc_screen_understand",
+          "ok": true,
+          "summary": "{\"ok\": true, \"status\": \"completed\", \"message\": \"10 located controls, 61 ocr words\", \"window\": \"WhatsApp\", \"window_rect\": {\"left\": 0, \"top\": 65, \"right\": 800, \"b"
+        },
+        {
+          "tool": "pc_mouse",
+          "ok": true,
+          "summary": "{\"ok\": true, \"message\": \"click at 523,428\", \"x\": 523, \"y\": 428, \"_timing\": {\"worker_ms\": 1147}}"
+        },
+        {
+          "tool": "pc_screen_understand",
+          "ok": true,
+          "summary": "{\"ok\": true, \"status\": \"completed\", \"message\": \"10 located controls, 43 ocr words\", \"window\": \"WhatsApp\", \"window_rect\": {\"left\": 0, \"top\": 65, \"right\": 800, \"b"
+        },
+        {
+          "tool": "pc_mouse",
+          "ok": true,
+          "summary": "{\"ok\": true, \"message\": \"click at 154,236\", \"x\": 154, \"y\": 236, \"_timing\": {\"worker_ms\": 1114}}"
+        },
+        {
+          "tool": "pc_win_type",
+          "ok": true,
+          "summary": "{\"ok\": true, \"message\": \"typed into focused window\", \"_timing\": {\"worker_ms\": 1294}}"
+        },
+        {
+          "tool": "pc_win_keys",
+          "ok": true,
+          "summary": "{\"ok\": true, \"message\": \"sent {TAB}\", \"_timing\": {\"worker_ms\": 1220}}"
+        },
+        {
+          "tool": "pc_screen_understand",
+          "ok": true,
+          "summary": "{\"ok\": true, \"status\": \"completed\", \"message\": \"10 located controls, 40 ocr words\", \"window\": \"WhatsApp\", \"window_rect\": {\"left\": 0, \"top\": 65, \"right\": 800, \"b"
+        }
+      ],
+      "failures": [
+        {
+          "tool": "pc_whatsapp_save_contact",
+          "error": "{\"ok\": false, \"error\": \"pc_whatsapp_save_contact timed out\", \"status\": \"uncertain\"}"
+        },
+        {
+          "tool": "pc_win_list",
+          "error": "{\"ok\": false, \"message\": \"automation worker failed (exit 1): Traceback (most recent call last):\\r\\n  File \\\"C:\\\\Users\\\\HP\\\\Desktop\\\\Kyara AI assistant\\\\kyara-ba"
+        }
+      ],
+      "completed_side_effect_sigs": [
+        "pc_mouse:{\"action\": \"click\", \"x\": 154, \"y\": 236}",
+        "pc_mouse:{\"action\": \"click\", \"x\": 523, \"y\": 428}",
+        "pc_win_keys:{\"keys\": \"{TAB}\", \"title\": \"WhatsApp\"}",
+        "pc_win_type:{\"text\": \"ravikiran\", \"title\": \"WhatsApp\"}"
+      ],
+      "approval_state": {
+        "denied": []
+      },
+      "protected_values": {
+        "numbers": [],
+        "names": []
+      },
+      "budget": {
+        "complexity": "complex",
+        "initial_rounds": 30,
+        "current_budget": 30,
+        "hard_rounds": 36,
+        "rounds_used": 13,
+        "remaining_rounds": 17,
+        "tool_calls": 11,
+        "tool_budget": 60,
+        "elapsed_s": 117.9,
+        "time_budget_s": 360,
+        "window_index": 1,
+        "max_windows": 2,
+        "provider_errors": 0
+      },
+      "session": "kyara-ui",
+      "updated_at": "2026-12-05T07:14:03Z"
+    },
+    "default": {
+      "task_id": "6aab2e3d5f78",
+      "user_request": "Inspect the open Calculator window with pc_win_inspect and list its visible buttons.",
+      "objective": "Inspect the open Calculator window with pc_win_inspect and list its visible buttons.",
+      "status": "checkpointed",
+      "phase": "observing",
+      "completed_steps": [],
+      "pending_steps": [
+        "no progress after repeated or failing tool calls (limit reached)"
+      ],
+      "verified_outcomes": [],
+      "unverified_outcomes": [],
+      "screen_context": "",
+      "tool_history": [
+        {
+          "tool": "pc_win_inspect",
+          "ok": false,
+          "summary": "{\"ok\": false, \"message\": \"automation worker failed (exit 1): Traceback (most recent call last):\\r\\n  File \\\"C:\\\\Users\\\\HP\\\\Desktop\\\\Kyara AI assistant\\\\kyara-ba"
+        },
+        {
+          "tool": "pc_win_list",
+          "ok": false,
+          "summary": "{\"ok\": false, \"message\": \"automation worker failed (exit 1): Traceback (most recent call last):\\r\\n  File \\\"C:\\\\Users\\\\HP\\\\Desktop\\\\Kyara AI assistant\\\\kyara-ba"
+        },
+        {
+          "tool": "pc_screen_vision",
+          "ok": false,
+          "summary": "{\"ok\": false, \"message\": \"automation worker failed (exit 1): Traceback (most recent call last):\\r\\n  File \\\"C:\\\\Users\\\\HP\\\\Desktop\\\\Kyara AI assistant\\\\kyara-ba"
+        }
+      ],
+      "failures": [
+        {
+          "tool": "pc_win_inspect",
+          "error": "{\"ok\": false, \"message\": \"automation worker failed (exit 1): Traceback (most recent call last):\\r\\n  File \\\"C:\\\\Users\\\\HP\\\\Desktop\\\\Kyara AI assistant\\\\kyara-ba"
+        },
+        {
+          "tool": "pc_win_list",
+          "error": "{\"ok\": false, \"message\": \"automation worker failed (exit 1): Traceback (most recent call last):\\r\\n  File \\\"C:\\\\Users\\\\HP\\\\Desktop\\\\Kyara AI assistant\\\\kyara-ba"
+        },
+        {
+          "tool": "pc_screen_vision",
+          "error": "{\"ok\": false, \"message\": \"automation worker failed (exit 1): Traceback (most recent call last):\\r\\n  File \\\"C:\\\\Users\\\\HP\\\\Desktop\\\\Kyara AI assistant\\\\kyara-ba"
+        }
+      ],
+      "uncertain_actions": [],
+      "completed_side_effect_sigs": [],
+      "approval_state": {
+        "denied": []
+      },
+      "protected_values": {
+        "numbers": [],
+        "names": []
+      },
+      "budget": {
+        "complexity": "medium",
+        "initial_rounds": 20,
+        "current_budget": 20,
+        "hard_rounds": 24,
+        "rounds_used": 3,
+        "remaining_rounds": 17,
+        "tool_calls": 3,
+        "tool_budget": 40,
+        "elapsed_s": 58.4,
+        "time_budget_s": 240,
+        "window_index": 1,
+        "max_windows": 2,
+        "provider_errors": 0
+      },
+      "session": "default",
+      "updated_at": "2026-12-06T07:38:05Z"
+    }
+  }
+}

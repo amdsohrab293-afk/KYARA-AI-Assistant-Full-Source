@@ -1,0 +1,130 @@
+{
+ "id": "79d19692bfa8",
+ "question": "overview of electric vehicle market trends",
+ "mode": "deep",
+ "ts": "2026-11-27T07:13:02",
+ "report": "**Research Report: Overview of Electric Vehicle Market Trends**\n\n---\n\n### Executive Summary\nAvailable source excerpts provide limited quantitative data on global electric vehicle (EV) market trends. The most concrete findings come from U.S. Energy Information Administration (EIA) reports covering 2025‑2026, which indicate a decline in battery electric vehicle (BEV) sales and a concurrent rise in hybrid vehicle sales in the United States, partly linked to the expiration of federal tax credits. Other cited sources (IEA Global EV Outlook 2025/2026, Our World in Data, Statista, IDTechEx) are referenced as authoritative publications but their excerpts contain no specific market data, only descriptions of report scope.\n\n---\n\n### Key Findings\n1. **U.S. BEV sales declined in 2025** while hybrid vehicle sales continued to rise [6].\n2. **Hybrid sales rose further in mid‑2026** as battery electric sales remained lower following the expiration of federal tax credits [5].\n3. **Global EV market data** is tracked by multiple organizations (IEA, Our World in Data, Statista, IDTechEx) but the provided excerpts do not include numerical trends, market shares, or forecasts.\n\n---\n\n### Detailed Analysis\n\n#### United States Market (2025‑2026)\n- **EIA “Today in Energy” brief (February 9, 2026)** states: “Electric vehicle sales fell as hybrid vehicle sales continued to rise in 2025” [6]. This suggests a shift in consumer preference or market dynamics within the U.S. light‑duty vehicle sector during 2025.\n- **EIA “Today in Energy” brief (July 27, 2026)** reports: “Hybrid sales rise while battery electric sales remain lower after tax credit expiration” [5]. The expiration of federal purchase incentives (likely the Clean Vehicle Credit under the Inflation Reduction Act) appears to have dampened BEV demand relative to hybrids.\n\n#### Global Market Monitoring\n- **IEA Global EV Outlook 2025 and 2026** are cited as key annual reports on electric car markets [1][2]. The excerpts show only navigational elements; no sales volumes, growth rates, or regional breakdowns are present.\n- **Our World in Data** maintains a dataset on electric car sales and stocks worldwide, last updated June 2026 [3]. The excerpt notes the climate rationale for EVs but provides no trend numbers.\n- **Statista** offers a market study on electric vehicles including “Global EV market share by manufacturer” [4], but the excerpt lists only topic categories without data.\n- **IDTechEx** publishes a forecast report covering plug‑in hybrid and battery electric cars for 2025‑2045 [7]; the excerpt is a product description with no market figures.\n\n---\n\n### Conflicting Evidence and Limitations\n- **No global or regional quantitative trends** are available in the provided excerpts. All specific numerical claims are absent.\n- **U.S. trends (BEV decline, hybrid rise) may not reflect global patterns**; other major markets (China, Europe) could show different trajectories, but no data is present to confirm or contradict.\n- **Source dates are unknown** for most entries (listed as “date unknown”), making it impossible to assess recency or alignment with the 2025‑2026 EIA briefs.\n- **Potential conflict**: The IEA Global EV Outlook 2026 (source [2]) would presumably include 2025 data, but its excerpt is empty. Without accessing the full reports, it is unclear whether IEA’s global assessment agrees with the U.S.‑specific EIA observations.\n- **Statista and IDTechEx reports are behind paywalls**; only titles and topic lists are visible.\n\n---\n\n### Conclusion\nBased solely on the supplied excerpts, the only documented market trend is a **short‑term U.S. shift in 2025‑2026 away from battery electric vehicles toward hybrids**, associated with the lapse of federal tax incentives. Comprehensive global trends—total sales, market share, manufacturer rankings, technology adoption curves—cannot be derived from the provided material. To produce a complete overview, full reports from IEA, Our World in Data, Statista, and IDTechEx would need to be consulted directly.",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Trends in electric car markets - Global EV Outlook 2025 - IEAIEAClose SearchSearchIEASearchChevron downChevron downChevron downChevron downData explorersData se",
+   "domain": "iea.org",
+   "url": "https://www.iea.org/reports/global-ev-outlook-2025/trends-in-electric-car-markets-2",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 2,
+   "title": "Trends in electric cars - Global EV Outlook 2026 - IEAIEAClose SearchSearchIEASearchChevron downChevron downChevron downChevron downData explorersData setsPolic",
+   "domain": "iea.org",
+   "url": "https://www.iea.org/reports/global-ev-outlook-2026/trends-in-electric-cars",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 3,
+   "title": "Tracking global data on electric vehicles | Our World in Data",
+   "domain": "ourworldindata.org",
+   "url": "https://ourworldindata.org/electric-car-sales",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 4,
+   "title": "Electric Vehicles: market data & analysis | Statista",
+   "domain": "statista.com",
+   "url": "https://www.statista.com/study/103895/electric-vehicles-report/",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 5,
+   "title": "Hybrid sales rise while battery electric sales remain lower after tax credit expiration -\r\n\t\tU.S. Energy Information Administration (EIA)",
+   "domain": "eia.gov",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=67885",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 6,
+   "title": "Electric vehicle sales fell as hybrid vehicle sales continued to rise in 2025 -\r\n\t\tU.S. Energy Information Administration (EIA)",
+   "domain": "eia.gov",
+   "url": "https://www.eia.gov/todayinEnergy/detail.php?id=67144",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 7,
+   "title": "Plug-in Hybrid and Battery Electric Cars 2025-2045: Technologies, Players, Regulations, Market Forecasts: IDTechEx",
+   "domain": "idtechex.com",
+   "url": "https://www.idtechex.com/en/research-report/plug-in-hybrid-and-battery-electric-cars/1043",
+   "published": "",
+   "verified": true
+  }
+ ],
+ "inaccessible": [
+  "https://www.electrive.com/2026/05/18/icct-analysis-maps-global-distribution-of-ev-sales/",
+  "https://www.sciencedirect.com/science/article/pii/S2773153724000057",
+  "https://www.sciencedirect.com/science/article/pii/S2352484724008709"
+ ],
+ "searches": 3,
+ "pages": 10,
+ "notes": [
+  {
+   "title": "Trends in electric car markets - Global EV Outlook 2025 - IEAIEAClose SearchSearchIEASearchChevron downChevron downChevron downChevron downData explorersData se",
+   "url": "https://www.iea.org/reports/global-ev-outlook-2025/trends-in-electric-car-markets-2",
+   "domain": "iea.org",
+   "excerpt": "About News Events Programmes Help centre Skip navigation Energy system Explore the energy system by fuel, technology or sector Fossil Fuels Renewables and Low-Emissions Fuels Transport Industry Buildings Explore all Topics Understand the biggest energy challenges The Middle East and Global Energy Markets Energy Security Tracking COP Energy Goals Artificial Intelligence Investment Critical Minerals Access and Affordability Energy Innovation Climate Change Energy and Gender Access and Affordability Energy Innovation Climate Change Energy and Gender Russia's War on Ukraine Energy and Water Fossil",
+   "query": "What are the global and regional sales growth rates for electric vehicles over the past 5 years",
+   "verified": true
+  },
+  {
+   "title": "Trends in electric cars - Global EV Outlook 2026 - IEAIEAClose SearchSearchIEASearchChevron downChevron downChevron downChevron downData explorersData setsPolic",
+   "url": "https://www.iea.org/reports/global-ev-outlook-2026/trends-in-electric-cars",
+   "domain": "iea.org",
+   "excerpt": "About News Events Programmes Help centre Skip navigation Energy system Explore the energy system by fuel, technology or sector Fossil Fuels Renewables and Low-Emissions Fuels Transport Industry Buildings Explore all Topics Understand the biggest energy challenges The Middle East and Global Energy Markets Energy Security Tracking COP Energy Goals Artificial Intelligence Investment Critical Minerals Access and Affordability Energy Innovation Climate Change Energy and Gender Access and Affordability Energy Innovation Climate Change Energy and Gender Russia's War on Ukraine Energy and Water Fossil",
+   "query": "What are the global and regional sales growth rates for electric vehicles over the past 5 years",
+   "verified": true
+  },
+  {
+   "title": "Tracking global data on electric vehicles | Our World in Data",
+   "url": "https://ourworldindata.org/electric-car-sales",
+   "domain": "ourworldindata.org",
+   "excerpt": "Our World in Data Browse by topic Data Latest Resources About Subscribe Donate Home Energy Tracking global data on electric vehicles Explore data on electric car sales and stocks worldwide. By Hannah Ritchie First published in February 2024. Last updated in June 2026. Cite this article Electric vehicles are an essential solution to decarbonizing transport. Electric cars tend to have a lower carbon footprint than petrol or diesel cars over their lifetimes. While more carbon is emitted in the manufacturing stage, this “carbon debt” tends to pay off quickly once they’re on the road. 1 The carbon ",
+   "query": "What are the global and regional sales growth rates for electric vehicles over the past 5 years",
+   "verified": true
+  },
+  {
+   "title": "Electric Vehicles: market data & analysis | Statista",
+   "url": "https://www.statista.com/study/103895/electric-vehicles-report/",
+   "domain": "statista.com",
+   "excerpt": "Skip to main content Consumer Goods & FMCG E-Commerce Economy & Politics Energy & Environment Health, Pharma & Medtech Internet Media Technology & Telecommunications Transportation & Logistics Travel, Tourism & Hospitality View all industries Global data volume growth Global AI market size Number of generative AI users worldwide Global inflation rate Retail e-commerce sales worldwide Largest economies worldwide Biggest social media platforms by users Global EV market share by manufacturer International tourist arrivals by world region Global annual CO₂ emissions Browse recent statistics Artifi",
+   "query": "What are the global and regional sales growth rates for electric vehicles over the past 5 years",
+   "verified": true
+  },
+  {
+   "title": "Hybrid sales rise while battery electric sales remain lower after tax credit expiration -\r\n\t\tU.S. Energy Information Administration (EIA)",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=67885",
+   "domain": "eia.gov",
+   "excerpt": "Skip to sub-navigation U.S. Energy Information Administration - EIA - Independent Statistics and Analysis Menu Statistics Analysis Tools Education News Search Today in Energy Skip to page content Recent articles Browse by tag liquid fuels natural gas electricity oil/petroleum production/supply crude oil consumption/demand generation prices map states exports/imports international coal renewables weather forecasts/projections gasoline capacity steo (short-term energy outlook) Prices Archive About Glossary FAQS In-brief analysis July 27, 2026 Hybrid sales rise while battery electric sales remain",
+   "query": "How is the market share evolving between battery electric vehicles (BEVs) and plug-in hybrid electric vehicles (PHEVs)",
+   "verified": true
+  },
+  {
+   "title": "Electric vehicle sales fell as hybrid vehicle sales continued to rise in 2025 -\r\n\t\tU.S. Energy Information Administration (EIA)",
+   "url": "https://www.eia.gov/todayinEnergy/detail.php?id=67144",
+   "domain": "eia.gov",
+   "excerpt": "Skip to sub-navigation U.S. Energy Information Administration - EIA - Independent Statistics and Analysis Menu Statistics Analysis Tools Education News Search Today in Energy Skip to page content Recent articles Browse by tag liquid fuels natural gas electricity oil/petroleum production/supply crude oil consumption/demand generation prices map states exports/imports international coal renewables weather forecasts/projections gasoline capacity steo (short-term energy outlook) Prices Archive About Glossary FAQS In-brief analysis February 9, 2026 Electric vehicle sales fell as hybrid vehicle sale",
+   "query": "How is the market share evolving between battery electric vehicles (BEVs) and plug-in hybrid electric vehicles (PHEVs)",
+   "verified": true
+  },
+  {
+   "title": "Plug-in Hybrid and Battery Electric Cars 2025-2045: Technologies, Players, Regulations, Market Forecasts: IDTechEx",
+   "url": "https://www.idtechex.com/en/research-report/plug-in-hybrid-and-battery-electric-cars/1043",
+   "domain": "idtechex.com",
+   "excerpt": "Access Subscription Products Reports Subscriptions Consulting Insights Webinars Research Articles 2037 Outlook Web Journals Timelines About About IDTechEx Our Customers IDTechEx Analysts Meet IDTechEx Careers Contact Access Subscription User Portal My Access Edit Details e-Store Log Out Login Log in/Register e-Store English 日本語 简体中文 한국어 ไทย Deutsch Français Español Italiano Reports Subscriptions Consulting Webinars Research Articles 2037 Outlook Web Journals Timelines About IDTechEx Our Customers IDTechEx Analysts Meet IDTechEx Careers Portal My Access Edit Details e-Store Log Out Log in/Regis",
+   "query": "How is the market share evolving between battery electric vehicles (BEVs) and plug-in hybrid electric vehicles (PHEVs)",
+   "verified": true
+  }
+ ]
+}

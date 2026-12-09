@@ -1,0 +1,872 @@
+[
+ {
+  "name": "Chats",
+  "rect": {
+   "left": 73,
+   "top": 264,
+   "right": 327,
+   "bottom": 309,
+   "width": 254,
+   "height": 45,
+   "center_x": 200,
+   "center_y": 286
+  },
+  "children": [
+   {
+    "depth": 1,
+    "type": "TextControl",
+    "name": "Chats"
+   },
+   {
+    "depth": 2,
+    "type": "TextControl",
+    "name": "Chats"
+   }
+  ]
+ },
+ {
+  "name": "Sohrab 29/11/2026 You deleted this message",
+  "rect": {
+   "left": 73,
+   "top": 308,
+   "right": 327,
+   "bottom": 385,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 346
+  },
+  "children": [
+   {
+    "depth": 1,
+    "type": "DataItemControl",
+    "name": "Sohrab 29/11/2026 You deleted this message"
+   },
+   {
+    "depth": 2,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 3,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 4,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 4,
+    "type": "DataItemControl",
+    "name": "Sohrab 29/11/2026"
+   },
+   {
+    "depth": 4,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 4,
+    "type": "DataItemControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "GroupControl",
+    "name": ""
+   }
+  ]
+ },
+ {
+  "name": "Papa 20/11/2026 Pay-slip (1).pdf",
+  "rect": {
+   "left": 73,
+   "top": 384,
+   "right": 327,
+   "bottom": 461,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 422
+  },
+  "children": [
+   {
+    "depth": 1,
+    "type": "DataItemControl",
+    "name": "Papa 20/11/2026 Pay-slip (1).pdf"
+   },
+   {
+    "depth": 2,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 3,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 4,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 4,
+    "type": "DataItemControl",
+    "name": "Papa 20/11/2026"
+   },
+   {
+    "depth": 4,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 4,
+    "type": "DataItemControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "Pay-slip (1).pdf"
+   }
+  ]
+ },
+ {
+  "name": "+91 62046 60410 (You) 08/11/2026 https://onlineupdatestm.in/wp-content/uploads/2025/05/OVER-ALL-FACULTY-By-onlineupdatestm.pdf",
+  "rect": {
+   "left": 73,
+   "top": 460,
+   "right": 327,
+   "bottom": 537,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 498
+  },
+  "children": [
+   {
+    "depth": 1,
+    "type": "DataItemControl",
+    "name": "+91 62046 60410 (You) 08/11/2026 https://onlineupdatestm.in/wp-content/uploads/2025/05/OVER-ALL-FACULTY-By-onlineupdatestm.pdf"
+   },
+   {
+    "depth": 2,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 3,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 4,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 4,
+    "type": "DataItemControl",
+    "name": "+91 62046 60410 (You) 08/11/2026"
+   },
+   {
+    "depth": 4,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 4,
+    "type": "DataItemControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "(You)"
+   },
+   {
+    "depth": 5,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "https://onlineupdatestm.in/wp-content/uploads/2025/05/OVER-ALL-FACULTY-By-onlineupdatestm.pdf"
+   }
+  ]
+ },
+ {
+  "name": "Groups in common",
+  "rect": {
+   "left": 73,
+   "top": 536,
+   "right": 327,
+   "bottom": 581,
+   "width": 254,
+   "height": 45,
+   "center_x": 200,
+   "center_y": 558
+  },
+  "children": [
+   {
+    "depth": 1,
+    "type": "TextControl",
+    "name": "Groups in common"
+   },
+   {
+    "depth": 2,
+    "type": "TextControl",
+    "name": "Groups in common"
+   }
+  ]
+ },
+ {
+  "name": "AKKU JOD_BROS ⟬⟭ 02/10/2026 Sohrab is also in this group New messages will disappear from this chat 24 hours after they're sent, except when kept.",
+  "rect": {
+   "left": 73,
+   "top": 580,
+   "right": 327,
+   "bottom": 657,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 618
+  },
+  "children": [
+   {
+    "depth": 1,
+    "type": "DataItemControl",
+    "name": "AKKU JOD_BROS ⟬⟭ 02/10/2026 Sohrab is also in this group New messages will disappear from this chat 24 hours after they're sent, except when kept."
+   },
+   {
+    "depth": 2,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 3,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 3,
+    "type": "GroupControl",
+    "name": "New messages will disappear from this chat 24 hours after they're sent, except when kept."
+   },
+   {
+    "depth": 4,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 4,
+    "type": "DataItemControl",
+    "name": "AKKU JOD_BROS ⟬⟭ 02/10/2026"
+   },
+   {
+    "depth": 4,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 4,
+    "type": "DataItemControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "ImageControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "GroupControl",
+    "name": ""
+   }
+  ]
+ },
+ {
+  "name": "Messages",
+  "rect": {
+   "left": 73,
+   "top": 656,
+   "right": 327,
+   "bottom": 701,
+   "width": 254,
+   "height": 45,
+   "center_x": 200,
+   "center_y": 678
+  },
+  "children": [
+   {
+    "depth": 1,
+    "type": "TextControl",
+    "name": "Messages"
+   },
+   {
+    "depth": 2,
+    "type": "TextControl",
+    "name": "Messages"
+   }
+  ]
+ },
+ {
+  "name": "Sohrab 28/11/2026 ok now send hello to physics wallah the opened chat could not be verified as 'physics wallah' (the open chat is 'Sohrab'); nothing was typed or sent ok then close the chat and then messeage physics wallah understood. The contact \"physics wallah\" isn't matching any open chat in WhatsApp (the active chat is still \"Sohrab\"). Could you double-check the exact name as it appears in your WhatsApp contact/group list? If the spelling or capitalization is slightly different, I'll need that exact text to open the right chat. YO ok you are not find the name of contact \"physics wallah\" then serch \"physics wallah\" in whatsapp and send messeage 'hello\" EYARA A +LATEST I don't have a \"search contacts\" action in the WhatsApp toolset-pc_whatsapp_send and pc_whatsapp_compose can only open a chat that already exists under the exact name you give them. If \"Physics Wallah\" is spelled or capitalized differently in your WhatsApp list (e.g., \"PhysicsWallah\", \"Physics Wallah Official\", a group name, etc.), I'll need that exact text to open the right chat and send \"hello\". Could you check the precise name as it appears in WhatsApp and tell me?",
+  "rect": {
+   "left": 73,
+   "top": 700,
+   "right": 327,
+   "bottom": 777,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 738
+  },
+  "children": [
+   {
+    "depth": 1,
+    "type": "DataItemControl",
+    "name": "Sohrab 28/11/2026 ok now send hello to physics wallah the opened chat could not be verified as 'physics wallah' (the open chat is 'Sohrab'); nothing was typed or sent ok then close the chat and then messeage physics wallah understood. The contact \"physics wallah\" isn't matching any open chat in WhatsApp (the active chat is still \"Sohrab\"). Could you double-check the exact name as it appears in your WhatsApp contact/group list? If the spelling or capitalization is slightly different, I'll need that exact text to open the right chat. YO ok you are not find the name of contact \"physics wallah\" then serch \"physics wallah\" in whatsapp and send messeage 'hello\" EYARA A +LATEST I don't have a \"search contacts\" action in the WhatsApp toolset-pc_whatsapp_send and pc_whatsapp_compose can only open a chat that already exists under the exact name you give them. If \"Physics Wallah\" is spelled or capitalized differently in your WhatsApp list (e.g., \"PhysicsWallah\", \"Physics Wallah Official\", a group name, etc.), I'll need that exact text to open the right chat and send \"hello\". Could you check the precise name as it appears in WhatsApp and tell me?"
+   },
+   {
+    "depth": 2,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 3,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 4,
+    "type": "DataItemControl",
+    "name": "Sohrab 28/11/2026"
+   },
+   {
+    "depth": 4,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 4,
+    "type": "DataItemControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "28/11/2026"
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "ok now send hello to physics wallah the opened chat could not be verified as 'physics wallah' (the open chat is '"
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "Sohrab"
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "'); nothing was typed or sent ok then close the chat and then messeage physics wallah understood. The contact \"physics wallah\" isn't matching any open chat in WhatsApp (the active chat is still \""
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "Sohrab"
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "\"). Could you double-check the exact name as it appears in your WhatsApp contact/group list? If the spelling or capitalization is slightly different, I'll need that exact text to open the right chat. YO ok you are not find the name of contact \"physics wallah\" then serch \"physics wallah\" in whatsapp and send messeage 'hello\" EYARA A +LATEST I don't have a \"search contacts\" action in the WhatsApp toolset-pc_whatsapp_send and pc_whatsapp_compose can only open a chat that already exists under the exact name you give them. If \"Physics Wallah\" is spelled or capitalized differently in your WhatsApp list (e.g., \"PhysicsWallah\", \"Physics Wallah Official\", a group name, etc.), I'll need that exact text to open the right chat and send \"hello\". Could you check the precise name as it appears in WhatsApp and tell me?"
+   }
+  ]
+ },
+ {
+  "name": "Sohrab 28/11/2026 WhatsApp couldn't find a chat header that exactly matches \"Sohrab\". Could you tell me the exact name as it appears in your WhatsApp contact list (including any emojis, spaces, or nicknames)? ok then messesage name of Contact Myntra There are two contacts that match \"Myntra\": 1. Myntra 20/11/2026 2. Myntra 20/11/2826 Security code notifications are no longer Which one should I send \"hi\" to? anyone randomly send ]<]minimax[>[<tool_call> 14%i hi LATEST → Activate Windows message kyara",
+  "rect": {
+   "left": 73,
+   "top": 776,
+   "right": 327,
+   "bottom": 853,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 814
+  },
+  "children": [
+   {
+    "depth": 1,
+    "type": "DataItemControl",
+    "name": "Sohrab 28/11/2026 WhatsApp couldn't find a chat header that exactly matches \"Sohrab\". Could you tell me the exact name as it appears in your WhatsApp contact list (including any emojis, spaces, or nicknames)? ok then messesage name of Contact Myntra There are two contacts that match \"Myntra\": 1. Myntra 20/11/2026 2. Myntra 20/11/2826 Security code notifications are no longer Which one should I send \"hi\" to? anyone randomly send ]<]minimax[>[<tool_call> 14%i hi LATEST → Activate Windows message kyara"
+   },
+   {
+    "depth": 2,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 3,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 4,
+    "type": "DataItemControl",
+    "name": "Sohrab 28/11/2026"
+   },
+   {
+    "depth": 4,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 4,
+    "type": "DataItemControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "28/11/2026"
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "WhatsApp couldn't find a chat header that exactly matches \""
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "Sohrab"
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "\". Could you tell me the exact name as it appears in your WhatsApp contact list (including any emojis, spaces, or nicknames)? ok then messesage name of Contact Myntra There are two contacts that match \"Myntra\": 1. Myntra 20/11/2026 2. Myntra 20/11/2826 Security code notifications are no longer Which one should I send \"hi\" to? anyone randomly send ]<]minimax[>[<tool_call> 14%i hi LATEST → Activate Windows message kyara"
+   }
+  ]
+ },
+ {
+  "name": "+91 91525 96201 05/10/2026 Tu sohrab au ki nhi",
+  "rect": {
+   "left": 73,
+   "top": 852,
+   "right": 327,
+   "bottom": 929,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 890
+  },
+  "children": [
+   {
+    "depth": 1,
+    "type": "DataItemControl",
+    "name": "+91 91525 96201 05/10/2026 Tu sohrab au ki nhi"
+   },
+   {
+    "depth": 2,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 3,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 4,
+    "type": "DataItemControl",
+    "name": "+91 91525 96201 05/10/2026"
+   },
+   {
+    "depth": 4,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 4,
+    "type": "DataItemControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "05/10/2026"
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "Tu"
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "sohrab"
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "au ki nhi"
+   }
+  ]
+ },
+ {
+  "name": "+919264092640 30/05/2026 Dear md sohrab ali,  Welcome back to Punjab National Bank’s WhatsApp Banking Services 🙏🏻 🙏🏻",
+  "rect": {
+   "left": 73,
+   "top": 928,
+   "right": 327,
+   "bottom": 1005,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 966
+  },
+  "children": [
+   {
+    "depth": 1,
+    "type": "DataItemControl",
+    "name": "+919264092640 30/05/2026 Dear md sohrab ali,  Welcome back to Punjab National Bank’s WhatsApp Banking Services 🙏🏻 🙏🏻"
+   },
+   {
+    "depth": 2,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 3,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 4,
+    "type": "DataItemControl",
+    "name": "+919264092640 30/05/2026"
+   },
+   {
+    "depth": 4,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 4,
+    "type": "DataItemControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "30/05/2026"
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "Dear md"
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "sohrab"
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "ali,  Welcome back to Punjab National Bank’s WhatsApp Banking Services"
+   },
+   {
+    "depth": 5,
+    "type": "ImageControl",
+    "name": "🙏🏻"
+   },
+   {
+    "depth": 5,
+    "type": "ImageControl",
+    "name": "🙏🏻"
+   }
+  ]
+ },
+ {
+  "name": "+91 79 7707 9770 17/06/2025 Thank you Md Sohrab for shopping with us at JioMart 🙂 Here’s a quick update on your Order with Order Id 17502249070160377A. Total Amount: Rs. 331.99 We are preparing your order and will be delivered to you soon. You can track your order by clicking on link below 👇 https://www.jiomart.com/customer/orderhistory Please take a second to tell us about your previous shopping experience with us 🙂",
+  "rect": {
+   "left": 73,
+   "top": 1004,
+   "right": 327,
+   "bottom": 1081,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 1042
+  },
+  "children": [
+   {
+    "depth": 1,
+    "type": "DataItemControl",
+    "name": "+91 79 7707 9770 17/06/2025 Thank you Md Sohrab for shopping with us at JioMart 🙂 Here’s a quick update on your Order with Order Id 17502249070160377A. Total Amount: Rs. 331.99 We are preparing your order and will be delivered to you soon. You can track your order by clicking on link below 👇 https://www.jiomart.com/customer/orderhistory Please take a second to tell us about your previous shopping experience with us 🙂"
+   },
+   {
+    "depth": 2,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 3,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 4,
+    "type": "DataItemControl",
+    "name": "+91 79 7707 9770 17/06/2025"
+   },
+   {
+    "depth": 4,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 4,
+    "type": "DataItemControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "17/06/2025"
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "Thank you Md"
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "Sohrab"
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "for shopping with us at JioMart"
+   },
+   {
+    "depth": 5,
+    "type": "ImageControl",
+    "name": "🙂"
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "Here’s a quick update on your Order with Order Id 17502249070160377A. Total Amount: Rs. 331.99 We are preparing your order and will be delivered to you soon. You can track your order by clicking on link below"
+   },
+   {
+    "depth": 5,
+    "type": "ImageControl",
+    "name": "👇"
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "https://www.jiomart.com/customer/orderhistory Please take a second to tell us about your previous shopping experience with us"
+   },
+   {
+    "depth": 5,
+    "type": "ImageControl",
+    "name": "🙂"
+   }
+  ]
+ },
+ {
+  "name": "+91 80507 26445 29/03/2025 Dear sohrab V, Pickup for matka PE best .. from Meesho has been successful. ✅ Tracking id of the pickup : R1171634824443FPL Your refund will processed by Meesho. For acknowledgement slip of the pickup, please visit https://lnk.shadowfax.in/up6q11r835",
+  "rect": {
+   "left": 73,
+   "top": 1080,
+   "right": 327,
+   "bottom": 1157,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 1118
+  },
+  "children": [
+   {
+    "depth": 1,
+    "type": "DataItemControl",
+    "name": "+91 80507 26445 29/03/2025 Dear sohrab V, Pickup for matka PE best .. from Meesho has been successful. ✅ Tracking id of the pickup : R1171634824443FPL Your refund will processed by Meesho. For acknowledgement slip of the pickup, please visit https://lnk.shadowfax.in/up6q11r835"
+   },
+   {
+    "depth": 2,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 3,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 4,
+    "type": "DataItemControl",
+    "name": "+91 80507 26445 29/03/2025"
+   },
+   {
+    "depth": 4,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 4,
+    "type": "DataItemControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "GroupControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "29/03/2025"
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "Dear"
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "sohrab"
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "V, Pickup for matka PE best .. from Meesho"
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "has been successful."
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": ""
+   },
+   {
+    "depth": 5,
+    "type": "ImageControl",
+    "name": "✅"
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "Tracking id of the pickup : R1171634824443FPL"
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "Your refund will processed by Meesho."
+   },
+   {
+    "depth": 5,
+    "type": "TextControl",
+    "name": "For acknowledgement slip of the pickup, please visit https://lnk.shadowfax.in/up6q11r835"
+   }
+  ]
+ }
+]

@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "note": "Shared model registry. Key entries are REFERENCES to environment variables or Credential Manager names, never secret values.",
+  "providers": {
+    "nvidia": {
+      "label": "NVIDIA Build",
+      "base_url_ref": "NVIDIA_BASE_URL",
+      "base_url_default": "https://integrate.api.nvidia.com/v1",
+      "rpm_ref": "KYARA_NVIDIA_RPM",
+      "rpm_default": 38,
+      "window_ref": "KYARA_NVIDIA_WINDOW",
+      "window_default": 60,
+      "cooldown_ref": "KYARA_NVIDIA_COOLDOWN",
+      "cooldown_default": 30,
+      "timeout_ref": "KYARA_NVIDIA_TIMEOUT",
+      "timeout_default": 30
+    }
+  },
+  "models": [
+    {
+      "id": "nemotron-3-ultra",
+      "provider": "nvidia",
+      "tier": "specialist",
+      "priority": 1,
+      "slot": 1,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "model_ref": "KYARA_NVIDIA_MODEL_1",
+      "key_ref": "NVIDIA_API_KEY_1",
+      "timeout_ref": "KYARA_NVIDIA_TIMEOUT_1",
+      "cooldown_ref": "KYARA_NVIDIA_COOLDOWN_1",
+      "enabled": true
+    },
+    {
+      "id": "minimax-m3.1-flash",
+      "provider": "nvidia",
+      "tier": "specialist",
+      "priority": 2,
+      "slot": 2,
+      "model": "minimaxai/minimax-m3.1-flash",
+      "model_ref": "KYARA_NVIDIA_MODEL_2",
+      "key_ref": "NVIDIA_API_KEY_2",
+      "timeout_ref": "KYARA_NVIDIA_TIMEOUT_2",
+      "cooldown_ref": "KYARA_NVIDIA_COOLDOWN_2",
+      "enabled": true
+    },
+    {
+      "id": "glm-5.3-flash",
+      "provider": "nvidia",
+      "tier": "specialist",
+      "priority": 3,
+      "slot": 3,
+      "model": "z-ai/glm-5.3-flash",
+      "model_ref": "KYARA_NVIDIA_MODEL_3",
+      "key_ref": "NVIDIA_API_KEY_3",
+      "timeout_ref": "KYARA_NVIDIA_TIMEOUT_3",
+      "cooldown_ref": "KYARA_NVIDIA_COOLDOWN_3",
+      "enabled": true
+    },
+    {
+      "id": "kimi-k3.1-pro",
+      "provider": "nvidia",
+      "tier": "specialist",
+      "priority": 4,
+      "slot": 4,
+      "model": "moonshotai/kimi-k3.1-pro",
+      "model_ref": "KYARA_NVIDIA_MODEL_4",
+      "key_ref": "NVIDIA_API_KEY_4",
+      "timeout_ref": "KYARA_NVIDIA_TIMEOUT_4",
+      "cooldown_ref": "KYARA_NVIDIA_COOLDOWN_4",
+      "enabled": true
+    }
+  ]
+}

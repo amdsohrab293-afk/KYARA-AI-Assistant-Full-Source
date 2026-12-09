@@ -1,0 +1,690 @@
+from __future__ import annotations
+
+import asyncio
+import re
+from dataclasses import dataclass
+from typing import Any
+
+import tools
+
+READ_ONLY = {
+    "pc_battery",
+    "pc_volume",
+    "pc_brightness",
+    "pc_ip",
+    "pc_apps",
+    "pc_screenshot",
+    "pc_clipboard",
+    "pc_doctor",
+    "pc_os_version",
+    "pc_explorer",
+    "pc_win_list",
+    "pc_win_read",
+}
+
+
+@dataclass(frozen=True)
+class Intent:
+    tool: str
+    arguments: dict[str, Any]
+    label: str
+
+
+_SITES = {
+    "youtube": "https://www.youtube.com",
+    "google": "https://www.google.com",
+    "gmail": "https://mail.google.com",
+    "github": "https://github.com",
+    "chatgpt": "https://chat.openai.com",
+    "maps": "https://maps.google.com",
+    "whatsapp web": "https://web.whatsapp.com",
+}
+
+_FOLDERS = {
+    "downloads": "downloads",
+    "documents": "documents",
+    "desktop": "desktop",
+    "pictures": "pictures",
+    "music": "music",
+    "videos": "videos",
+}
+
+_READ_PATTERNS: tuple[tuple[re.Pattern[str], str, dict[str, Any], str], ...] = (
+    (re.compile(r"\b(?:check|what(?:'s| is)?|show|tell me)\b.*\bbattery\b|\bbattery\b.*\b(?:level|status|percent)\b"), "pc_battery", {}, "battery"),
+    (re.compile(r"\b(?:check|what(?:'s| is)?|show)\b.*\bvolume\b|\bvolume\b.*\blevel\b"), "pc_volume", {}, "volume"),
+    (re.compile(r"\b(?:check|what(?:'s| is)?|show)\b.*\bbrightness\b"), "pc_brightness", {}, "brightness"),
+    (re.compile(r"\b(?:check|what(?:'s| is)?|show)\b.*\b(?:ip|ip address)\b"), "pc_ip", {}, "ip"),
+    (re.compile(r"\bwindows\b.*\bversion\b|\bversion\b.*\bwindows\b|\bos version\b"), "pc_os_version", {}, "windows version"),
+    (re.compile(r"\b(?:take|grab|capture)\b.*\bscreenshot\b|\bscreenshot\b"), "pc_screenshot", {}, "screenshot"),
+    (re.compile(r"\b(?:read|show|what(?:'s| is)?)\b.*\bclipboard\b"), "pc_clipboard", {}, "clipboard"),
+    (re.compile(r"\b(?:list|show)\b.*\b(?:installed )?(?:apps|applications)\b"), "pc_apps", {}, "apps"),
+)
+
+_OPEN_RE = re.compile(r"^\s*(?:please\s+)?(?:open|launch|start|go to|goto)\s+(?:the\s+)?(.+?)\s*[.!]?\s*$", re.IGNORECASE)
+_OPEN_HINGLISH_RE = re.compile(
+    r"^\s*(?:please\s+)?(.+?)\s+(?:kholo|khol\s+do|khol|open\s+karo|open\s+kar\s+do|chalao|chalu\s+karo)\s*[.!]?\s*$",
+    re.IGNORECASE,
+)
+_SET_VOLUME_RE = re.compile(r"^\s*(?:set|change|turn)\s+(?:the\s+)?volume\s+(?:to\s+)?(\d{1,3})\s*%?\s*[.!]?\s*$", re.IGNORECASE)
+_MEDIA_RE = re.compile(r"^\s*(?:pause|resume|play|next|previous|skip)\b(?:\s+(?:the\s+)?(?:music|song|track|video|playback))?\s*[.!]?\s*$", re.IGNORECASE)
+
+_WA_DRAFT_RE = re.compile(
+    r"\b(?:write|type|prepare|draft|compose|likho|likh)\s+(.+?)\s+(?:to|for|ko)\s+([\w .'-]{1,40}?)\s*(?:on|in|par)?\s*(?:whatsapp|wa)?\s*[.!]?\s*$",
+    re.IGNORECASE,
+)
+_WA_SEND_RE = re.compile(
+    r"\b(?:send|bhejo|bhej)\s+(.+?)\s+(?:to|for|ko)\s+([\w .'-]{1,40}?)\s*(?:on|in|par)?\s*(?:whatsapp|wa)?\s*[.!]?\s*$",
+    re.IGNORECASE,
+)
+_WA_MENTION = re.compile(r"\b(?:whatsapp|wa)\b", re.IGNORECASE)
+_SCROLL_RE = re.compile(
+    r"\bscroll\s+(?:a\s+little\s+|a\s+bit\s+|one\s+screen\s+|slowly\s+)?(down|up|more|further)?\b",
+    re.IGNORECASE,
+)
+_SCROLL_STOP_RE = re.compile(r"\b(?:stop\s+scrolling|stop\s+scroll|ruko|bas)\b", re.IGNORECASE)
+
+_YOUTUBE_RE = re.compile(r"\b(?:youtube|yt)\b", re.IGNORECASE)
+_PLAY_RE = re.compile(r"\b(?:play|chalao|chala|bajao|baja|sunao)\b", re.IGNORECASE)
+_SEARCH_RE = re.compile(r"\b(?:search|khojo|dhundo|find)\b", re.IGNORECASE)
+_HINGLISH_PLAY = re.compile(r"\b(?:chalao|chala|bajao|baja|sunao)\b", re.IGNORECASE)
+_VOLUME_PCT_RE = re.compile(
+    r"\b(?:on|at|volume|vol)\s*(?:of\s*)?(\d{1,3})\s*%|\b(\d{1,3})\s*%\s*(?:volume|vol)\b",
+    re.IGNORECASE,
+)
+_GENERIC_QUERY = {
+    "",
+    "song",
+    "songs",
+    "video",
+    "videos",
+    "music",
+    "track",
+    "first suitable result",
+    "first result",
+    "suitable result",
+    "it",
+    "something",
+    "another song",
+    "another one",
+    "another",
+    "next song",
+    "same song",
+    "that song",
+    "this song",
+}
+
+_FOLLOWUP_PLAY = re.compile(
+    r"^\s*(?:play|chalao|bajao)\s+(?:it|that|this|another(?:\s+(?:song|one))?|next(?:\s+song)?|same(?:\s+song)?)\s*[.!]?\s*$",
+    re.IGNORECASE,
+)
+_FOLLOWUP_SEARCH = re.compile(
+    r"^\s*(?:search|find|khojo|dhundo)\s+(?:it|that|this|another(?:\s+(?:song|one))?|next(?:\s+song)?|same(?:\s+song)?)\s*[.!]?\s*$",
+    re.IGNORECASE,
+)
+
+
+def _followup_intent(text: str, ctx: dict[str, Any] | None) -> Intent | None:
+    """Resolve 'play it' / 'search another one' against remembered context."""
+    if not ctx:
+        return None
+    query = str(ctx.get("youtube_query") or "").strip()
+    if not query:
+        return None
+    if _FOLLOWUP_PLAY.match(text):
+        return Intent("pc_youtube_play", {"query": query}, f"play {query} again")
+    if _FOLLOWUP_SEARCH.match(text):
+        return Intent("pc_youtube_search", {"query": query}, f"search {query} again")
+    return None
+
+
+def _clean_query(raw: str) -> str:
+    text = re.sub(r"\b(?:on|at|in)\s+(?:the\s+)?youtube\b", " ", raw, flags=re.IGNORECASE)
+    text = re.sub(r"\byoutube\b", " ", text, flags=re.IGNORECASE)
+    text = re.sub(r"\b(?:kholo|khol|open|launch|start)\b", " ", text, flags=re.IGNORECASE)
+    text = re.sub(r"\b(?:aur|and|then|please|pls|kar\s+do|kardo|kar)\b", " ", text, flags=re.IGNORECASE)
+    text = re.sub(r"\b(?:volume|vol)\b", " ", text, flags=re.IGNORECASE)
+    text = re.sub(r"\bfor\b", " ", text, flags=re.IGNORECASE)
+    text = re.sub(r"^[\s,.;:!?-]+|[\s,.;:!?-]+$", "", text)
+    text = re.sub(r"^(?:the|a|an)\s+", "", text, flags=re.IGNORECASE)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+_SEARCH_HINGLISH_RE = re.compile(
+    r"^\s*(google|bing|duckduckgo)\s+(?:par|pe|mein|on)\s+(.+?)\s+"
+    r"(?:(?:search|khojo|dhundo)\s+)?(?:karo|kar\s*do|kar)\s*[.!]?\s*$",
+    re.IGNORECASE,
+)
+_SEARCH_EN_RE = re.compile(
+    r"^\s*(?:search|google)\s+(?:for\s+)?(.+?)\s+(?:on|using)\s+(google|bing|duckduckgo)\s*[.!]?\s*$",
+    re.IGNORECASE,
+)
+_TAB_NEXT_RE = re.compile(r"\b(?:next|agla|agli|aage\s+ka)\s+tab\b", re.IGNORECASE)
+_TAB_PREV_RE = re.compile(r"\b(?:previous|prev|pichla|pichhla|peeche\s+ka)\s+tab\b", re.IGNORECASE)
+_TAB_CLOSE_RE = re.compile(
+    r"\b(?:close|band\s+karo|band\s+kar\s+do|band)\s+(?:the\s+)?(?:current\s+|this\s+)?tab\b"
+    r"|\b(?:current|this)\s+tab\s+(?:band|close)\b",
+    re.IGNORECASE,
+)
+_REFRESH_RE = re.compile(
+    r"\b(?:refresh|reload)\s+(?:the\s+)?page\b|\bpage\s+(?:refresh|reload)\b|\b(?:refresh|reload)\s+karo\b",
+    re.IGNORECASE,
+)
+_SEEK_RE = re.compile(
+    r"^\s*(\d{1,3})\s*(?:second|seconds|sec|secs|s)\s+"
+    r"(aage|forward|peeche|back|backward)\s*(?:karo|kar\s*do|kar)?\s*[.!]?\s*$",
+    re.IGNORECASE,
+)
+_BROWSER_PREFIX_RE = re.compile(
+    r"^\s*(chrome|brave|edge)\s+(?:mein|me|par|pe)\s+(.+?)\s+"
+    r"(?:kholo|khol\s+do|open|karo|kar\s+do)\s*[.!]?\s*$",
+    re.IGNORECASE,
+)
+
+
+def _browser_intent(text: str, ctx: dict[str, Any] | None) -> Intent | None:
+    """Browser, tab and seek commands in English, Hindi or Hinglish."""
+    browser = str((ctx or {}).get("browser") or "chrome")
+
+    match = _SEEK_RE.match(text)
+    if match:
+        amount = max(1, min(300, int(match.group(1))))
+        forward = match.group(2).lower() in {"aage", "forward"}
+        action = "forward" if forward else "back"
+        return Intent(
+            "pc_youtube_media",
+            {"action": action, "value": amount, "browser": browser},
+            f"{action} {amount}s",
+        )
+
+    match = _SEARCH_HINGLISH_RE.match(text)
+    if match:
+        engine = match.group(1).lower()
+        query = match.group(2).strip()
+        if query:
+            return Intent(
+                "pc_browser",
+                {"action": "search", "browser": browser, "target": query, "engine": engine},
+                f"search {engine} for {query}",
+            )
+    match = _SEARCH_EN_RE.match(text)
+    if match:
+        query = match.group(1).strip()
+        engine = match.group(2).lower()
+        if query:
+            return Intent(
+                "pc_browser",
+                {"action": "search", "browser": browser, "target": query, "engine": engine},
+                f"search {engine} for {query}",
+            )
+
+    if _TAB_NEXT_RE.search(text):
+        return Intent("pc_browser", {"action": "next_tab", "browser": browser}, "next tab")
+    if _TAB_PREV_RE.search(text):
+        return Intent("pc_browser", {"action": "prev_tab", "browser": browser}, "previous tab")
+    if _TAB_CLOSE_RE.search(text):
+        return Intent("pc_browser", {"action": "close_tab", "browser": browser}, "close current tab")
+    if _REFRESH_RE.search(text):
+        return Intent("pc_browser", {"action": "refresh", "browser": browser}, "refresh page")
+    return None
+
+
+def _browser_prefix_intent(text: str) -> Intent | None:
+    """'Chrome mein YouTube kholo' -> open youtube in chrome."""
+    match = _BROWSER_PREFIX_RE.match(text)
+    if not match:
+        return None
+    browser = _BROWSER_WORDS.get(match.group(1).lower(), "")
+    intent = _open_intent(match.group(2))
+    if intent is None or not browser:
+        return None
+    arguments = dict(intent.arguments)
+    arguments["browser"] = browser
+    return Intent(intent.tool, arguments, f"{intent.label} in {browser}")
+
+
+def _youtube_workflow(message: str) -> list[Intent] | None:
+    """Recognise a YouTube play/search request as one workflow, not app opens."""
+    text = _clean(message)
+    if not text or len(text) > 160:
+        return None
+    if not _YOUTUBE_RE.search(text) and not _VOLUME_PCT_RE.search(text):
+        bare_play = _PLAY_RE.search(text)
+        if bare_play is None:
+            return None
+        candidate = _clean_query(text[bare_play.end() :])
+        if candidate.lower() in _GENERIC_QUERY or len(candidate) < 2:
+            return None
+    level: int | None = None
+    match = _VOLUME_PCT_RE.search(text)
+    if match:
+        level = max(0, min(100, int(match.group(1) or match.group(2))))
+    body = _VOLUME_PCT_RE.sub(" ", text)
+    play = _PLAY_RE.search(body)
+    search = _SEARCH_RE.search(body)
+    verb = play or search
+    if verb is None:
+        return None
+    hinglish = _HINGLISH_PLAY.search(body)
+    if hinglish is not None:
+        query = _clean_query(body[: hinglish.start()])
+    elif search is not None and play is not None and search.start() < play.start():
+        query = _clean_query(body[search.end() : play.start()])
+    else:
+        query = _clean_query(body[verb.end() :])
+    if query.lower() in _GENERIC_QUERY or len(query) < 2:
+        return None
+    search_only = search is not None and play is None
+    tool = "pc_youtube_search" if search_only else "pc_youtube_play"
+    verb_label = "search" if search_only else "play"
+    intents = [Intent(tool, {"query": query}, f"{verb_label} {query} on youtube")]
+    if level is not None:
+        intents.append(Intent("pc_volume", {"args": ["set", str(level)]}, f"set volume {level}"))
+    return intents
+
+
+def _clean(text: str) -> str:
+    return re.sub(r"\s+", " ", (text or "").strip().lower())
+
+
+_ALIASES = {
+    "calculator": "calc",
+    "paint": "mspaint",
+    "word": "winword",
+    "excel": "excel",
+    "powerpoint": "powerpnt",
+    "notepad++": "notepad++",
+    "file explorer": "explorer",
+    "explorer": "explorer",
+    "task manager": "taskmgr",
+    "control panel": "control",
+    "settings": "ms-settings:",
+    "chrome": "chrome",
+    "edge": "msedge",
+    "firefox": "firefox",
+    "spotify": "spotify",
+    "vscode": "code",
+    "vs code": "code",
+}
+
+
+_BROWSER_WORDS = {
+    "chrome": "chrome",
+    "google chrome": "chrome",
+    "brave": "brave",
+    "brave browser": "brave",
+    "edge": "edge",
+    "microsoft edge": "edge",
+}
+_BROWSER_SUFFIX = re.compile(
+    r"\s+(?:in|on|using|with|via)\s+(google chrome|brave browser|microsoft edge|chrome|brave|edge)\s*$",
+    re.IGNORECASE,
+)
+
+
+def _desktop_intent(text: str) -> Intent | None:
+    """Window state, app switching and active-window questions."""
+    low = text.lower()
+    if re.search(r"\b(?:kaunsi|kaun|which)\b.*\b(?:app|application|window)\b", low) or re.search(
+        r"\bactive (?:app|application|window)\b", low
+    ):
+        return Intent("pc_window", {"action": "active"}, "active window")
+    verb = re.search(r"\b(minimi[sz]e|maximi[sz]e|restore)\b", low)
+    if verb:
+        action = verb.group(1).lower()
+        action = "minimize" if action.startswith("minim") else ("maximize" if action.startswith("maxim") else "restore")
+        title = _window_target(low, verb)
+        args: dict[str, Any] = {"action": action}
+        if title:
+            args["title"] = title
+        return Intent("pc_window", args, f"{action} {title or 'active window'}")
+    switch = re.search(
+        r"^\s*(?:switch to|switch|focus)\s+(.+?)(?:\s+(?:par|pe|on|to))?\s*$", low
+    ) or re.search(r"^\s*(.+?)\s+(?:par|pe)\s+switch\s*(?:karo|kar\s*do)?\s*[.!]?\s*$", low)
+    if switch:
+        name = re.sub(r"\s+(?:par|pe|on|to)$", "", switch.group(1)).strip()
+        name = re.sub(r"\b(?:karo|kar\s*do|window)\b", "", name).strip()
+        if name and len(name) <= 30:
+            return Intent("pc_window", {"action": "switch", "title": name}, f"switch to {name}")
+    return None
+
+
+def _window_target(low: str, verb: re.Match[str]) -> str:
+    """Window name from either side of the verb, else empty for the active window."""
+    after = low[verb.end():]
+    after = re.sub(r"^\s*(?:karo|kar\s*do|window|ko)\b", "", after).strip()
+    after = re.sub(r"\b(?:karo|kar\s*do|window|ko)\b", "", after).strip()
+    after = re.sub(r"[.!?]+$", "", after).strip()
+    if after and len(after) <= 30 and after not in {"hai", "hain"}:
+        return after
+    before = low[: verb.start()]
+    before = re.sub(r"\b(?:current|ye|is|this|the|mera|meri)\b", "", before).strip()
+    before = re.sub(r"\b(?:window|ko)\b", "", before).strip()
+    before = re.sub(r"[.!?]+$", "", before).strip()
+    if before and len(before) <= 30:
+        return before
+    return ""
+
+
+_KEYS_RE = re.compile(
+    r"^\s*(?:press\s+)?((?:(?:ctrl|control|alt|shift|win|windows)\s*(?:\+| )\s*)*"
+    r"(?:tab|enter|escape|esc|backspace|delete|del|space|up|down|left|right|home|end|"
+    r"page\s*up|page\s*down|f\d{1,2}|[a-z0-9]))\s*(?:press\s*karo|press|dabao|daba\s*do)?\s*[.!]?\s*$",
+    re.IGNORECASE,
+)
+
+
+def _keys_intent(text: str, ctx: dict[str, Any] | None) -> Intent | None:
+    """'Alt Tab press karo' -> send the shortcut to the active window."""
+    match = _KEYS_RE.match(text)
+    if not match:
+        return None
+    combo = match.group(1).strip()
+    if not combo or len(combo) > 24:
+        return None
+    if not re.search(
+        r"\+|\b(?:tab|enter|escape|esc|backspace|delete|del|space|home|end)\b|"
+        r"\b(?:ctrl|control|alt|shift|win|windows)\b",
+        combo,
+        re.I,
+    ):
+        return None
+    title = str((ctx or {}).get("window") or "")
+    args: dict[str, Any] = {"keys": combo}
+    if title:
+        args["title"] = title
+    return Intent("pc_win_keys", args, f"press {combo}")
+
+
+_TYPE_RE = re.compile(
+    r"^\s*(?:in\s+)?(.+?)\s+(?:mein|me|me\s+type|par)\s+(.+?)\s+"
+    r"(?:likho|likh\s+do|type\s+karo|type\s+kar\s+do|type)\s*[.!]?\s*$",
+    re.IGNORECASE,
+)
+
+
+def _type_intent(text: str) -> Intent | None:
+    """'Notepad mein Hello World likho' -> type into that window."""
+    match = _TYPE_RE.match(text)
+    if not match:
+        return None
+    title = match.group(1).strip()
+    body = match.group(2).strip()
+    if not title or not body or len(title) > 30 or len(body) > 200:
+        return None
+    return Intent("pc_win_type", {"title": title, "text": body}, f"type into {title}")
+
+
+def _open_intent(target: str) -> Intent | None:
+    name = _clean(target)
+    name = re.sub(r"[\s.!?,;:]+$", "", name)
+    name = re.sub(r"\s+(?:together|also|too|as well)\s*$", "", name, flags=re.IGNORECASE)
+    name = re.sub(r"\s+(?:folder|directory)\s*$", "", name, flags=re.IGNORECASE)
+    name = re.sub(r"^(?:my|the)\s+", "", name)
+    browser = ""
+    suffix = _BROWSER_SUFFIX.search(name)
+    if suffix:
+        browser = _BROWSER_WORDS.get(suffix.group(1).lower(), "")
+        name = name[: suffix.start()].strip()
+    if not name or len(name) > 40:
+        return None
+    if name in _FOLDERS:
+        return Intent("pc_explorer", {"args": ["open", _FOLDERS[name]]}, f"open {name}")
+    if name in _SITES:
+        args: dict[str, Any] = {"url": _SITES[name]}
+        if browser:
+            args["browser"] = browser
+        return Intent("pc_open_url", args, f"open {name}")
+    if name.startswith(("http://", "https://")) or re.fullmatch(r"[a-z0-9-]+\.(?:com|org|net|io|in|co)", name):
+        url = name if name.startswith("http") else f"https://{name}"
+        args = {"url": url}
+        if browser:
+            args["browser"] = browser
+        return Intent("pc_open_url", args, f"open {name}")
+    if re.search(r"\b(?:and|then)\b", name):
+        return None
+    resolved = _ALIASES.get(name, name)
+    return Intent("pc_open_app", {"args": ["open", resolved]}, f"open {name}")
+
+
+def _whatsapp_intent(text: str) -> Intent | None:
+    """Draft and send are distinct: draft never sends, send needs approval."""
+    draft = _WA_DRAFT_RE.search(text)
+    if draft is not None:
+        message = draft.group(1).strip(" ,.")
+        contact = draft.group(2).strip(" ,.")
+        if message and contact:
+            return Intent(
+                "pc_whatsapp_compose",
+                {"contact": contact, "message": message},
+                f"draft to {contact}",
+            )
+    send = _WA_SEND_RE.search(text)
+    if send is not None:
+        message = send.group(1).strip(" ,.")
+        contact = send.group(2).strip(" ,.")
+        if message and contact:
+            return Intent(
+                "pc_whatsapp_send",
+                {"contact": contact, "message": message},
+                f"send to {contact}",
+            )
+    return None
+
+
+def _scroll_intent(text: str, ctx: dict[str, Any] | None) -> Intent | None:
+    if _SCROLL_STOP_RE.search(text):
+        return Intent("pc_scroll", {"title": "", "steps": 0}, "stop scrolling")
+    match = _SCROLL_RE.search(text)
+    if match is None:
+        return None
+    word = (match.group(1) or "down").lower()
+    direction = "up" if word == "up" else "down"
+    slow = bool(re.search(r"\bslow(?:ly)?\b", text))
+    steps = 2 if slow else 4
+    delay = 1.2 if slow else 0.5
+    title = ""
+    if ctx:
+        title = str(ctx.get("window") or ctx.get("app") or "")
+    if not title:
+        return None
+    return Intent(
+        "pc_scroll",
+        {"title": title, "direction": direction, "steps": steps, "delay": delay},
+        f"scroll {direction}",
+    )
+
+
+def _single(message: str, ctx: dict[str, Any] | None = None) -> Intent | None:
+    text = _clean(message)
+    if not text:
+        return None
+    if _WA_MENTION.search(text) or _WA_DRAFT_RE.search(text) or _WA_SEND_RE.search(text):
+        whatsapp = _whatsapp_intent(text)
+        if whatsapp is not None:
+            return whatsapp
+    scroll = _scroll_intent(text, ctx)
+    if scroll is not None:
+        return scroll
+    followup = _followup_intent(text, ctx)
+    if followup is not None:
+        return followup
+    prefixed = _browser_prefix_intent(text)
+    if prefixed is not None:
+        return prefixed
+    browser_intent = _browser_intent(text, ctx)
+    if browser_intent is not None:
+        return browser_intent
+    match = _SET_VOLUME_RE.match(text)
+    if match:
+        level = max(0, min(100, int(match.group(1))))
+        return Intent("pc_volume", {"args": ["set", str(level)]}, f"set volume {level}")
+    match = _OPEN_RE.match(text)
+    if match:
+        return _open_intent(match.group(1))
+    match = _OPEN_HINGLISH_RE.match(text)
+    if match:
+        return _open_intent(match.group(1))
+    if _MEDIA_RE.match(text):
+        verb = text.split()[0]
+        verb = {"skip": "next"}.get(verb, verb)
+        return Intent("pc_media", {"args": [verb]}, f"media {verb}")
+    bare = {
+        "battery": ("pc_battery", "battery"),
+        "volume": ("pc_volume", "volume"),
+        "brightness": ("pc_brightness", "brightness"),
+        "screenshot": ("pc_screenshot", "screenshot"),
+        "clipboard": ("pc_clipboard", "clipboard"),
+        "windows version": ("pc_os_version", "windows version"),
+    }.get(text)
+    if bare:
+        return Intent(bare[0], {}, bare[1])
+    for pattern, tool, arguments, label in _READ_PATTERNS:
+        if pattern.search(text):
+            return Intent(tool, dict(arguments), label)
+    return None
+
+
+_LEARN_LIST = (
+    "rules dikhao",
+    "show my rules",
+    "saved rules",
+    "learned rules",
+    "meri rules",
+    "rules batao",
+    "list rules",
+)
+_LEARN_DELETE = (
+    "bhool jao",
+    "bhool ja",
+    "forget this",
+    "forget the rule",
+    "delete the rule",
+    "rule delete",
+)
+_LEARN_DISABLE = ("disable karo", "disable this rule", "band karo rule", "rule disable")
+_LEARN_REMEMBER = (
+    "yaad rakhna",
+    "yaad rakho",
+    "remember this",
+    "next time",
+    "agle baar",
+    "aage se",
+    "always use",
+    "hamesha",
+    "dobara mat",
+    "dubara mat",
+    "never again",
+    "keep in mind",
+    "note kar lo",
+    "note karle",
+)
+_LEARN_TRIGGERS = (
+    "chrome",
+    "edge",
+    "brave",
+    "youtube",
+    "whatsapp",
+    "notepad",
+    "calculator",
+    "explorer",
+    "gmail",
+    "telegram",
+    "spotify",
+)
+
+
+def _learn_intent(text: str) -> Intent | None:
+    low = text.lower()
+    if any(m in low for m in _LEARN_LIST):
+        return Intent("pc_learn", {"action": "list"}, "list learned rules")
+    if any(m in low for m in _LEARN_DELETE):
+        return Intent("pc_learn", {"action": "delete", "rule_id": ""}, "forget a learned rule")
+    if any(m in low for m in _LEARN_DISABLE):
+        return Intent("pc_learn", {"action": "disable", "rule_id": ""}, "disable a learned rule")
+    if not any(m in low for m in _LEARN_REMEMBER):
+        return None
+    trigger = next((t for t in _LEARN_TRIGGERS if t in low), "")
+    return Intent(
+        "pc_learn",
+        {
+            "action": "add",
+            "mistake": text,
+            "correct": text,
+            "trigger": trigger,
+        },
+        "remember a correction",
+    )
+
+
+def match(message: str, ctx: dict[str, Any] | None = None) -> list[Intent] | None:
+    """Return a deterministic plan for obvious commands, else None.
+
+    Only unambiguous, read-only or harmless-open intents qualify. Anything with
+    a side effect that needs a target (send, delete, upload) is left to the model
+    so approval and clarification still apply.
+    """
+    text = _clean(message)
+    if not text:
+        return None
+    learn = _learn_intent(text)
+    if learn is not None:
+        return [learn]
+    if len(text) > 120:
+        return None
+    whatsapp = _whatsapp_intent(text)
+    if whatsapp is not None:
+        return [whatsapp]
+    desktop = _desktop_intent(text)
+    if desktop is not None:
+        return [desktop]
+    keys = _keys_intent(text, ctx)
+    if keys is not None:
+        return [keys]
+    typing = _type_intent(text)
+    if typing is not None:
+        return [typing]
+    scroll = _scroll_intent(text, ctx)
+    if scroll is not None:
+        return [scroll]
+    if re.search(r"\b(?:send|delete|remove|upload|share|post|buy|pay|email|draft|message)\b", text):
+        return None
+    youtube = _youtube_workflow(text)
+    if youtube is not None:
+        return youtube
+    single = _single(text, ctx)
+    parts = [p for p in re.split(r"\s+and\s+|\s*,\s*", text) if p.strip()]
+    if len(parts) >= 2:
+        intents: list[Intent] = []
+        for part in parts:
+            intent = _single(part, ctx)
+            if intent is None or intent.tool not in READ_ONLY:
+                intents = []
+                break
+            intents.append(intent)
+        if intents:
+            return intents
+    if single is not None:
+        return [single]
+    return None
+
+
+async def execute(intents: list[Intent]) -> dict[str, Any]:
+    """Run a fast-path plan. Read-only intents run concurrently."""
+    if all(i.tool in READ_ONLY for i in intents):
+        results = await asyncio.gather(
+            *[tools.execute(i.tool, i.arguments) for i in intents], return_exceptions=True
+        )
+    else:
+        results = []
+        for intent in intents:
+            results.append(await tools.execute(intent.tool, intent.arguments))
+    payload: list[dict[str, Any]] = []
+    ok_all = True
+    for intent, result in zip(intents, results):
+        if isinstance(result, BaseException):
+            ok_all = False
+            payload.append({"label": intent.label, "ok": False, "content": str(result)[:200]})
+            continue
+        ok_all = ok_all and result.ok
+        payload.append({"label": intent.label, "ok": result.ok, "content": result.content[:2000]})
+    return {"ok": ok_all, "results": payload, "tools": [i.tool for i in intents]}

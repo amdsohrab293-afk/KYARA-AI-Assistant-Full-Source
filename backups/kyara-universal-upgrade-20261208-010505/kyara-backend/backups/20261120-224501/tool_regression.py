@@ -1,0 +1,601 @@
+from __future__ import annotations
+
+import asyncio
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+import httpx
+
+import nvidia_router as nr
+import tool_loop
+import tools
+from approval import broker as approval_broker
+from config import settings
+
+RESULTS: list[tuple[str, bool, str]] = []
+_real_post = httpx.AsyncClient.post
+
+
+def check(name: str, ok: bool, detail: str = "") -> None:
+    RESULTS.append((name, ok, detail))
+    print(f"{'PASS' if ok else 'FAIL'} {name}{(' - ' + detail) if detail else ''}")
+
+
+def response(status: int, body: dict | None = None) -> httpx.Response:
+    return httpx.Response(
+        status,
+        json=body if body is not None else {"error": {"message": f"status {status}"}},
+        request=httpx.Request("POST", "https://integrate.api.nvidia.com/v1/chat/completions"),
+    )
+
+
+def tool_body(calls: list[dict], text: str = "") -> dict:
+    return {
+        "choices": [
+            {
+                "message": {"role": "assistant", "content": text, "tool_calls": calls},
+                "finish_reason": "tool_calls",
+            }
+        ]
+    }
+
+
+def text_body(text: str) -> dict:
+    return {"choices": [{"message": {"role": "assistant", "content": text}, "finish_reason": "stop"}]}
+
+
+def call(name: str, args: dict, call_id: str = "call_1") -> dict:
+    return {"id": call_id, "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}
+
+
+def make_post(plan: list, seen: list[dict]):
+    """plan is a list of responses consumed in order; each entry may be an exception."""
+
+    async def patched(self, url, *args, **kwargs):
+        payload = kwargs.get("json") or {}
+        seen.append(payload)
+        if not plan:
+            return response(200, text_body("done"))
+        action = plan.pop(0)
+        if isinstance(action, Exception):
+            raise action
+        if isinstance(action, tuple):
+            return response(action[0])
+        return response(200, action)
+
+    return patched
+
+
+async def run_loop(plan: list, seen: list[dict], state=None):
+    httpx.AsyncClient.post = make_post(plan, seen)
+    try:
+        return await tool_loop.run([{"role": "user", "content": "do it"}], state=state)
+    finally:
+        httpx.AsyncClient.post = _real_post
+
+
+async def test_definitions_reach_model() -> None:
+    seen: list[dict] = []
+    await run_loop([text_body("hi")], seen)
+    sent = seen[0].get("tools") or []
+    names = {item["function"]["name"] for item in sent}
+    check(
+        "1 tool definitions reach model",
+        bool(sent) and "pc_battery" in names and seen[0].get("tool_choice") == "auto",
+        f"tools={len(sent)}",
+    )
+
+
+async def test_native_parse_and_execute() -> None:
+    seen: list[dict] = []
+    result = await run_loop([tool_body([call("pc_battery", {})]), text_body("Battery is fine.")], seen)
+    check(
+        "2 native tool_calls parsed",
+        result["tool_calls"] == 1 and result["reply"] == "Battery is fine.",
+        f"calls={result['tool_calls']}",
+    )
+    tool_msgs = [m for m in seen[1]["messages"] if m.get("role") == "tool"]
+    check(
+        "3 tool executed once and result returned",
+        len(tool_msgs) == 1 and tool_msgs[0]["tool_call_id"] == "call_1",
+        f"tool_msgs={len(tool_msgs)}",
+    )
+    check("4 final response after tool", result["reply"] == "Battery is fine." and result["error"] is None, "")
+
+
+async def test_multiple_tools() -> None:
+    seen: list[dict] = []
+    calls = [call("pc_battery", {}, "call_a"), call("pc_ip", {}, "call_b")]
+    result = await run_loop([tool_body(calls), text_body("Both done.")], seen)
+    ids = [m["tool_call_id"] for m in seen[1]["messages"] if m.get("role") == "tool"]
+    check(
+        "5 multiple tools execute",
+        result["tool_calls"] == 2 and ids == ["call_a", "call_b"],
+        f"ids={ids}",
+    )
+
+
+async def test_sequential_rounds() -> None:
+    seen: list[dict] = []
+    plan = [
+        tool_body([call("pc_battery", {}, "c1")]),
+        tool_body([call("pc_ip", {}, "c2")]),
+        text_body("Finished."),
+    ]
+    result = await run_loop(plan, seen)
+    check(
+        "6 sequential rounds",
+        result["reply"] == "Finished." and result["rounds"] == 3 and result["tool_calls"] == 2,
+        f"rounds={result['rounds']}",
+    )
+
+
+async def test_stream_chunks() -> None:
+    chunks = [
+        {"choices": [{"delta": {"tool_calls": [{"index": 0, "id": "c1", "function": {"name": "pc_battery", "arguments": '{"a"'}}]}}]},
+        {"choices": [{"delta": {"tool_calls": [{"index": 0, "function": {"arguments": ": 1}"}}]}}]},
+    ]
+    assembled: dict[int, dict] = {}
+    for chunk in chunks:
+        for item in (chunk["choices"][0]["delta"].get("tool_calls") or []):
+            slot = assembled.setdefault(item["index"], {"id": "", "name": "", "arguments": ""})
+            if item.get("id"):
+                slot["id"] = item["id"]
+            function = item.get("function") or {}
+            if function.get("name"):
+                slot["name"] = function["name"]
+            slot["arguments"] += function.get("arguments") or ""
+    rebuilt = assembled[0]
+    parsed, problem = tools.parse_arguments(rebuilt["arguments"])
+    check(
+        "7 streaming tool-call chunks reconstruct",
+        rebuilt["id"] == "c1" and rebuilt["name"] == "pc_battery" and parsed == {"a": 1} and not problem,
+        f"args={parsed}",
+    )
+
+
+async def test_invalid_json() -> None:
+    bad = {"id": "c1", "type": "function", "function": {"name": "pc_battery", "arguments": "{not json"}}
+    seen: list[dict] = []
+    result = await run_loop([tool_body([bad]), text_body("Recovered.")], seen)
+    tool_msgs = [m for m in seen[1]["messages"] if m.get("role") == "tool"]
+    check(
+        "8 invalid JSON handled safely",
+        result["error"] is None and tool_msgs and "invalid JSON" in tool_msgs[0]["content"],
+        f"content={tool_msgs[0]['content'][:40] if tool_msgs else ''}",
+    )
+
+
+async def test_unknown_tool() -> None:
+    seen: list[dict] = []
+    await run_loop([tool_body([call("pc_rm_rf", {})]), text_body("ok")], seen)
+    tool_msgs = [m for m in seen[1]["messages"] if m.get("role") == "tool"]
+    check(
+        "9 unknown tool rejected",
+        tool_msgs and "unknown tool" in tool_msgs[0]["content"],
+        f"content={tool_msgs[0]['content'][:40] if tool_msgs else ''}",
+    )
+
+
+async def test_permission() -> None:
+    spec = tools.REGISTRY["pc_whatsapp_send"]
+    original = spec.handler
+    spec.handler = lambda arguments: {"ok": True, "message": "stub"}
+    try:
+        task = asyncio.create_task(
+            tools.execute("pc_whatsapp_send", {"contact": "Test", "message": "hi"})
+        )
+        await asyncio.sleep(0.05)
+        pending = approval_broker.pending()
+        await approval_broker.resolve(pending[0]["token"], False) if pending else None
+        result = await task
+    finally:
+        spec.handler = original
+    check(
+        "10 side effect requires approval and denial cancels",
+        bool(pending) and not result.ok and "not approved" in result.error,
+        f"pending={len(pending)} error={result.error[:40]}",
+    )
+
+
+async def test_registry_complete() -> None:
+    expected = {
+        "pc_doctor", "pc_battery", "pc_volume", "pc_brightness", "pc_ip", "pc_apps",
+        "pc_screenshot", "pc_clipboard", "pc_open_app", "pc_open_url", "pc_youtube",
+        "pc_media", "pc_notify",
+        "cloud_status", "cloud_ls", "cloud_push", "cloud_pull",
+        "cloud_sheets_export", "cloud_sheets_upload", "cloud_sheets_list",
+        "gmail_list", "gmail_search", "gmail_read", "gmail_draft", "gmail_send",
+    }
+    missing = expected - set(tools.names())
+    total = len(tools.names())
+    check("16 every tool registered", not missing and total == 43, f"missing={sorted(missing)} total={total}")
+
+
+async def test_schemas_valid() -> None:
+    bad: list[str] = []
+    for spec in tools.REGISTRY.values():
+        schema = spec.parameters
+        if schema.get("type") != "object" or schema.get("additionalProperties") is not False:
+            bad.append(spec.name)
+        if not spec.description:
+            bad.append(spec.name)
+    check("17 tool schemas valid", not bad, f"bad={bad}")
+
+
+async def test_readonly_executes() -> None:
+    result = await tools.execute("pc_battery", {})
+    payload = json.loads(result.content)
+    check(
+        "18 read-only tool executes without approval",
+        result.ok and payload.get("ok") is True,
+        f"percent={payload.get('percent')}",
+    )
+
+
+async def test_approval_grant() -> None:
+    spec = tools.REGISTRY["gmail_send"]
+    original = spec.handler
+    spec.handler = lambda arguments: {"ok": True, "message": "stub sent"}
+    try:
+        async def approver() -> None:
+            for _ in range(200):
+                pend = approval_broker.pending()
+                if pend:
+                    await approval_broker.resolve(pend[0]["token"], True)
+                    return
+                await asyncio.sleep(0.01)
+
+        task = asyncio.create_task(approver())
+        result = await tools.execute("gmail_send", {"args": ["send", "a@b.c"]})
+        await task
+    finally:
+        spec.handler = original
+    check("19 approval grant executes action", result.ok and "stub sent" in result.content, f"ok={result.ok}")
+
+
+async def test_approval_timeout() -> None:
+    spec = tools.REGISTRY["cloud_push"]
+    original = spec.handler
+    spec.handler = lambda arguments: {"ok": True, "message": "stub pushed"}
+    previous = settings.tools_approval_timeout
+    object.__setattr__(settings, "tools_approval_timeout", 0.2)
+    try:
+        result = await tools.execute("cloud_push", {"args": ["copy", "a", "b"]})
+    finally:
+        spec.handler = original
+        object.__setattr__(settings, "tools_approval_timeout", previous)
+    check(
+        "20 approval timeout cancels safely",
+        not result.ok and "not approved" in result.error,
+        f"error={result.error[:40]}",
+    )
+
+
+async def test_cloud_gmail_reachable() -> None:
+    cloud = tools.get("cloud_status")
+    gmail = tools.get("gmail_list")
+    check(
+        "21 cloud and gmail handlers wired to CLIs",
+        cloud is not None and gmail is not None and callable(cloud.handler) and callable(gmail.handler),
+        "",
+    )
+
+
+async def test_side_effect_flags() -> None:
+    readonly = [n for n in tools.names() if not tools.REGISTRY[n].side_effecting]
+    sensitive = [n for n in tools.names() if tools.REGISTRY[n].side_effecting]
+    ok = (
+        "gmail_send" in sensitive
+        and "cloud_push" in sensitive
+        and "gmail_list" in readonly
+        and "cloud_ls" in readonly
+        and "pc_battery" in readonly
+    )
+    check("22 side-effect classification", ok, f"readonly={len(readonly)} sensitive={len(sensitive)}")
+
+
+async def test_policy_categories() -> None:
+    import collections
+
+    import policy
+
+    counts = collections.Counter(s.category for s in tools.REGISTRY.values())
+    unclassified = [n for n, s in tools.REGISTRY.items() if s.category not in policy.CATEGORIES]
+    approval = sorted(n for n, s in tools.REGISTRY.items() if policy.requires_approval(s.category))
+    expected = {
+        "pc_whatsapp_send",
+        "gmail_send",
+        "cloud_push",
+        "cloud_sheets_upload",
+        "cloud_sheets_export",
+        "cloud_pull",
+    }
+    check(
+        "23 four categories assigned",
+        not unclassified and set(approval) == expected,
+        f"counts={dict(counts)} approval={approval}",
+    )
+
+
+async def test_harmless_no_prompt() -> None:
+    import policy
+
+    harmless = ["pc_open_app", "pc_open_url", "pc_youtube", "pc_media", "pc_explorer", "pc_whatsapp_compose"]
+    bad = [n for n in harmless if policy.requires_approval(policy.classify(n))]
+    check("24 harmless actions never prompt", not bad, f"prompting={bad}")
+
+
+async def test_task_planner() -> None:
+    import tasks
+
+    plan = [
+        {"tool": "pc_battery", "arguments": {}},
+        {"tool": "pc_volume", "arguments": {}},
+        {"tool": "pc_os_version", "arguments": {}, "depends_on": [0]},
+    ]
+    result = await tasks.run(plan)
+    statuses = [t["status"] for t in result["tasks"]]
+    check(
+        "25 multi-task plan runs",
+        len(result["tasks"]) == 3 and statuses[0] == "done" and statuses[2] in {"done", "failed"},
+        f"statuses={statuses} msg={result['message']}",
+    )
+    skipped = await tasks.run([{"tool": "pc_battery", "arguments": {}}, {"tool": "pc_volume", "arguments": {}, "depends_on": [99]}])
+    check(
+        "26 unknown dependency skipped",
+        skipped["tasks"][1]["status"] == "skipped",
+        f"status={skipped['tasks'][1]['status']}",
+    )
+
+
+async def test_dedupe() -> None:
+    state = tools.ExecutionState()
+    first = await state.run("c1", "pc_battery", {})
+    second = await state.run("c1", "pc_battery", {})
+    check(
+        "11 duplicate side effect prevented",
+        first.content == second.content and len(state.executed) == 1,
+        f"executed={len(state.executed)}",
+    )
+
+
+async def test_call_ids() -> None:
+    seen: list[dict] = []
+    await run_loop([tool_body([call("pc_battery", {}, "xyz-789")]), text_body("ok")], seen)
+    assistant = [m for m in seen[1]["messages"] if m.get("role") == "assistant"][0]
+    tool_msg = [m for m in seen[1]["messages"] if m.get("role") == "tool"][0]
+    check(
+        "12 tool-call ids preserved",
+        assistant["tool_calls"][0]["id"] == "xyz-789" and tool_msg["tool_call_id"] == "xyz-789",
+        "",
+    )
+
+
+async def test_failover_preserves_context() -> None:
+    seen: list[dict] = []
+    httpx.AsyncClient.post = make_post([(503,), text_body("Served by backup.")], seen)
+    try:
+        result = await tool_loop.run([{"role": "user", "content": "hi"}])
+    finally:
+        httpx.AsyncClient.post = _real_post
+    check(
+        "13 failover preserves tool context",
+        result["reply"] == "Served by backup." and bool(seen[1].get("tools")),
+        f"tools={len(seen[1].get('tools') or [])}",
+    )
+
+
+async def test_failure_after_execution() -> None:
+    state = tools.ExecutionState()
+    seen: list[dict] = []
+    plan = [tool_body([call("pc_battery", {}, "c1")]), (503,), text_body("Reused result.")]
+    result = await run_loop(plan, seen, state=state)
+    tool_msgs = [m for m in seen[2]["messages"] if m.get("role") == "tool"]
+    check(
+        "14 provider failure after execution does not repeat",
+        result["reply"] == "Reused result." and len(state.executed) == 1 and len(tool_msgs) == 1,
+        f"executed={len(state.executed)}",
+    )
+
+
+async def test_round_limit() -> None:
+    seen: list[dict] = []
+    plan = [tool_body([call("pc_battery", {}, f"c{i}")]) for i in range(6)]
+    result = await run_loop(plan, seen)
+    check(
+        "15 round limit stops safely",
+        result["error"] is not None and "limit" in str(result["error"]),
+        f"error={result['error']}",
+    )
+
+
+async def test_planner_routing() -> None:
+    import planner
+
+    multi = planner.plan("Open Chrome, Photoshop and File Explorer.")
+    check(
+        "27 planner routes multi-app",
+        bool(multi) and len(multi) == 3 and all(t["tool"] == "pc_open_app" for t in multi),
+        f"tasks={len(multi) if multi else 0}",
+    )
+    chained = planner.plan("open notepad then check my battery")
+    check(
+        "28 planner resolves dependency",
+        bool(chained) and chained[1]["depends_on"] == [0],
+        f"deps={chained[1]['depends_on'] if chained else None}",
+    )
+    check(
+        "29 planner leaves sensitive to model",
+        planner.plan("send a message to John") is None,
+        "sensitive blocked",
+    )
+    check(
+        "30 planner leaves single action to fastpath",
+        planner.plan("open notepad") is None and planner.plan("check my battery") is None,
+        "single action skipped",
+    )
+    names = set(tools.names())
+    valid = all(t["tool"] in names for t in (multi or []) + (chained or []))
+    check("31 planner emits only registered tools", valid, f"names={sorted(names)[:2]}...")
+
+
+async def test_youtube_workflow() -> None:
+    import fastpath
+    import planner
+
+    cases = [
+        ("Open YouTube and play barsat song on 90% volume", "barsat song", "90"),
+        ("YouTube kholo aur Barsaat song chalao, volume 90% kar do.", "barsaat song", "90"),
+        ("Play Arijit Singh songs on YouTube at 70% volume.", "arijit singh songs", "70"),
+        ("Play barsat song at 50% volume", "barsat song", "50"),
+    ]
+    bad: list[str] = []
+    for message, query, level in cases:
+        intents = fastpath.match(message)
+        if not intents:
+            bad.append(f"{message!r} -> no match")
+            continue
+        tools_used = [i.tool for i in intents]
+        if "pc_youtube_play" not in tools_used:
+            bad.append(f"{message!r} -> {tools_used}")
+            continue
+        play = next(i for i in intents if i.tool == "pc_youtube_play")
+        if play.arguments.get("query") != query:
+            bad.append(f"{message!r} query={play.arguments.get('query')!r}")
+        volume = next((i for i in intents if i.tool == "pc_volume"), None)
+        if volume is None or volume.arguments.get("args") != ["set", level]:
+            bad.append(f"{message!r} volume={volume.arguments if volume else None}")
+    check("32 youtube workflow parsed", not bad, f"bad={bad[:2]}")
+
+    plan = planner.plan("Open YouTube and play barsat song on 90% volume")
+    ok_plan = bool(plan) and [t["tool"] for t in plan] == ["pc_youtube_play", "pc_volume"]
+    check("33 youtube plan routed", ok_plan, f"plan={[t['tool'] for t in plan] if plan else None}")
+
+    no_app = fastpath.match("Open YouTube and play barsat song on 90% volume") or []
+    check(
+        "34 no app-name misparse",
+        all(i.tool != "pc_open_app" for i in no_app),
+        f"tools={[i.tool for i in no_app]}",
+    )
+
+    both = planner.plan("Open Chrome and YouTube together.")
+    ok_both = bool(both) and [t["tool"] for t in both] == ["pc_open_app", "pc_open_url"]
+    check("35 chrome plus youtube", ok_both, f"plan={[t['tool'] for t in both] if both else None}")
+
+    spec = tools.REGISTRY.get("pc_youtube_play")
+    check(
+        "36 youtube play harmless",
+        spec is not None and spec.category == "HARMLESS_REVERSIBLE",
+        f"category={getattr(spec, 'category', None)}",
+    )
+
+
+async def test_intent_separation() -> None:
+    import fastpath
+
+    ctx = {"window": "YouTube"}
+
+    search = fastpath.match("Search Believer on YouTube", ctx) or []
+    check(
+        "37 search does not play",
+        [i.tool for i in search] == ["pc_youtube_search"],
+        f"tools={[i.tool for i in search]}",
+    )
+
+    play = fastpath.match("Play Believer", ctx) or []
+    check(
+        "38 play uses playback",
+        [i.tool for i in play] == ["pc_youtube_play"],
+        f"tools={[i.tool for i in play]}",
+    )
+
+    draft = fastpath.match("Write Hi to Rahul on WhatsApp", ctx) or []
+    check(
+        "39 write drafts only",
+        [i.tool for i in draft] == ["pc_whatsapp_compose"],
+        f"tools={[i.tool for i in draft]}",
+    )
+
+    send = fastpath.match("Send Hi to Rahul", ctx) or []
+    check(
+        "40 send stays protected",
+        [i.tool for i in send] == ["pc_whatsapp_send"]
+        and tools.REGISTRY["pc_whatsapp_send"].category == "SENSITIVE_SIDE_EFFECT",
+        f"tools={[i.tool for i in send]}",
+    )
+
+    scroll = fastpath.match("scroll slowly so I can see recommendations", ctx) or []
+    check(
+        "41 slow scroll is gradual",
+        len(scroll) == 1
+        and scroll[0].tool == "pc_scroll"
+        and scroll[0].arguments.get("delay", 0) >= 1.0
+        and scroll[0].arguments.get("steps", 99) <= 3,
+        f"args={scroll[0].arguments if scroll else None}",
+    )
+
+    vague = fastpath.match("Play a song", ctx)
+    check("42 vague play defers to model", vague is None, f"plan={vague}")
+
+    check(
+        "43 scroll and search registered",
+        {"pc_scroll", "pc_youtube_search"} <= set(tools.names()),
+        f"total={len(tools.names())}",
+    )
+
+    follow = fastpath.match("Play another song", {"window": "YouTube", "youtube_query": "believer"}) or []
+    check(
+        "44 follow-up reuses context",
+        [i.tool for i in follow] == ["pc_youtube_play"]
+        and follow[0].arguments.get("query") == "believer",
+        f"plan={[(i.tool, i.arguments) for i in follow]}",
+    )
+
+
+async def main() -> int:
+    await test_definitions_reach_model()
+    await test_native_parse_and_execute()
+    await test_multiple_tools()
+    await test_sequential_rounds()
+    await test_stream_chunks()
+    await test_invalid_json()
+    await test_unknown_tool()
+    await test_permission()
+    await test_dedupe()
+    await test_call_ids()
+    await test_failover_preserves_context()
+    await test_failure_after_execution()
+    await test_round_limit()
+    await test_registry_complete()
+    await test_schemas_valid()
+    await test_readonly_executes()
+    await test_approval_grant()
+    await test_approval_timeout()
+    await test_cloud_gmail_reachable()
+    await test_side_effect_flags()
+    await test_policy_categories()
+    await test_harmless_no_prompt()
+    await test_task_planner()
+    await test_planner_routing()
+    await test_youtube_workflow()
+    await test_intent_separation()
+    passed = sum(1 for _, ok, _ in RESULTS if ok)
+    total = len(RESULTS)
+    print(f"\n{passed}/{total} tool-calling checks passed")
+    Path(__file__).resolve().parent.joinpath("tool_regression_result.json").write_text(
+        json.dumps([{"name": n, "pass": ok, "detail": d} for n, ok, d in RESULTS], indent=2),
+        encoding="utf-8",
+    )
+    return 0 if passed == total else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(asyncio.run(main()))
+
+
+if __name__ == "__main__":
+    raise SystemExit(asyncio.run(main()))

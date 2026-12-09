@@ -1,0 +1,11 @@
+PASS 1 pending visible with context [{'token': '82dc156cfef046ff9ab1e5d77538b368', 'tool': 'pc_whatsapp_send', 'description': 'Open a WhatsApp chat, type a message and send it. (sends or shares data outside this PC)', 'arguments': {'contact': 'Test', 'message': 'main aaj late aaunga'}, 'waiting_s': 0.2}]
+PASS 2 first resolve ok {'ok': True, 'reason': 'resolved', 'tool': 'pc_whatsapp_send'}
+PASS 3 executed exactly once {"ok": true, "message": "sent", "results": [], "diagnostics": {}}
+PASS 4 duplicate resolve refused {'ok': False, 'reason': 'unknown_token', 'tool': ''}
+PASS 5 deny cancels without execution {"ok": false, "error": "pc_whatsapp_send was not approved; the action was cancelled", "app
+PASS 6 timeout denies and is audited {"ok": false, "error": "pc_whatsapp_send was not approved; the action was cancel
+PASS 7 late/unknown token refused {'ok': False, 'reason': 'unknown_token', 'tool': ''}
+[nvidia] {"ts": "2026-11-26T06:12:48", "event": "router_built", "router": "nvidia", "slots": 4, "distinct_keys": 4, "equal_priority": true}
+PASS 8 keepalive during long waits frames=7 ka=5
+PASS 9 approval timeout >= 900s 900.0
+9/9 approval-lifecycle checks passed

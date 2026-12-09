@@ -1,0 +1,2786 @@
+[
+ {
+  "name": "Non Client Input Sink Window",
+  "type": "PaneControl",
+  "depth": 9,
+  "rect": {
+   "left": 8,
+   "top": 65,
+   "right": 792,
+   "bottom": 97,
+   "width": 784,
+   "height": 32,
+   "center_x": 400,
+   "center_y": 81
+  }
+ },
+ {
+  "name": "AppWindow Custom Title Bar",
+  "type": "PaneControl",
+  "depth": 9,
+  "rect": {
+   "left": 654,
+   "top": 65,
+   "right": 792,
+   "bottom": 97,
+   "width": 138,
+   "height": 32,
+   "center_x": 723,
+   "center_y": 81
+  }
+ },
+ {
+  "name": "Minimize",
+  "type": "ButtonControl",
+  "depth": 8,
+  "rect": {
+   "left": 654,
+   "top": 65,
+   "right": 700,
+   "bottom": 97,
+   "width": 46,
+   "height": 32,
+   "center_x": 677,
+   "center_y": 81
+  }
+ },
+ {
+  "name": "Maximize",
+  "type": "ButtonControl",
+  "depth": 8,
+  "rect": {
+   "left": 700,
+   "top": 65,
+   "right": 746,
+   "bottom": 97,
+   "width": 46,
+   "height": 32,
+   "center_x": 723,
+   "center_y": 81
+  }
+ },
+ {
+  "name": "Close",
+  "type": "ButtonControl",
+  "depth": 8,
+  "rect": {
+   "left": 746,
+   "top": 65,
+   "right": 792,
+   "bottom": 97,
+   "width": 46,
+   "height": 32,
+   "center_x": 769,
+   "center_y": 81
+  }
+ },
+ {
+  "name": "(5) WhatsApp",
+  "type": "PaneControl",
+  "depth": 7,
+  "rect": {
+   "left": 8,
+   "top": 66,
+   "right": 792,
+   "bottom": 683,
+   "width": 784,
+   "height": 617,
+   "center_x": 400,
+   "center_y": 374
+  }
+ },
+ {
+  "name": "(5) WhatsApp - Web content",
+  "type": "PaneControl",
+  "depth": 6,
+  "rect": {
+   "left": 8,
+   "top": 66,
+   "right": 792,
+   "bottom": 683,
+   "width": 784,
+   "height": 617,
+   "center_x": 400,
+   "center_y": 374
+  }
+ },
+ {
+  "name": "Chrome Legacy Window",
+  "type": "PaneControl",
+  "depth": 2,
+  "rect": {
+   "left": 8,
+   "top": 66,
+   "right": 792,
+   "bottom": 683,
+   "width": 784,
+   "height": 617,
+   "center_x": 400,
+   "center_y": 374
+  }
+ },
+ {
+  "name": "(5) WhatsApp",
+  "type": "DocumentControl",
+  "depth": 1,
+  "rect": {
+   "left": 8,
+   "top": 66,
+   "right": 792,
+   "bottom": 683,
+   "width": 784,
+   "height": 617,
+   "center_x": 400,
+   "center_y": 374
+  }
+ },
+ {
+  "name": "(5) WhatsApp",
+  "type": "PaneControl",
+  "depth": 6,
+  "rect": {
+   "left": 8,
+   "top": 66,
+   "right": 792,
+   "bottom": 683,
+   "width": 784,
+   "height": 617,
+   "center_x": 400,
+   "center_y": 374
+  }
+ },
+ {
+  "name": "(5) WhatsApp - Web content",
+  "type": "PaneControl",
+  "depth": 5,
+  "rect": {
+   "left": 8,
+   "top": 66,
+   "right": 792,
+   "bottom": 683,
+   "width": 784,
+   "height": 617,
+   "center_x": 400,
+   "center_y": 374
+  }
+ },
+ {
+  "name": "Chrome Legacy Window",
+  "type": "PaneControl",
+  "depth": 1,
+  "rect": {
+   "left": 8,
+   "top": 66,
+   "right": 792,
+   "bottom": 683,
+   "width": 784,
+   "height": 617,
+   "center_x": 400,
+   "center_y": 374
+  }
+ },
+ {
+  "name": "System",
+  "type": "MenuBarControl",
+  "depth": 8,
+  "rect": {
+   "left": 8,
+   "top": 73,
+   "right": 30,
+   "bottom": 95,
+   "width": 22,
+   "height": 22,
+   "center_x": 19,
+   "center_y": 84
+  }
+ },
+ {
+  "name": "System",
+  "type": "MenuItemControl",
+  "depth": 7,
+  "rect": {
+   "left": 8,
+   "top": 73,
+   "right": 30,
+   "bottom": 95,
+   "width": 22,
+   "height": 22,
+   "center_x": 19,
+   "center_y": 84
+  }
+ },
+ {
+  "name": "Minimize",
+  "type": "ButtonControl",
+  "depth": 8,
+  "rect": null
+ },
+ {
+  "name": "Maximize",
+  "type": "ButtonControl",
+  "depth": 8,
+  "rect": null
+ },
+ {
+  "name": "Close",
+  "type": "ButtonControl",
+  "depth": 8,
+  "rect": null
+ },
+ {
+  "name": "WhatsApp",
+  "type": "TextControl",
+  "depth": 19,
+  "rect": {
+   "left": 53,
+   "top": 77,
+   "right": 110,
+   "bottom": 92,
+   "width": 57,
+   "height": 15,
+   "center_x": 81,
+   "center_y": 84
+  }
+ },
+ {
+  "name": "Chats",
+  "type": "ButtonControl",
+  "depth": 17,
+  "rect": {
+   "left": 20,
+   "top": 113,
+   "right": 60,
+   "bottom": 154,
+   "width": 40,
+   "height": 41,
+   "center_x": 40,
+   "center_y": 133
+  }
+ },
+ {
+  "name": "5",
+  "type": "TextControl",
+  "depth": 15,
+  "rect": {
+   "left": 50,
+   "top": 112,
+   "right": 58,
+   "bottom": 127,
+   "width": 8,
+   "height": 15,
+   "center_x": 54,
+   "center_y": 119
+  }
+ },
+ {
+  "name": "Calls",
+  "type": "ButtonControl",
+  "depth": 17,
+  "rect": {
+   "left": 20,
+   "top": 157,
+   "right": 60,
+   "bottom": 198,
+   "width": 40,
+   "height": 41,
+   "center_x": 40,
+   "center_y": 177
+  }
+ },
+ {
+  "name": "1",
+  "type": "TextControl",
+  "depth": 15,
+  "rect": {
+   "left": 50,
+   "top": 156,
+   "right": 58,
+   "bottom": 171,
+   "width": 8,
+   "height": 15,
+   "center_x": 54,
+   "center_y": 163
+  }
+ },
+ {
+  "name": "Status",
+  "type": "ButtonControl",
+  "depth": 17,
+  "rect": {
+   "left": 20,
+   "top": 201,
+   "right": 60,
+   "bottom": 242,
+   "width": 40,
+   "height": 41,
+   "center_x": 40,
+   "center_y": 221
+  }
+ },
+ {
+  "name": "Channels",
+  "type": "ButtonControl",
+  "depth": 17,
+  "rect": {
+   "left": 20,
+   "top": 245,
+   "right": 60,
+   "bottom": 286,
+   "width": 40,
+   "height": 41,
+   "center_x": 40,
+   "center_y": 265
+  }
+ },
+ {
+  "name": "Communities",
+  "type": "ButtonControl",
+  "depth": 17,
+  "rect": {
+   "left": 20,
+   "top": 289,
+   "right": 60,
+   "bottom": 330,
+   "width": 40,
+   "height": 41,
+   "center_x": 40,
+   "center_y": 309
+  }
+ },
+ {
+  "name": "Archived",
+  "type": "ButtonControl",
+  "depth": 17,
+  "rect": {
+   "left": 20,
+   "top": 355,
+   "right": 60,
+   "bottom": 396,
+   "width": 40,
+   "height": 41,
+   "center_x": 40,
+   "center_y": 375
+  }
+ },
+ {
+  "name": "Locked chats",
+  "type": "ButtonControl",
+  "depth": 17,
+  "rect": {
+   "left": 20,
+   "top": 399,
+   "right": 60,
+   "bottom": 440,
+   "width": 40,
+   "height": 41,
+   "center_x": 40,
+   "center_y": 419
+  }
+ },
+ {
+  "name": "Meta AI",
+  "type": "ButtonControl",
+  "depth": 17,
+  "rect": {
+   "left": 20,
+   "top": 443,
+   "right": 60,
+   "bottom": 484,
+   "width": 40,
+   "height": 41,
+   "center_x": 40,
+   "center_y": 463
+  }
+ },
+ {
+  "name": "Media",
+  "type": "ButtonControl",
+  "depth": 17,
+  "rect": {
+   "left": 20,
+   "top": 589,
+   "right": 60,
+   "bottom": 629,
+   "width": 40,
+   "height": 40,
+   "center_x": 40,
+   "center_y": 609
+  }
+ },
+ {
+  "name": "You",
+  "type": "ButtonControl",
+  "depth": 17,
+  "rect": {
+   "left": 20,
+   "top": 633,
+   "right": 60,
+   "bottom": 673,
+   "width": 40,
+   "height": 40,
+   "center_x": 40,
+   "center_y": 653
+  }
+ },
+ {
+  "name": "Chats",
+  "type": "TextControl",
+  "depth": 16,
+  "rect": {
+   "left": 93,
+   "top": 121,
+   "right": 217,
+   "bottom": 150,
+   "width": 124,
+   "height": 29,
+   "center_x": 155,
+   "center_y": 135
+  }
+ },
+ {
+  "name": "Chats",
+  "type": "TextControl",
+  "depth": 15,
+  "rect": {
+   "left": 93,
+   "top": 121,
+   "right": 149,
+   "bottom": 149,
+   "width": 56,
+   "height": 28,
+   "center_x": 121,
+   "center_y": 135
+  }
+ },
+ {
+  "name": "Menu",
+  "type": "ButtonControl",
+  "depth": 16,
+  "rect": {
+   "left": 229,
+   "top": 115,
+   "right": 269,
+   "bottom": 156,
+   "width": 40,
+   "height": 41,
+   "center_x": 249,
+   "center_y": 135
+  }
+ },
+ {
+  "name": "New chat",
+  "type": "ButtonControl",
+  "depth": 15,
+  "rect": {
+   "left": 277,
+   "top": 115,
+   "right": 317,
+   "bottom": 156,
+   "width": 40,
+   "height": 41,
+   "center_x": 297,
+   "center_y": 135
+  }
+ },
+ {
+  "name": "Search or start a new chat",
+  "type": "EditControl",
+  "depth": 14,
+  "rect": {
+   "left": 141,
+   "top": 179,
+   "right": 317,
+   "bottom": 200,
+   "width": 176,
+   "height": 21,
+   "center_x": 229,
+   "center_y": 189
+  }
+ },
+ {
+  "name": "Chat filters",
+  "type": "GroupControl",
+  "depth": 17,
+  "rect": {
+   "left": 73,
+   "top": 215,
+   "right": 337,
+   "bottom": 258,
+   "width": 264,
+   "height": 43,
+   "center_x": 205,
+   "center_y": 236
+  }
+ },
+ {
+  "name": "All",
+  "type": "ButtonControl",
+  "depth": 16,
+  "rect": {
+   "left": 93,
+   "top": 219,
+   "right": 137,
+   "bottom": 252,
+   "width": 44,
+   "height": 33,
+   "center_x": 115,
+   "center_y": 235
+  }
+ },
+ {
+  "name": "All",
+  "type": "TextControl",
+  "depth": 14,
+  "rect": {
+   "left": 106,
+   "top": 227,
+   "right": 124,
+   "bottom": 244,
+   "width": 18,
+   "height": 17,
+   "center_x": 115,
+   "center_y": 235
+  }
+ },
+ {
+  "name": "Unread 5",
+  "type": "ButtonControl",
+  "depth": 16,
+  "rect": {
+   "left": 144,
+   "top": 219,
+   "right": 229,
+   "bottom": 252,
+   "width": 85,
+   "height": 33,
+   "center_x": 186,
+   "center_y": 235
+  }
+ },
+ {
+  "name": "Unread",
+  "type": "TextControl",
+  "depth": 14,
+  "rect": {
+   "left": 157,
+   "top": 227,
+   "right": 205,
+   "bottom": 244,
+   "width": 48,
+   "height": 17,
+   "center_x": 181,
+   "center_y": 235
+  }
+ },
+ {
+  "name": "5",
+  "type": "TextControl",
+  "depth": 15,
+  "rect": {
+   "left": 208,
+   "top": 228,
+   "right": 216,
+   "bottom": 243,
+   "width": 8,
+   "height": 15,
+   "center_x": 212,
+   "center_y": 235
+  }
+ },
+ {
+  "name": "More lists",
+  "type": "ButtonControl",
+  "depth": 16,
+  "rect": {
+   "left": 236,
+   "top": 219,
+   "right": 273,
+   "bottom": 252,
+   "width": 37,
+   "height": 33,
+   "center_x": 254,
+   "center_y": 235
+  }
+ },
+ {
+  "name": "Chat list",
+  "type": "DataGridControl",
+  "depth": 14,
+  "rect": {
+   "left": 73,
+   "top": 256,
+   "right": 327,
+   "bottom": 15389,
+   "width": 254,
+   "height": 15133,
+   "center_x": 200,
+   "center_y": 7822
+  }
+ },
+ {
+  "name": "Sufi 🫶 ✨ Missed video call Call back",
+  "type": "DataItemControl",
+  "depth": 13,
+  "rect": {
+   "left": 73,
+   "top": 264,
+   "right": 327,
+   "bottom": 341,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 302
+  }
+ },
+ {
+  "name": "Sufi 🫶 ✨ Missed video call Call back",
+  "type": "DataItemControl",
+  "depth": 12,
+  "rect": {
+   "left": 73,
+   "top": 264,
+   "right": 327,
+   "bottom": 337,
+   "width": 254,
+   "height": 73,
+   "center_x": 200,
+   "center_y": 300
+  }
+ },
+ {
+  "name": "Sufi 🫶 ✨",
+  "type": "DataItemControl",
+  "depth": 9,
+  "rect": null
+ },
+ {
+  "name": "Sufi",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 159,
+   "top": 279,
+   "right": 187,
+   "bottom": 299,
+   "width": 28,
+   "height": 20,
+   "center_x": 173,
+   "center_y": 289
+  }
+ },
+ {
+  "name": "🫶",
+  "type": "ImageControl",
+  "depth": 7,
+  "rect": {
+   "left": 187,
+   "top": 277,
+   "right": 207,
+   "bottom": 298,
+   "width": 20,
+   "height": 21,
+   "center_x": 197,
+   "center_y": 287
+  }
+ },
+ {
+  "name": "✨",
+  "type": "ImageControl",
+  "depth": 7,
+  "rect": {
+   "left": 207,
+   "top": 277,
+   "right": 227,
+   "bottom": 298,
+   "width": 20,
+   "height": 21,
+   "center_x": 217,
+   "center_y": 287
+  }
+ },
+ {
+  "name": "Missed video call",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 180,
+   "top": 305,
+   "right": 284,
+   "bottom": 322,
+   "width": 104,
+   "height": 17,
+   "center_x": 232,
+   "center_y": 313
+  }
+ },
+ {
+  "name": "Call back",
+  "type": "ButtonControl",
+  "depth": 9,
+  "rect": {
+   "left": 205,
+   "top": 284,
+   "right": 321,
+   "bottom": 317,
+   "width": 116,
+   "height": 33,
+   "center_x": 263,
+   "center_y": 300
+  }
+ },
+ {
+  "name": "1 unread message MyGov Connect Yesterday संसद ने लोकसभा और विधानसभाओं में महिलाओ",
+  "type": "DataItemControl",
+  "depth": 13,
+  "rect": {
+   "left": 73,
+   "top": 340,
+   "right": 327,
+   "bottom": 417,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 378
+  }
+ },
+ {
+  "name": "1 unread message MyGov Connect Yesterday संसद ने लोकसभा और विधानसभाओं में महिलाओ",
+  "type": "DataItemControl",
+  "depth": 12,
+  "rect": {
+   "left": 73,
+   "top": 340,
+   "right": 327,
+   "bottom": 413,
+   "width": 254,
+   "height": 73,
+   "center_x": 200,
+   "center_y": 376
+  }
+ },
+ {
+  "name": "1 unread message MyGov Connect Yesterday",
+  "type": "DataItemControl",
+  "depth": 9,
+  "rect": {
+   "left": 159,
+   "top": 353,
+   "right": 302,
+   "bottom": 378,
+   "width": 143,
+   "height": 25,
+   "center_x": 230,
+   "center_y": 365
+  }
+ },
+ {
+  "name": "1 unread message",
+  "type": "TextControl",
+  "depth": 8,
+  "rect": {
+   "left": 159,
+   "top": 354,
+   "right": 173,
+   "bottom": 647,
+   "width": 14,
+   "height": 293,
+   "center_x": 166,
+   "center_y": 500
+  }
+ },
+ {
+  "name": "MyGov Connect",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 159,
+   "top": 355,
+   "right": 243,
+   "bottom": 375,
+   "width": 84,
+   "height": 20,
+   "center_x": 201,
+   "center_y": 365
+  }
+ },
+ {
+  "name": "Yesterday",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 250,
+   "top": 360,
+   "right": 302,
+   "bottom": 375,
+   "width": 52,
+   "height": 15,
+   "center_x": 276,
+   "center_y": 367
+  }
+ },
+ {
+  "name": "संसद ने लोकसभा और विधानसभाओं में महिलाओं को 33 प्रतिशत आरक्षण देने वाले विधेयकों",
+  "type": "TextControl",
+  "depth": 8,
+  "rect": {
+   "left": 159,
+   "top": 381,
+   "right": 265,
+   "bottom": 398,
+   "width": 106,
+   "height": 17,
+   "center_x": 212,
+   "center_y": 389
+  }
+ },
+ {
+  "name": "1 unread message WhatsApp Yesterday New: Plan your next event, all on WhatsApp 🎉",
+  "type": "DataItemControl",
+  "depth": 13,
+  "rect": {
+   "left": 73,
+   "top": 416,
+   "right": 327,
+   "bottom": 493,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 454
+  }
+ },
+ {
+  "name": "1 unread message WhatsApp Yesterday New: Plan your next event, all on WhatsApp 🎉",
+  "type": "DataItemControl",
+  "depth": 12,
+  "rect": {
+   "left": 73,
+   "top": 416,
+   "right": 327,
+   "bottom": 489,
+   "width": 254,
+   "height": 73,
+   "center_x": 200,
+   "center_y": 452
+  }
+ },
+ {
+  "name": "1 unread message WhatsApp Yesterday",
+  "type": "DataItemControl",
+  "depth": 9,
+  "rect": {
+   "left": 159,
+   "top": 429,
+   "right": 302,
+   "bottom": 454,
+   "width": 143,
+   "height": 25,
+   "center_x": 230,
+   "center_y": 441
+  }
+ },
+ {
+  "name": "1 unread message",
+  "type": "TextControl",
+  "depth": 8,
+  "rect": {
+   "left": 159,
+   "top": 430,
+   "right": 173,
+   "bottom": 723,
+   "width": 14,
+   "height": 293,
+   "center_x": 166,
+   "center_y": 576
+  }
+ },
+ {
+  "name": "WhatsApp",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 159,
+   "top": 431,
+   "right": 232,
+   "bottom": 451,
+   "width": 73,
+   "height": 20,
+   "center_x": 195,
+   "center_y": 441
+  }
+ },
+ {
+  "name": "Yesterday",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 250,
+   "top": 436,
+   "right": 302,
+   "bottom": 451,
+   "width": 52,
+   "height": 15,
+   "center_x": 276,
+   "center_y": 443
+  }
+ },
+ {
+  "name": "New: Plan your next event, all on WhatsApp",
+  "type": "TextControl",
+  "depth": 8,
+  "rect": {
+   "left": 159,
+   "top": 457,
+   "right": 272,
+   "bottom": 474,
+   "width": 113,
+   "height": 17,
+   "center_x": 215,
+   "center_y": 465
+  }
+ },
+ {
+  "name": "🎉",
+  "type": "ImageControl",
+  "depth": 8,
+  "rect": {
+   "left": 429,
+   "top": 455,
+   "right": 449,
+   "bottom": 476,
+   "width": 20,
+   "height": 21,
+   "center_x": 439,
+   "center_y": 465
+  }
+ },
+ {
+  "name": "Create events, collect RSVPs, and chat about it—all in one place. Send invites t",
+  "type": "TextControl",
+  "depth": 8,
+  "rect": {
+   "left": 159,
+   "top": 455,
+   "right": 276,
+   "bottom": 476,
+   "width": 117,
+   "height": 21,
+   "center_x": 217,
+   "center_y": 465
+  }
+ },
+ {
+  "name": "1 unread message Physics Wallah Yesterday Dear SAHISTA,    Your PW account remai",
+  "type": "DataItemControl",
+  "depth": 13,
+  "rect": {
+   "left": 73,
+   "top": 492,
+   "right": 327,
+   "bottom": 569,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 530
+  }
+ },
+ {
+  "name": "1 unread message Physics Wallah Yesterday Dear SAHISTA,    Your PW account remai",
+  "type": "DataItemControl",
+  "depth": 12,
+  "rect": {
+   "left": 73,
+   "top": 492,
+   "right": 327,
+   "bottom": 565,
+   "width": 254,
+   "height": 73,
+   "center_x": 200,
+   "center_y": 528
+  }
+ },
+ {
+  "name": "1 unread message Physics Wallah Yesterday",
+  "type": "DataItemControl",
+  "depth": 9,
+  "rect": {
+   "left": 159,
+   "top": 505,
+   "right": 302,
+   "bottom": 530,
+   "width": 143,
+   "height": 25,
+   "center_x": 230,
+   "center_y": 517
+  }
+ },
+ {
+  "name": "1 unread message",
+  "type": "TextControl",
+  "depth": 8,
+  "rect": {
+   "left": 159,
+   "top": 506,
+   "right": 173,
+   "bottom": 799,
+   "width": 14,
+   "height": 293,
+   "center_x": 166,
+   "center_y": 652
+  }
+ },
+ {
+  "name": "Physics Wallah",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 159,
+   "top": 507,
+   "right": 243,
+   "bottom": 527,
+   "width": 84,
+   "height": 20,
+   "center_x": 201,
+   "center_y": 517
+  }
+ },
+ {
+  "name": "Yesterday",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 250,
+   "top": 512,
+   "right": 302,
+   "bottom": 527,
+   "width": 52,
+   "height": 15,
+   "center_x": 276,
+   "center_y": 519
+  }
+ },
+ {
+  "name": "Dear SAHISTA,    Your PW account remains active.    You can review your account ",
+  "type": "TextControl",
+  "depth": 8,
+  "rect": {
+   "left": 159,
+   "top": 533,
+   "right": 270,
+   "bottom": 550,
+   "width": 111,
+   "height": 17,
+   "center_x": 214,
+   "center_y": 541
+  }
+ },
+ {
+  "name": "Bigbasket Saturday ₹75/- added to account Hi, ₹75/- has been credited to your bi",
+  "type": "DataItemControl",
+  "depth": 13,
+  "rect": {
+   "left": 73,
+   "top": 568,
+   "right": 327,
+   "bottom": 645,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 606
+  }
+ },
+ {
+  "name": "Bigbasket Saturday ₹75/- added to account Hi, ₹75/- has been credited to your bi",
+  "type": "DataItemControl",
+  "depth": 12,
+  "rect": {
+   "left": 73,
+   "top": 568,
+   "right": 327,
+   "bottom": 641,
+   "width": 254,
+   "height": 73,
+   "center_x": 200,
+   "center_y": 604
+  }
+ },
+ {
+  "name": "Bigbasket Saturday",
+  "type": "DataItemControl",
+  "depth": 9,
+  "rect": {
+   "left": 159,
+   "top": 581,
+   "right": 302,
+   "bottom": 606,
+   "width": 143,
+   "height": 25,
+   "center_x": 230,
+   "center_y": 593
+  }
+ },
+ {
+  "name": "Bigbasket",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 159,
+   "top": 583,
+   "right": 229,
+   "bottom": 603,
+   "width": 70,
+   "height": 20,
+   "center_x": 194,
+   "center_y": 593
+  }
+ },
+ {
+  "name": "Saturday",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 253,
+   "top": 588,
+   "right": 302,
+   "bottom": 603,
+   "width": 49,
+   "height": 15,
+   "center_x": 277,
+   "center_y": 595
+  }
+ },
+ {
+  "name": "₹75/- added to account",
+  "type": "TextControl",
+  "depth": 8,
+  "rect": {
+   "left": 159,
+   "top": 609,
+   "right": 292,
+   "bottom": 626,
+   "width": 133,
+   "height": 17,
+   "center_x": 225,
+   "center_y": 617
+  }
+ },
+ {
+  "name": "Hi, ₹75/- has been credited to your bigbasket account.",
+  "type": "TextControl",
+  "depth": 8,
+  "rect": {
+   "left": 159,
+   "top": 607,
+   "right": 296,
+   "bottom": 628,
+   "width": 137,
+   "height": 21,
+   "center_x": 227,
+   "center_y": 617
+  }
+ },
+ {
+  "name": "+91 99340 14812 Thursday AI from Meta receives messages to improve AI quality an",
+  "type": "DataItemControl",
+  "depth": 13,
+  "rect": {
+   "left": 73,
+   "top": 644,
+   "right": 327,
+   "bottom": 721,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 682
+  }
+ },
+ {
+  "name": "+91 99340 14812 Thursday AI from Meta receives messages to improve AI quality an",
+  "type": "DataItemControl",
+  "depth": 12,
+  "rect": {
+   "left": 73,
+   "top": 644,
+   "right": 327,
+   "bottom": 717,
+   "width": 254,
+   "height": 73,
+   "center_x": 200,
+   "center_y": 680
+  }
+ },
+ {
+  "name": "+91 99340 14812 Thursday",
+  "type": "DataItemControl",
+  "depth": 9,
+  "rect": {
+   "left": 159,
+   "top": 657,
+   "right": 302,
+   "bottom": 682,
+   "width": 143,
+   "height": 25,
+   "center_x": 230,
+   "center_y": 669
+  }
+ },
+ {
+  "name": "+91 99340 14812",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 159,
+   "top": 659,
+   "right": 237,
+   "bottom": 679,
+   "width": 78,
+   "height": 20,
+   "center_x": 198,
+   "center_y": 669
+  }
+ },
+ {
+  "name": "Thursday",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 251,
+   "top": 664,
+   "right": 302,
+   "bottom": 679,
+   "width": 51,
+   "height": 15,
+   "center_x": 276,
+   "center_y": 671
+  }
+ },
+ {
+  "name": "AI from Meta receives messages to improve AI quality and generate messages for t",
+  "type": "TextControl",
+  "depth": 8,
+  "rect": {
+   "left": 159,
+   "top": 685,
+   "right": 295,
+   "bottom": 702,
+   "width": 136,
+   "height": 17,
+   "center_x": 227,
+   "center_y": 693
+  }
+ },
+ {
+  "name": "1 unread message Reserve Bank of India Wednesday क्या अलग-अलग डिज़ाइन वाले सिक्क",
+  "type": "DataItemControl",
+  "depth": 13,
+  "rect": {
+   "left": 73,
+   "top": 720,
+   "right": 327,
+   "bottom": 797,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 758
+  }
+ },
+ {
+  "name": "1 unread message Reserve Bank of India Wednesday क्या अलग-अलग डिज़ाइन वाले सिक्क",
+  "type": "DataItemControl",
+  "depth": 12,
+  "rect": {
+   "left": 73,
+   "top": 720,
+   "right": 327,
+   "bottom": 793,
+   "width": 254,
+   "height": 73,
+   "center_x": 200,
+   "center_y": 756
+  }
+ },
+ {
+  "name": "1 unread message Reserve Bank of India Wednesday",
+  "type": "DataItemControl",
+  "depth": 9,
+  "rect": {
+   "left": 159,
+   "top": 733,
+   "right": 302,
+   "bottom": 758,
+   "width": 143,
+   "height": 25,
+   "center_x": 230,
+   "center_y": 745
+  }
+ },
+ {
+  "name": "1 unread message",
+  "type": "TextControl",
+  "depth": 8,
+  "rect": {
+   "left": 159,
+   "top": 734,
+   "right": 173,
+   "bottom": 1027,
+   "width": 14,
+   "height": 293,
+   "center_x": 166,
+   "center_y": 880
+  }
+ },
+ {
+  "name": "Reserve Bank of India",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 159,
+   "top": 735,
+   "right": 229,
+   "bottom": 755,
+   "width": 70,
+   "height": 20,
+   "center_x": 194,
+   "center_y": 745
+  }
+ },
+ {
+  "name": "Wednesday",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 240,
+   "top": 740,
+   "right": 302,
+   "bottom": 755,
+   "width": 62,
+   "height": 15,
+   "center_x": 271,
+   "center_y": 747
+  }
+ },
+ {
+  "name": "क्या अलग-अलग डिज़ाइन वाले सिक्कों को लेकर आप असमंजस में हैं?",
+  "type": "TextControl",
+  "depth": 8,
+  "rect": {
+   "left": 159,
+   "top": 761,
+   "right": 272,
+   "bottom": 778,
+   "width": 113,
+   "height": 17,
+   "center_x": 215,
+   "center_y": 769
+  }
+ },
+ {
+  "name": "🪙",
+  "type": "ImageControl",
+  "depth": 8,
+  "rect": {
+   "left": 522,
+   "top": 759,
+   "right": 542,
+   "bottom": 780,
+   "width": 20,
+   "height": 21,
+   "center_x": 532,
+   "center_y": 769
+  }
+ },
+ {
+  "name": "एक ही मूल्यवर्ग के अलग-अलग डिज़ाइन वाले सिक्के एक ही समय में प्रचलन में रहते हैं",
+  "type": "TextControl",
+  "depth": 8,
+  "rect": {
+   "left": 159,
+   "top": 759,
+   "right": 276,
+   "bottom": 780,
+   "width": 117,
+   "height": 21,
+   "center_x": 217,
+   "center_y": 769
+  }
+ },
+ {
+  "name": "✅",
+  "type": "ImageControl",
+  "depth": 8,
+  "rect": {
+   "left": 994,
+   "top": 759,
+   "right": 1014,
+   "bottom": 780,
+   "width": 20,
+   "height": 21,
+   "center_x": 1004,
+   "center_y": 769
+  }
+ },
+ {
+  "name": "50 पैसे, ₹1, ₹2, ₹5, ₹10 और ₹20 के सिक्के बिना किसी संकोच के स्वीकार करें",
+  "type": "TextControl",
+  "depth": 8,
+  "rect": {
+   "left": 159,
+   "top": 759,
+   "right": 276,
+   "bottom": 780,
+   "width": 117,
+   "height": 21,
+   "center_x": 217,
+   "center_y": 769
+  }
+ },
+ {
+  "name": "✅",
+  "type": "ImageControl",
+  "depth": 8,
+  "rect": {
+   "left": 1432,
+   "top": 759,
+   "right": 1452,
+   "bottom": 780,
+   "width": 20,
+   "height": 21,
+   "center_x": 1442,
+   "center_y": 769
+  }
+ },
+ {
+  "name": "ये सभी वैध मुद्रा हैं और लंबे समय तक प्रचलन में रहते हैं हालाँकि, नकली सिक्कों स",
+  "type": "TextControl",
+  "depth": 8,
+  "rect": {
+   "left": 159,
+   "top": 759,
+   "right": 276,
+   "bottom": 780,
+   "width": 117,
+   "height": 21,
+   "center_x": 217,
+   "center_y": 769
+  }
+ },
+ {
+  "name": "❌",
+  "type": "ImageControl",
+  "depth": 8,
+  "rect": {
+   "left": 1953,
+   "top": 759,
+   "right": 1973,
+   "bottom": 780,
+   "width": 20,
+   "height": 21,
+   "center_x": 1963,
+   "center_y": 769
+  }
+ },
+ {
+  "name": "नकली सिक्कों की धातु की संरचना, रंग, वज़न, आकार, किनारा/रिम या डिज़ाइन की स्पष्ट",
+  "type": "TextControl",
+  "depth": 8,
+  "rect": {
+   "left": 159,
+   "top": 759,
+   "right": 276,
+   "bottom": 780,
+   "width": 117,
+   "height": 21,
+   "center_x": 217,
+   "center_y": 769
+  }
+ },
+ {
+  "name": "❌",
+  "type": "ImageControl",
+  "depth": 8,
+  "rect": {
+   "left": 2670,
+   "top": 759,
+   "right": 2690,
+   "bottom": 780,
+   "width": 20,
+   "height": 21,
+   "center_x": 2680,
+   "center_y": 769
+  }
+ },
+ {
+  "name": "असली सिक्कों की तुलना में उनका रंग-रूप फीका हो सकता है अधिक जानकारी के लिए: http",
+  "type": "TextControl",
+  "depth": 8,
+  "rect": {
+   "left": 159,
+   "top": 759,
+   "right": 276,
+   "bottom": 780,
+   "width": 117,
+   "height": 21,
+   "center_x": 217,
+   "center_y": 769
+  }
+ },
+ {
+  "name": "Nargis ✨ 01/12/2026 Photo",
+  "type": "DataItemControl",
+  "depth": 13,
+  "rect": {
+   "left": 73,
+   "top": 796,
+   "right": 327,
+   "bottom": 873,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 834
+  }
+ },
+ {
+  "name": "Nargis ✨ 01/12/2026 Photo",
+  "type": "DataItemControl",
+  "depth": 12,
+  "rect": {
+   "left": 73,
+   "top": 796,
+   "right": 327,
+   "bottom": 869,
+   "width": 254,
+   "height": 73,
+   "center_x": 200,
+   "center_y": 832
+  }
+ },
+ {
+  "name": "Nargis ✨ 01/12/2026",
+  "type": "DataItemControl",
+  "depth": 9,
+  "rect": {
+   "left": 159,
+   "top": 809,
+   "right": 302,
+   "bottom": 834,
+   "width": 143,
+   "height": 25,
+   "center_x": 230,
+   "center_y": 821
+  }
+ },
+ {
+  "name": "Nargis",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 159,
+   "top": 811,
+   "right": 205,
+   "bottom": 831,
+   "width": 46,
+   "height": 20,
+   "center_x": 182,
+   "center_y": 821
+  }
+ },
+ {
+  "name": "✨",
+  "type": "ImageControl",
+  "depth": 7,
+  "rect": {
+   "left": 205,
+   "top": 809,
+   "right": 225,
+   "bottom": 830,
+   "width": 20,
+   "height": 21,
+   "center_x": 215,
+   "center_y": 819
+  }
+ },
+ {
+  "name": "01/12/2026",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 236,
+   "top": 816,
+   "right": 302,
+   "bottom": 831,
+   "width": 66,
+   "height": 15,
+   "center_x": 269,
+   "center_y": 823
+  }
+ },
+ {
+  "name": "Photo",
+  "type": "TextControl",
+  "depth": 8,
+  "rect": {
+   "left": 200,
+   "top": 837,
+   "right": 238,
+   "bottom": 854,
+   "width": 38,
+   "height": 17,
+   "center_x": 219,
+   "center_y": 845
+  }
+ },
+ {
+  "name": "AngelOne Loans 01/12/2026 Security code notifications are no longer available fo",
+  "type": "DataItemControl",
+  "depth": 13,
+  "rect": {
+   "left": 73,
+   "top": 872,
+   "right": 327,
+   "bottom": 949,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 910
+  }
+ },
+ {
+  "name": "AngelOne Loans 01/12/2026 Security code notifications are no longer available fo",
+  "type": "DataItemControl",
+  "depth": 12,
+  "rect": {
+   "left": 73,
+   "top": 872,
+   "right": 327,
+   "bottom": 945,
+   "width": 254,
+   "height": 73,
+   "center_x": 200,
+   "center_y": 908
+  }
+ },
+ {
+  "name": "AngelOne Loans 01/12/2026",
+  "type": "DataItemControl",
+  "depth": 9,
+  "rect": {
+   "left": 159,
+   "top": 885,
+   "right": 302,
+   "bottom": 910,
+   "width": 143,
+   "height": 25,
+   "center_x": 230,
+   "center_y": 897
+  }
+ },
+ {
+  "name": "AngelOne Loans",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 159,
+   "top": 887,
+   "right": 230,
+   "bottom": 907,
+   "width": 71,
+   "height": 20,
+   "center_x": 194,
+   "center_y": 897
+  }
+ },
+ {
+  "name": "01/12/2026",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 236,
+   "top": 892,
+   "right": 302,
+   "bottom": 907,
+   "width": 66,
+   "height": 15,
+   "center_x": 269,
+   "center_y": 899
+  }
+ },
+ {
+  "name": "Security code notifications are no longer available for this chat",
+  "type": "TextControl",
+  "depth": 8,
+  "rect": {
+   "left": 159,
+   "top": 913,
+   "right": 293,
+   "bottom": 930,
+   "width": 134,
+   "height": 17,
+   "center_x": 226,
+   "center_y": 921
+  }
+ },
+ {
+  "name": "JioMart Offers 01/12/2026 This message couldn't load. Open the message on your p",
+  "type": "DataItemControl",
+  "depth": 13,
+  "rect": {
+   "left": 73,
+   "top": 948,
+   "right": 327,
+   "bottom": 1025,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 986
+  }
+ },
+ {
+  "name": "JioMart Offers 01/12/2026 This message couldn't load. Open the message on your p",
+  "type": "DataItemControl",
+  "depth": 12,
+  "rect": {
+   "left": 73,
+   "top": 948,
+   "right": 327,
+   "bottom": 1021,
+   "width": 254,
+   "height": 73,
+   "center_x": 200,
+   "center_y": 984
+  }
+ },
+ {
+  "name": "JioMart Offers 01/12/2026",
+  "type": "DataItemControl",
+  "depth": 9,
+  "rect": {
+   "left": 159,
+   "top": 961,
+   "right": 302,
+   "bottom": 986,
+   "width": 143,
+   "height": 25,
+   "center_x": 230,
+   "center_y": 973
+  }
+ },
+ {
+  "name": "JioMart Offers",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 159,
+   "top": 963,
+   "right": 229,
+   "bottom": 983,
+   "width": 70,
+   "height": 20,
+   "center_x": 194,
+   "center_y": 973
+  }
+ },
+ {
+  "name": "01/12/2026",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 236,
+   "top": 968,
+   "right": 302,
+   "bottom": 983,
+   "width": 66,
+   "height": 15,
+   "center_x": 269,
+   "center_y": 975
+  }
+ },
+ {
+  "name": "This message couldn't load. Open the message on your phone to view it.",
+  "type": "TextControl",
+  "depth": 8,
+  "rect": {
+   "left": 182,
+   "top": 989,
+   "right": 294,
+   "bottom": 1006,
+   "width": 112,
+   "height": 17,
+   "center_x": 238,
+   "center_y": 997
+  }
+ },
+ {
+  "name": "Raja 30/11/2026 Video call",
+  "type": "DataItemControl",
+  "depth": 13,
+  "rect": {
+   "left": 73,
+   "top": 1024,
+   "right": 327,
+   "bottom": 1101,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 1062
+  }
+ },
+ {
+  "name": "Raja 30/11/2026 Video call",
+  "type": "DataItemControl",
+  "depth": 12,
+  "rect": {
+   "left": 73,
+   "top": 1024,
+   "right": 327,
+   "bottom": 1097,
+   "width": 254,
+   "height": 73,
+   "center_x": 200,
+   "center_y": 1060
+  }
+ },
+ {
+  "name": "Raja 30/11/2026",
+  "type": "DataItemControl",
+  "depth": 9,
+  "rect": {
+   "left": 159,
+   "top": 1037,
+   "right": 302,
+   "bottom": 1062,
+   "width": 143,
+   "height": 25,
+   "center_x": 230,
+   "center_y": 1049
+  }
+ },
+ {
+  "name": "Raja",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 159,
+   "top": 1039,
+   "right": 191,
+   "bottom": 1059,
+   "width": 32,
+   "height": 20,
+   "center_x": 175,
+   "center_y": 1049
+  }
+ },
+ {
+  "name": "30/11/2026",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 236,
+   "top": 1044,
+   "right": 302,
+   "bottom": 1059,
+   "width": 66,
+   "height": 15,
+   "center_x": 269,
+   "center_y": 1051
+  }
+ },
+ {
+  "name": "Video call",
+  "type": "TextControl",
+  "depth": 8,
+  "rect": {
+   "left": 180,
+   "top": 1065,
+   "right": 239,
+   "bottom": 1082,
+   "width": 59,
+   "height": 17,
+   "center_x": 209,
+   "center_y": 1073
+  }
+ },
+ {
+  "name": "कान्हा प्रेस & ऑनलाइन साइबर कैफे नवगछिया Yesterday Maybe Rajkaran compy added +9",
+  "type": "DataItemControl",
+  "depth": 13,
+  "rect": {
+   "left": 73,
+   "top": 1100,
+   "right": 327,
+   "bottom": 1177,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 1138
+  }
+ },
+ {
+  "name": "कान्हा प्रेस & ऑनलाइन साइबर कैफे नवगछिया Yesterday Maybe Rajkaran compy added +9",
+  "type": "DataItemControl",
+  "depth": 12,
+  "rect": {
+   "left": 73,
+   "top": 1100,
+   "right": 327,
+   "bottom": 1173,
+   "width": 254,
+   "height": 73,
+   "center_x": 200,
+   "center_y": 1136
+  }
+ },
+ {
+  "name": "कान्हा प्रेस & ऑनलाइन साइबर कैफे नवगछिया Yesterday",
+  "type": "DataItemControl",
+  "depth": 9,
+  "rect": {
+   "left": 159,
+   "top": 1113,
+   "right": 302,
+   "bottom": 1138,
+   "width": 143,
+   "height": 25,
+   "center_x": 230,
+   "center_y": 1125
+  }
+ },
+ {
+  "name": "कान्हा प्रेस & ऑनलाइन साइबर कैफे नवगछिया",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 159,
+   "top": 1115,
+   "right": 236,
+   "bottom": 1135,
+   "width": 77,
+   "height": 20,
+   "center_x": 197,
+   "center_y": 1125
+  }
+ },
+ {
+  "name": "Yesterday",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 249,
+   "top": 1120,
+   "right": 302,
+   "bottom": 1135,
+   "width": 53,
+   "height": 15,
+   "center_x": 275,
+   "center_y": 1127
+  }
+ },
+ {
+  "name": "Maybe Rajkaran compy",
+  "type": "GroupControl",
+  "depth": 7,
+  "rect": {
+   "left": 159,
+   "top": 1139,
+   "right": 272,
+   "bottom": 1160,
+   "width": 113,
+   "height": 21,
+   "center_x": 215,
+   "center_y": 1149
+  }
+ },
+ {
+  "name": "~ Rajkaran compy",
+  "type": "TextControl",
+  "depth": 6,
+  "rect": {
+   "left": 159,
+   "top": 1141,
+   "right": 272,
+   "bottom": 1158,
+   "width": 113,
+   "height": 17,
+   "center_x": 215,
+   "center_y": 1149
+  }
+ },
+ {
+  "name": "added",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 272,
+   "top": 1141,
+   "right": 292,
+   "bottom": 1158,
+   "width": 20,
+   "height": 17,
+   "center_x": 282,
+   "center_y": 1149
+  }
+ },
+ {
+  "name": "+91 878 982 3572",
+  "type": "TextControl",
+  "depth": 6,
+  "rect": {
+   "left": 317,
+   "top": 1141,
+   "right": 430,
+   "bottom": 1158,
+   "width": 113,
+   "height": 17,
+   "center_x": 373,
+   "center_y": 1149
+  }
+ },
+ {
+  "name": "Sohrab 29/11/2026 You deleted this message",
+  "type": "DataItemControl",
+  "depth": 13,
+  "rect": {
+   "left": 73,
+   "top": 1176,
+   "right": 327,
+   "bottom": 1253,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 1214
+  }
+ },
+ {
+  "name": "Sohrab 29/11/2026 You deleted this message",
+  "type": "DataItemControl",
+  "depth": 12,
+  "rect": {
+   "left": 73,
+   "top": 1176,
+   "right": 327,
+   "bottom": 1249,
+   "width": 254,
+   "height": 73,
+   "center_x": 200,
+   "center_y": 1212
+  }
+ },
+ {
+  "name": "Sohrab 29/11/2026",
+  "type": "DataItemControl",
+  "depth": 9,
+  "rect": {
+   "left": 159,
+   "top": 1189,
+   "right": 302,
+   "bottom": 1214,
+   "width": 143,
+   "height": 25,
+   "center_x": 230,
+   "center_y": 1201
+  }
+ },
+ {
+  "name": "Sohrab",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 159,
+   "top": 1191,
+   "right": 210,
+   "bottom": 1211,
+   "width": 51,
+   "height": 20,
+   "center_x": 184,
+   "center_y": 1201
+  }
+ },
+ {
+  "name": "29/11/2026",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 236,
+   "top": 1196,
+   "right": 302,
+   "bottom": 1211,
+   "width": 66,
+   "height": 15,
+   "center_x": 269,
+   "center_y": 1203
+  }
+ },
+ {
+  "name": "You deleted this message",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 177,
+   "top": 1217,
+   "right": 295,
+   "bottom": 1234,
+   "width": 118,
+   "height": 17,
+   "center_x": 236,
+   "center_y": 1225
+  }
+ },
+ {
+  "name": "+91 62047 80428 28/11/2026 You deleted this message",
+  "type": "DataItemControl",
+  "depth": 13,
+  "rect": {
+   "left": 73,
+   "top": 1252,
+   "right": 327,
+   "bottom": 1329,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 1290
+  }
+ },
+ {
+  "name": "+91 62047 80428 28/11/2026 You deleted this message",
+  "type": "DataItemControl",
+  "depth": 12,
+  "rect": {
+   "left": 73,
+   "top": 1252,
+   "right": 327,
+   "bottom": 1325,
+   "width": 254,
+   "height": 73,
+   "center_x": 200,
+   "center_y": 1288
+  }
+ },
+ {
+  "name": "+91 62047 80428 28/11/2026",
+  "type": "DataItemControl",
+  "depth": 9,
+  "rect": {
+   "left": 159,
+   "top": 1265,
+   "right": 302,
+   "bottom": 1290,
+   "width": 143,
+   "height": 25,
+   "center_x": 230,
+   "center_y": 1277
+  }
+ },
+ {
+  "name": "+91 62047 80428",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 159,
+   "top": 1267,
+   "right": 228,
+   "bottom": 1287,
+   "width": 69,
+   "height": 20,
+   "center_x": 193,
+   "center_y": 1277
+  }
+ },
+ {
+  "name": "28/11/2026",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 236,
+   "top": 1272,
+   "right": 302,
+   "bottom": 1287,
+   "width": 66,
+   "height": 15,
+   "center_x": 269,
+   "center_y": 1279
+  }
+ },
+ {
+  "name": "You deleted this message",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 177,
+   "top": 1293,
+   "right": 295,
+   "bottom": 1310,
+   "width": 118,
+   "height": 17,
+   "center_x": 236,
+   "center_y": 1301
+  }
+ },
+ {
+  "name": "Panoti 28/11/2026 You deleted this message",
+  "type": "DataItemControl",
+  "depth": 13,
+  "rect": {
+   "left": 73,
+   "top": 1328,
+   "right": 327,
+   "bottom": 1405,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 1366
+  }
+ },
+ {
+  "name": "Panoti 28/11/2026 You deleted this message",
+  "type": "DataItemControl",
+  "depth": 12,
+  "rect": {
+   "left": 73,
+   "top": 1328,
+   "right": 327,
+   "bottom": 1401,
+   "width": 254,
+   "height": 73,
+   "center_x": 200,
+   "center_y": 1364
+  }
+ },
+ {
+  "name": "Panoti 28/11/2026",
+  "type": "DataItemControl",
+  "depth": 9,
+  "rect": {
+   "left": 159,
+   "top": 1341,
+   "right": 302,
+   "bottom": 1366,
+   "width": 143,
+   "height": 25,
+   "center_x": 230,
+   "center_y": 1353
+  }
+ },
+ {
+  "name": "Panoti",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 159,
+   "top": 1343,
+   "right": 205,
+   "bottom": 1363,
+   "width": 46,
+   "height": 20,
+   "center_x": 182,
+   "center_y": 1353
+  }
+ },
+ {
+  "name": "28/11/2026",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 236,
+   "top": 1348,
+   "right": 302,
+   "bottom": 1363,
+   "width": 66,
+   "height": 15,
+   "center_x": 269,
+   "center_y": 1355
+  }
+ },
+ {
+  "name": "You deleted this message",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 177,
+   "top": 1369,
+   "right": 295,
+   "bottom": 1386,
+   "width": 118,
+   "height": 17,
+   "center_x": 236,
+   "center_y": 1377
+  }
+ },
+ {
+  "name": "Meesho 28/11/2026 Dear customer 👋 , 3D HD.. has been successfully delivered! 🎁 P",
+  "type": "DataItemControl",
+  "depth": 13,
+  "rect": {
+   "left": 73,
+   "top": 1404,
+   "right": 327,
+   "bottom": 1481,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 1442
+  }
+ },
+ {
+  "name": "Meesho 28/11/2026 Dear customer 👋 , 3D HD.. has been successfully delivered! 🎁 P",
+  "type": "DataItemControl",
+  "depth": 12,
+  "rect": {
+   "left": 73,
+   "top": 1404,
+   "right": 327,
+   "bottom": 1477,
+   "width": 254,
+   "height": 73,
+   "center_x": 200,
+   "center_y": 1440
+  }
+ },
+ {
+  "name": "Meesho 28/11/2026",
+  "type": "DataItemControl",
+  "depth": 9,
+  "rect": {
+   "left": 159,
+   "top": 1417,
+   "right": 302,
+   "bottom": 1442,
+   "width": 143,
+   "height": 25,
+   "center_x": 230,
+   "center_y": 1429
+  }
+ },
+ {
+  "name": "Meesho",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 159,
+   "top": 1419,
+   "right": 215,
+   "bottom": 1439,
+   "width": 56,
+   "height": 20,
+   "center_x": 187,
+   "center_y": 1429
+  }
+ },
+ {
+  "name": "28/11/2026",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 236,
+   "top": 1424,
+   "right": 302,
+   "bottom": 1439,
+   "width": 66,
+   "height": 15,
+   "center_x": 269,
+   "center_y": 1431
+  }
+ },
+ {
+  "name": "Dear customer",
+  "type": "TextControl",
+  "depth": 8,
+  "rect": {
+   "left": 159,
+   "top": 1445,
+   "right": 253,
+   "bottom": 1462,
+   "width": 94,
+   "height": 17,
+   "center_x": 206,
+   "center_y": 1453
+  }
+ },
+ {
+  "name": "👋",
+  "type": "ImageControl",
+  "depth": 8,
+  "rect": {
+   "left": 253,
+   "top": 1443,
+   "right": 273,
+   "bottom": 1464,
+   "width": 20,
+   "height": 21,
+   "center_x": 263,
+   "center_y": 1453
+  }
+ },
+ {
+  "name": ", 3D HD.. has been successfully delivered!",
+  "type": "TextControl",
+  "depth": 8,
+  "rect": {
+   "left": 273,
+   "top": 1445,
+   "right": 296,
+   "bottom": 1462,
+   "width": 23,
+   "height": 17,
+   "center_x": 284,
+   "center_y": 1453
+  }
+ },
+ {
+  "name": "🎁",
+  "type": "ImageControl",
+  "depth": 8,
+  "rect": {
+   "left": 528,
+   "top": 1443,
+   "right": 548,
+   "bottom": 1464,
+   "width": 20,
+   "height": 21,
+   "center_x": 538,
+   "center_y": 1453
+  }
+ },
+ {
+  "name": "Please take a moment to share your delivery experience on our app at the link be",
+  "type": "TextControl",
+  "depth": 8,
+  "rect": {
+   "left": 159,
+   "top": 1443,
+   "right": 296,
+   "bottom": 1464,
+   "width": 137,
+   "height": 21,
+   "center_x": 227,
+   "center_y": 1453
+  }
+ },
+ {
+  "name": "⭐",
+  "type": "ImageControl",
+  "depth": 8,
+  "rect": {
+   "left": 1068,
+   "top": 1443,
+   "right": 1088,
+   "bottom": 1464,
+   "width": 20,
+   "height": 21,
+   "center_x": 1078,
+   "center_y": 1453
+  }
+ },
+ {
+  "name": "We hope you enjoy your product and look forward to seeing you again soon!  Warme",
+  "type": "TextControl",
+  "depth": 8,
+  "rect": {
+   "left": 159,
+   "top": 1443,
+   "right": 296,
+   "bottom": 1464,
+   "width": 137,
+   "height": 21,
+   "center_x": 227,
+   "center_y": 1453
+  }
+ },
+ {
+  "name": "Physics Wallah 28/11/2026 Discover What’s Next for You! 🚀",
+  "type": "DataItemControl",
+  "depth": 13,
+  "rect": {
+   "left": 73,
+   "top": 1480,
+   "right": 327,
+   "bottom": 1557,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 1518
+  }
+ },
+ {
+  "name": "Physics Wallah 28/11/2026 Discover What’s Next for You! 🚀",
+  "type": "DataItemControl",
+  "depth": 12,
+  "rect": {
+   "left": 73,
+   "top": 1480,
+   "right": 327,
+   "bottom": 1553,
+   "width": 254,
+   "height": 73,
+   "center_x": 200,
+   "center_y": 1516
+  }
+ },
+ {
+  "name": "Physics Wallah 28/11/2026",
+  "type": "DataItemControl",
+  "depth": 9,
+  "rect": {
+   "left": 159,
+   "top": 1493,
+   "right": 302,
+   "bottom": 1518,
+   "width": 143,
+   "height": 25,
+   "center_x": 230,
+   "center_y": 1505
+  }
+ },
+ {
+  "name": "Physics Wallah",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 159,
+   "top": 1495,
+   "right": 229,
+   "bottom": 1515,
+   "width": 70,
+   "height": 20,
+   "center_x": 194,
+   "center_y": 1505
+  }
+ },
+ {
+  "name": "28/11/2026",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 236,
+   "top": 1500,
+   "right": 302,
+   "bottom": 1515,
+   "width": 66,
+   "height": 15,
+   "center_x": 269,
+   "center_y": 1507
+  }
+ },
+ {
+  "name": "Discover What’s Next for You!",
+  "type": "TextControl",
+  "depth": 8,
+  "rect": {
+   "left": 159,
+   "top": 1521,
+   "right": 293,
+   "bottom": 1538,
+   "width": 134,
+   "height": 17,
+   "center_x": 226,
+   "center_y": 1529
+  }
+ },
+ {
+  "name": "🚀",
+  "type": "ImageControl",
+  "depth": 8,
+  "rect": {
+   "left": 344,
+   "top": 1519,
+   "right": 364,
+   "bottom": 1540,
+   "width": 20,
+   "height": 21,
+   "center_x": 354,
+   "center_y": 1529
+  }
+ },
+ {
+  "name": "Surya 28/11/2026 You deleted this message",
+  "type": "DataItemControl",
+  "depth": 13,
+  "rect": {
+   "left": 73,
+   "top": 1556,
+   "right": 327,
+   "bottom": 1633,
+   "width": 254,
+   "height": 77,
+   "center_x": 200,
+   "center_y": 1594
+  }
+ },
+ {
+  "name": "Surya 28/11/2026 You deleted this message",
+  "type": "DataItemControl",
+  "depth": 12,
+  "rect": {
+   "left": 73,
+   "top": 1556,
+   "right": 327,
+   "bottom": 1629,
+   "width": 254,
+   "height": 73,
+   "center_x": 200,
+   "center_y": 1592
+  }
+ },
+ {
+  "name": "Surya 28/11/2026",
+  "type": "DataItemControl",
+  "depth": 9,
+  "rect": {
+   "left": 159,
+   "top": 1569,
+   "right": 302,
+   "bottom": 1594,
+   "width": 143,
+   "height": 25,
+   "center_x": 230,
+   "center_y": 1581
+  }
+ },
+ {
+  "name": "Surya",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 159,
+   "top": 1571,
+   "right": 200,
+   "bottom": 1591,
+   "width": 41,
+   "height": 20,
+   "center_x": 179,
+   "center_y": 1581
+  }
+ },
+ {
+  "name": "28/11/2026",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 236,
+   "top": 1576,
+   "right": 302,
+   "bottom": 1591,
+   "width": 66,
+   "height": 15,
+   "center_x": 269,
+   "center_y": 1583
+  }
+ },
+ {
+  "name": "You deleted this message",
+  "type": "TextControl",
+  "depth": 7,
+  "rect": {
+   "left": 177,
+   "top": 1597,
+   "right": 295,
+   "bottom": 1614,
+   "width": 118,
+   "height": 17,
+   "center_x": 236,
+   "center_y": 1605
+  }
+ },
+ {
+  "name": "Your personal messages are",
+  "type": "TextControl",
+  "depth": 15,
+  "rect": {
+   "left": 131,
+   "top": 15416,
+   "right": 285,
+   "bottom": 15431,
+   "width": 154,
+   "height": 15,
+   "center_x": 208,
+   "center_y": 15423
+  }
+ },
+ {
+  "name": "end-to-end encrypted",
+  "type": "ButtonControl",
+  "depth": 15,
+  "rect": {
+   "left": 139,
+   "top": 15432,
+   "right": 261,
+   "bottom": 15447,
+   "width": 122,
+   "height": 15,
+   "center_x": 200,
+   "center_y": 15439
+  }
+ },
+ {
+  "name": "Resize the chat list panel",
+  "type": "ButtonControl",
+  "depth": 18,
+  "rect": {
+   "left": 337,
+   "top": 103,
+   "right": 361,
+   "bottom": 683,
+   "width": 24,
+   "height": 580,
+   "center_x": 349,
+   "center_y": 393
+  }
+ },
+ {
+  "name": "Send document",
+  "type": "ButtonControl",
+  "depth": 17,
+  "rect": {
+   "left": 364,
+   "top": 365,
+   "right": 466,
+   "bottom": 438,
+   "width": 102,
+   "height": 73,
+   "center_x": 415,
+   "center_y": 401
+  }
+ },
+ {
+  "name": "Add contact",
+  "type": "ButtonControl",
+  "depth": 17,
+  "rect": {
+   "left": 481,
+   "top": 365,
+   "right": 564,
+   "bottom": 438,
+   "width": 83,
+   "height": 73,
+   "center_x": 522,
+   "center_y": 401
+  }
+ },
+ {
+  "name": "Invite a friend",
+  "type": "ButtonControl",
+  "depth": 17,
+  "rect": {
+   "left": 579,
+   "top": 365,
+   "right": 669,
+   "bottom": 438,
+   "width": 90,
+   "height": 73,
+   "center_x": 624,
+   "center_y": 401
+  }
+ },
+ {
+  "name": "Ask Meta AI",
+  "type": "ButtonControl",
+  "depth": 17,
+  "rect": {
+   "left": 684,
+   "top": 365,
+   "right": 765,
+   "bottom": 438,
+   "width": 81,
+   "height": 73,
+   "center_x": 724,
+   "center_y": 401
+  }
+ }
+]

@@ -1,0 +1,419 @@
+window found in 0.33s
+doc acquired in 0.04s
+doc descendants: 440 in 0.44s
+
+DataGridControls found: 1
+   depth=11 name='Search results.'
+
+DataItemControl rows: 68
+
+--- ROW 1 y=-911 ---
+   outer : ''
+   inner : ''
+   texts : []
+   title : ''
+
+--- ROW 2 y=-789 ---
+   outer : ''
+   inner : ''
+   texts : []
+   title : ''
+
+--- ROW 3 y=-688 ---
+   outer : ''
+   inner : ''
+   texts : []
+   title : ''
+
+--- ROW 4 y=-623 ---
+   outer : ''
+   inner : ''
+   texts : ['Your security code with +91 79885 95865 changed', '.', 'Learn more']
+   title : ''
+
+--- ROW 5 y=-522 ---
+   outer : ''
+   inner : ''
+   texts : ['Your security code with +91 84679 73379 changed', '.', 'Learn more']
+   title : ''
+
+--- ROW 6 y=-421 ---
+   outer : ''
+   inner : ''
+   texts : ['Your security code with +91 820 847 0132 changed', '.', 'Learn more']
+   title : ''
+
+--- ROW 7 y=-356 ---
+   outer : ''
+   inner : ''
+   texts : ['Your security code with', 'Akku changed', '.', 'Learn more']
+   title : ''
+
+--- ROW 8 y=-276 ---
+   outer : ''
+   inner : ''
+   texts : ['Your security code with +91 820 847 0132 changed', '.', 'Learn more']
+   title : ''
+
+--- ROW 9 y=-211 ---
+   outer : ''
+   inner : ''
+   texts : ['Your security code with Sohrab changed', '.', 'Learn more']
+   title : ''
+
+--- ROW 10 y=-167 ---
+   outer : ''
+   inner : ''
+   texts : ['Your security code with Sohrab changed', '.', 'Learn more']
+   title : ''
+
+--- ROW 11 y=-123 ---
+   outer : ''
+   inner : ''
+   texts : ['Your security code with Sohrab changed', '.', 'Learn more']
+   title : ''
+
+--- ROW 12 y=-79 ---
+   outer : ''
+   inner : ''
+   texts : ['Your security code with Sohrab changed', '.', 'Learn more']
+   title : ''
+
+--- ROW 13 y=None ---
+   outer : ''
+   inner : ''
+   texts : []
+   title : ''
+
+--- ROW 14 y=None ---
+   outer : ''
+   inner : ''
+   texts : []
+   title : ''
+
+--- ROW 15 y=None ---
+   outer : ''
+   inner : ''
+   texts : []
+   title : ''
+
+--- ROW 16 y=None ---
+   outer : ''
+   inner : ''
+   texts : []
+   title : ''
+
+--- ROW 17 y=None ---
+   outer : ''
+   inner : ''
+   texts : []
+   title : ''
+
+--- ROW 18 y=None ---
+   outer : ''
+   inner : ''
+   texts : []
+   title : ''
+
+--- ROW 19 y=None ---
+   outer : ''
+   inner : ''
+   texts : []
+   title : ''
+
+--- ROW 20 y=None ---
+   outer : ''
+   inner : ''
+   texts : []
+   title : ''
+
+--- ROW 21 y=None ---
+   outer : ''
+   inner : ''
+   texts : []
+   title : ''
+
+--- ROW 22 y=None ---
+   outer : ''
+   inner : ''
+   texts : []
+   title : ''
+
+--- ROW 23 y=1 ---
+   outer : ''
+   inner : ''
+   texts : ['Your security code with +91 84679 73379 changed', '.', 'Learn more']
+   title : ''
+
+--- ROW 24 y=102 ---
+   outer : ''
+   inner : ''
+   texts : ['+91 836 923 1882 changed to +91 89482 18403.']
+   title : ''
+
+--- ROW 25 y=182 ---
+   outer : ''
+   inner : ''
+   texts : ['Your security code with +91 84679 73379 changed', '.', 'Learn more']
+   title : ''
+
+--- ROW 26 y=264 ---
+   outer : 'Chats'
+   inner : ''
+   texts : ['Chats', 'Chats']
+   title : ''
+
+--- ROW 27 y=283 ---
+   outer : ''
+   inner : ''
+   texts : ['+91 79885 95865 changed to +91 870 823 2604.']
+   title : ''
+
+--- ROW 28 y=308 ---
+   outer : 'Sohrab 29/11/2026 You deleted this message'
+   inner : 'Sohrab 29/11/2026'
+   texts : ['Sohrab', '29/11/2026', 'You deleted this message']
+   title : 'Sohrab'
+
+--- ROW 29 y=308 ---
+   outer : 'Sohrab 29/11/2026 You deleted this message'
+   inner : 'Sohrab 29/11/2026'
+   texts : ['Sohrab', '29/11/2026', 'You deleted this message']
+   title : 'Sohrab'
+
+--- ROW 30 y=321 ---
+   outer : 'Sohrab 29/11/2026'
+   inner : ''
+   texts : ['Sohrab', '29/11/2026']
+   title : 'Sohrab'
+
+--- ROW 31 y=363 ---
+   outer : ''
+   inner : ''
+   texts : ['Your security code with +91 82604 51635 changed', '.', 'Learn more']
+   title : ''
+
+--- ROW 32 y=384 ---
+   outer : 'Papa 20/11/2026 Pay-slip (1).pdf'
+   inner : 'Papa 20/11/2026'
+   texts : ['Pay-slip (1).pdf', 'Papa', '20/11/2026']
+   title : 'Papa'
+
+--- ROW 33 y=384 ---
+   outer : 'Papa 20/11/2026 Pay-slip (1).pdf'
+   inner : 'Papa 20/11/2026'
+   texts : ['Pay-slip (1).pdf', 'Papa', '20/11/2026']
+   title : 'Papa'
+
+--- ROW 34 y=397 ---
+   outer : 'Papa 20/11/2026'
+   inner : ''
+   texts : ['Papa', '20/11/2026']
+   title : 'Papa'
+
+--- ROW 35 y=428 ---
+   outer : ''
+   inner : ''
+   texts : ['Your security code with +91 82604 51635 changed', '.', 'Learn more']
+   title : ''
+
+--- ROW 36 y=460 ---
+   outer : '+91 62046 60410 (You) 08/11/2026 https://onlineupdatestm.in/wp-content/uploads/2025/05/OVER-ALL'
+   inner : '+91 62046 60410 (You) 08/11/2026'
+   texts : ['(You)', 'https://onlineupdatestm.in/wp-content/uploads/2025/05/OVER-ALL-FACULTY-By-onlineupdatestm.pdf', '+91 62046 60410', '08/11/2026']
+   title : '+91 62046 60410 (You)'
+
+--- ROW 37 y=460 ---
+   outer : '+91 62046 60410 (You) 08/11/2026 https://onlineupdatestm.in/wp-content/uploads/2025/05/OVER-ALL'
+   inner : '+91 62046 60410 (You) 08/11/2026'
+   texts : ['(You)', 'https://onlineupdatestm.in/wp-content/uploads/2025/05/OVER-ALL-FACULTY-By-onlineupdatestm.pdf', '+91 62046 60410', '08/11/2026']
+   title : '+91 62046 60410 (You)'
+
+--- ROW 38 y=473 ---
+   outer : '+91 62046 60410 (You) 08/11/2026'
+   inner : ''
+   texts : ['(You)', '+91 62046 60410', '08/11/2026']
+   title : '+91 62046 60410 (You)'
+
+--- ROW 39 y=493 ---
+   outer : ''
+   inner : ''
+   texts : ['Your security code with +91 82604 51635 changed', '.', 'Learn more']
+   title : ''
+
+--- ROW 40 y=536 ---
+   outer : 'Groups in common'
+   inner : ''
+   texts : ['Groups in common', 'Groups in common']
+   title : 'Groups in common'
+
+--- ROW 41 y=558 ---
+   outer : ''
+   inner : ''
+   texts : ['Your security code with +91 82604 51635 changed', '.', 'Learn more']
+   title : ''
+
+--- ROW 42 y=580 ---
+   outer : 'AKKU JOD_BROS ⟬⟭ 02/10/2026 Sohrab is also in this group New messages will disappear from this '
+   inner : 'AKKU JOD_BROS ⟬⟭ 02/10/2026'
+   texts : ['AKKU JOD_BROS ⟬⟭', '02/10/2026', 'is also in this group', 'Sohrab']
+   title : 'AKKU JOD_BROS ⟬⟭'
+
+--- ROW 43 y=580 ---
+   outer : 'AKKU JOD_BROS ⟬⟭ 02/10/2026 Sohrab is also in this group New messages will disappear from this '
+   inner : 'AKKU JOD_BROS ⟬⟭ 02/10/2026'
+   texts : ['AKKU JOD_BROS ⟬⟭', '02/10/2026', 'is also in this group', 'Sohrab']
+   title : 'AKKU JOD_BROS ⟬⟭'
+
+--- ROW 44 y=593 ---
+   outer : 'AKKU JOD_BROS ⟬⟭ 02/10/2026'
+   inner : ''
+   texts : ['AKKU JOD_BROS ⟬⟭', '02/10/2026']
+   title : 'AKKU JOD_BROS ⟬⟭'
+
+--- ROW 45 y=623 ---
+   outer : ''
+   inner : ''
+   texts : ['Your security code with +91 82604 51635 changed', '.', 'Learn more']
+   title : ''
+
+--- ROW 46 y=656 ---
+   outer : 'Messages'
+   inner : ''
+   texts : ['Messages', 'Messages']
+   title : ''
+
+--- ROW 47 y=700 ---
+   outer : 'Sohrab 28/11/2026 ok now send hello to physics wallah the opened chat could not be verified as '
+   inner : 'Sohrab 28/11/2026'
+   texts : ['28/11/2026', "ok now send hello to physics wallah the opened chat could not be verified as 'physics wallah' (the open chat is '", 'Sohrab', '\'); nothing was typed or sent ok then close the chat and then messeage physics wallah understood. The contact "physics wallah" isn\'t matching any open chat in WhatsApp (the active chat is still "', 'Sohrab', '"). Could you double-check the exact name as it appears in your WhatsApp contact/group list? If the spelling or capitalization is slightly different, I\'ll need that exact text to open the right chat. YO ok you are not find the name of contact "physics wallah" then serch "physics wallah" in whatsapp and send messeage \'hello" EYARA A +LATEST I don\'t have a "search contacts" action in the WhatsApp toolset-pc_whatsapp_send and pc_whatsapp_compose can only open a chat that already exists under the exact name you give them. If "Physics Wallah" is spelled or capitalized differently in your WhatsApp list (e.g., "PhysicsWallah", "Physics Wallah Official", a group name, etc.), I\'ll need that exact text to open the right chat and send "hello". Could you check the precise name as it appears in WhatsApp and tell me?']
+   title : 'Sohrab'
+
+--- ROW 48 y=700 ---
+   outer : 'Sohrab 28/11/2026 ok now send hello to physics wallah the opened chat could not be verified as '
+   inner : 'Sohrab 28/11/2026'
+   texts : ['28/11/2026', "ok now send hello to physics wallah the opened chat could not be verified as 'physics wallah' (the open chat is '", 'Sohrab', '\'); nothing was typed or sent ok then close the chat and then messeage physics wallah understood. The contact "physics wallah" isn\'t matching any open chat in WhatsApp (the active chat is still "', 'Sohrab', '"). Could you double-check the exact name as it appears in your WhatsApp contact/group list? If the spelling or capitalization is slightly different, I\'ll need that exact text to open the right chat. YO ok you are not find the name of contact "physics wallah" then serch "physics wallah" in whatsapp and send messeage \'hello" EYARA A +LATEST I don\'t have a "search contacts" action in the WhatsApp toolset-pc_whatsapp_send and pc_whatsapp_compose can only open a chat that already exists under the exact name you give them. If "Physics Wallah" is spelled or capitalized differently in your WhatsApp list (e.g., "PhysicsWallah", "Physics Wallah Official", a group name, etc.), I\'ll need that exact text to open the right chat and send "hello". Could you check the precise name as it appears in WhatsApp and tell me?']
+   title : 'Sohrab'
+
+--- ROW 49 y=715 ---
+   outer : 'Sohrab 28/11/2026'
+   inner : ''
+   texts : ['28/11/2026', 'Sohrab']
+   title : 'Sohrab'
+
+--- ROW 50 y=724 ---
+   outer : ''
+   inner : ''
+   texts : ['Your security code with', 'Akku changed', '.', 'Learn more']
+   title : ''
+
+--- ROW 51 y=776 ---
+   outer : 'Sohrab 28/11/2026 WhatsApp couldn\'t find a chat header that exactly matches "Sohrab". Could you'
+   inner : 'Sohrab 28/11/2026'
+   texts : ['28/11/2026', 'WhatsApp couldn\'t find a chat header that exactly matches "', 'Sohrab', '". Could you tell me the exact name as it appears in your WhatsApp contact list (including any emojis, spaces, or nicknames)? ok then messesage name of Contact Myntra There are two contacts that match "Myntra": 1. Myntra 20/11/2026 2. Myntra 20/11/2826 Security code notifications are no longer Which one should I send "hi" to? anyone randomly send ]<]minimax[>[<tool_call> 14%i hi LATEST → Activate Windows message kyara', 'Sohrab']
+   title : 'Sohrab'
+
+--- ROW 52 y=776 ---
+   outer : 'Sohrab 28/11/2026 WhatsApp couldn\'t find a chat header that exactly matches "Sohrab". Could you'
+   inner : 'Sohrab 28/11/2026'
+   texts : ['28/11/2026', 'WhatsApp couldn\'t find a chat header that exactly matches "', 'Sohrab', '". Could you tell me the exact name as it appears in your WhatsApp contact list (including any emojis, spaces, or nicknames)? ok then messesage name of Contact Myntra There are two contacts that match "Myntra": 1. Myntra 20/11/2026 2. Myntra 20/11/2826 Security code notifications are no longer Which one should I send "hi" to? anyone randomly send ]<]minimax[>[<tool_call> 14%i hi LATEST → Activate Windows message kyara', 'Sohrab']
+   title : 'Sohrab'
+
+--- ROW 53 y=791 ---
+   outer : 'Sohrab 28/11/2026'
+   inner : ''
+   texts : ['28/11/2026', 'Sohrab']
+   title : 'Sohrab'
+
+--- ROW 54 y=804 ---
+   outer : ''
+   inner : ''
+   texts : ['Your security code with', 'Akku changed', '.', 'Learn more']
+   title : ''
+
+--- ROW 55 y=852 ---
+   outer : '+91 91525 96201 05/10/2026 Tu sohrab au ki nhi'
+   inner : '+91 91525 96201 05/10/2026'
+   texts : ['05/10/2026', 'Tu', 'sohrab', 'au ki nhi', '+91 91525 96201']
+   title : '+91 91525 96201'
+
+--- ROW 56 y=852 ---
+   outer : '+91 91525 96201 05/10/2026 Tu sohrab au ki nhi'
+   inner : '+91 91525 96201 05/10/2026'
+   texts : ['05/10/2026', 'Tu', 'sohrab', 'au ki nhi', '+91 91525 96201']
+   title : '+91 91525 96201'
+
+--- ROW 57 y=867 ---
+   outer : '+91 91525 96201 05/10/2026'
+   inner : ''
+   texts : ['05/10/2026', '+91 91525 96201']
+   title : '+91 91525 96201'
+
+--- ROW 58 y=884 ---
+   outer : ''
+   inner : ''
+   texts : ['Your security code with +91 84679 73379 changed', '.', 'Learn more']
+   title : ''
+
+--- ROW 59 y=928 ---
+   outer : '+919264092640 30/05/2026 Dear md sohrab ali,\xa0 Welcome back to Punjab National Bank’s WhatsApp B'
+   inner : '+919264092640 30/05/2026'
+   texts : ['30/05/2026', 'Dear md', 'sohrab', 'ali,\xa0 Welcome back to Punjab National Bank’s WhatsApp Banking Services', '+919264092640']
+   title : '+919264092640'
+
+--- ROW 60 y=928 ---
+   outer : '+919264092640 30/05/2026 Dear md sohrab ali,\xa0 Welcome back to Punjab National Bank’s WhatsApp B'
+   inner : '+919264092640 30/05/2026'
+   texts : ['30/05/2026', 'Dear md', 'sohrab', 'ali,\xa0 Welcome back to Punjab National Bank’s WhatsApp Banking Services', '+919264092640']
+   title : '+919264092640'
+
+--- ROW 61 y=943 ---
+   outer : '+919264092640 30/05/2026'
+   inner : ''
+   texts : ['30/05/2026', '+919264092640']
+   title : '+919264092640'
+
+--- ROW 62 y=985 ---
+   outer : ''
+   inner : ''
+   texts : ['Your security code with +91 820 847 0132 changed', '.', 'Learn more']
+   title : ''
+
+--- ROW 63 y=1004 ---
+   outer : '+91 79 7707 9770 17/06/2025 Thank you Md Sohrab for shopping with us at JioMart 🙂 Here’s a quic'
+   inner : '+91 79 7707 9770 17/06/2025'
+   texts : ['17/06/2025', 'Thank you Md', 'Sohrab', 'for shopping with us at JioMart', 'Here’s a quick update on your Order with Order Id 17502249070160377A. Total Amount: Rs. 331.99 We are preparing your order and will be delivered to you soon. You can track your order by clicking on link below', 'https://www.jiomart.com/customer/orderhistory Please take a second to tell us about your previous shopping experience with us']
+   title : '+91 79 7707 9770'
+
+--- ROW 64 y=1004 ---
+   outer : '+91 79 7707 9770 17/06/2025 Thank you Md Sohrab for shopping with us at JioMart 🙂 Here’s a quic'
+   inner : '+91 79 7707 9770 17/06/2025'
+   texts : ['17/06/2025', 'Thank you Md', 'Sohrab', 'for shopping with us at JioMart', 'Here’s a quick update on your Order with Order Id 17502249070160377A. Total Amount: Rs. 331.99 We are preparing your order and will be delivered to you soon. You can track your order by clicking on link below', 'https://www.jiomart.com/customer/orderhistory Please take a second to tell us about your previous shopping experience with us']
+   title : '+91 79 7707 9770'
+
+--- ROW 65 y=1019 ---
+   outer : '+91 79 7707 9770 17/06/2025'
+   inner : ''
+   texts : ['17/06/2025', '+91 79 7707 9770']
+   title : '+91 79 7707 9770'
+
+--- ROW 66 y=1080 ---
+   outer : '+91 80507 26445 29/03/2025 Dear sohrab V, Pickup for matka PE best .. from Meesho has been succ'
+   inner : '+91 80507 26445 29/03/2025'
+   texts : ['29/03/2025', 'Dear', 'sohrab', 'V, Pickup for matka PE best .. from Meesho', 'has been successful.', 'Tracking id of the pickup : R1171634824443FPL']
+   title : '+91 80507 26445'
+
+--- ROW 67 y=1080 ---
+   outer : '+91 80507 26445 29/03/2025 Dear sohrab V, Pickup for matka PE best .. from Meesho has been succ'
+   inner : '+91 80507 26445 29/03/2025'
+   texts : ['29/03/2025', 'Dear', 'sohrab', 'V, Pickup for matka PE best .. from Meesho', 'has been successful.', 'Tracking id of the pickup : R1171634824443FPL']
+   title : '+91 80507 26445'
+
+--- ROW 68 y=1095 ---
+   outer : '+91 80507 26445 29/03/2025'
+   inner : ''
+   texts : ['29/03/2025', '+91 80507 26445']
+   title : '+91 80507 26445'
+
+wrote 68 records -> C:\Users\HP\Desktop\Kyara AI assistant\kyara-backend\diagnostics\wa_grid.json
+TOTAL 5.01s

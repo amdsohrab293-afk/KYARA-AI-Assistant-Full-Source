@@ -1,0 +1,294 @@
+:root {
+  --amber: #ff8a1e;
+  --amber-hi: #ffd27a;
+  --amber-lo: #a2480a;
+  --chrome: #8a6a3a;
+  --mono: ui-monospace, "Cascadia Mono", "Consolas", "DejaVu Sans Mono", monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  background: #000;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#stage {
+  position: relative;
+  width: min(92vw, 92vh);
+  height: min(92vw, 92vh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#orb {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#ring {
+  position: absolute;
+  left: 50%;
+  bottom: 3.2%;
+  transform: translateX(-50%);
+  width: min(58%, 460px);
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px 0 20px;
+  border-radius: 23px;
+  border: 1px solid rgba(255, 168, 72, 0.34);
+  background: rgba(12, 5, 0, 0.55);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 22px rgba(255, 138, 30, 0.10), inset 0 0 18px rgba(255, 138, 30, 0.05);
+  transition: border-color 260ms ease, box-shadow 260ms ease;
+}
+
+#ring:focus-within {
+  border-color: rgba(255, 205, 130, 0.72);
+  box-shadow: 0 0 30px rgba(255, 138, 30, 0.22), inset 0 0 22px rgba(255, 138, 30, 0.08);
+}
+
+#ringGlow {
+  position: absolute;
+  inset: -1px;
+  border-radius: 23px;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 0 26px rgba(255, 168, 72, 0.45);
+  transition: opacity 300ms ease;
+}
+
+#ring.active #ringGlow { opacity: 1; }
+
+#say {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--amber-hi);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: lowercase;
+  caret-color: var(--amber);
+}
+
+#say::placeholder {
+  color: rgba(255, 168, 72, 0.42);
+  letter-spacing: 0.22em;
+}
+
+#mic {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 168, 72, 0.30);
+  background: transparent;
+  cursor: pointer;
+  transition: border-color 220ms ease, background 220ms ease;
+}
+
+#mic svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+#mic:hover { border-color: rgba(255, 205, 130, 0.70); background: rgba(255, 138, 30, 0.08); }
+
+#mic.on {
+  border-color: rgba(255, 205, 130, 0.85);
+  background: rgba(255, 138, 30, 0.16);
+  box-shadow: 0 0 16px rgba(255, 138, 30, 0.35);
+}
+
+#reply {
+  position: absolute;
+  left: 50%;
+  bottom: 12.5%;
+  transform: translateX(-50%);
+  width: min(70%, 600px);
+  padding: 7px 16px;
+  border-radius: 14px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.65;
+  letter-spacing: 0.10em;
+  color: rgba(255, 214, 132, 0.95);
+  background: rgba(0, 0, 0, 0.62);
+  text-shadow: 0 0 14px rgba(255, 138, 30, 0.45);
+  opacity: 0;
+  transition: opacity 320ms ease;
+  pointer-events: none;
+}
+
+#reply.show { opacity: 1; }
+
+#approval {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 50%, rgba(20, 8, 0, 0.55), rgba(0, 0, 0, 0.82));
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+  z-index: 20;
+}
+
+#approval.show { opacity: 1; pointer-events: auto; }
+
+#approvalCard {
+  width: min(74%, 420px);
+  padding: 18px 20px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 168, 72, 0.42);
+  background: rgba(10, 4, 0, 0.92);
+  box-shadow: 0 0 34px rgba(255, 138, 30, 0.20), inset 0 0 26px rgba(255, 138, 30, 0.06);
+  font-family: var(--mono);
+  color: var(--amber-hi);
+  transform: none;
+  opacity: 0;
+  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#approval.show #approvalCard { transform: none; opacity: 1; }
+
+#approvalHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: lowercase;
+  color: rgba(255, 214, 132, 0.95);
+}
+
+#approvalDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 10px rgba(255, 138, 30, 0.9);
+  animation: approvalPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes approvalPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.82); }
+}
+
+#approvalTool { flex: 1; }
+
+#approvalCount {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 168, 72, 0.62);
+}
+
+#approvalDesc {
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  color: rgba(255, 214, 132, 0.88);
+  margin-bottom: 10px;
+}
+
+#approvalArgs {
+  max-height: 96px;
+  overflow: auto;
+  padding: 8px 10px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 168, 72, 0.20);
+  background: rgba(255, 138, 30, 0.05);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.55;
+  letter-spacing: 0.04em;
+  color: rgba(255, 205, 130, 0.86);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+#approvalArgs:empty { display: none; }
+
+#approvalActions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+#approvalActions button {
+  padding: 8px 18px;
+  border-radius: 16px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.20em;
+  text-transform: lowercase;
+  cursor: pointer;
+  transition: border-color 200ms ease, background 200ms ease, box-shadow 200ms ease, opacity 200ms ease;
+}
+
+#approvalDeny {
+  border: 1px solid rgba(255, 168, 72, 0.28);
+  background: transparent;
+  color: rgba(255, 168, 72, 0.78);
+}
+
+#approvalDeny:hover {
+  border-color: rgba(255, 205, 130, 0.62);
+  background: rgba(255, 138, 30, 0.07);
+}
+
+#approvalApprove {
+  border: 1px solid rgba(255, 205, 130, 0.72);
+  background: rgba(255, 138, 30, 0.16);
+  color: var(--amber-hi);
+  box-shadow: 0 0 18px rgba(255, 138, 30, 0.22);
+}
+
+#approvalApprove:hover {
+  background: rgba(255, 138, 30, 0.28);
+  box-shadow: 0 0 26px rgba(255, 138, 30, 0.38);
+}
+
+#approvalActions button:disabled {
+  opacity: 0.42;
+  cursor: default;
+  box-shadow: none;
+}
+
+#approvalStatus {
+  margin-top: 10px;
+  min-height: 12px;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: lowercase;
+  text-align: right;
+  color: rgba(255, 168, 72, 0.62);
+  transition: color 220ms ease;
+}
+
+#approvalStatus.warn { color: rgba(255, 138, 30, 0.95); }
+#approvalStatus.ok { color: rgba(180, 255, 170, 0.85); }

@@ -1,0 +1,34 @@
+{
+ "id": "9d471f2d706d",
+ "question": "quick test: what is the capital of France?",
+ "mode": "quick",
+ "ts": "2026-11-24T06:25:30",
+ "report": "# Research Report: Capital of France\n\n## Executive Summary\nThis report addresses the research question regarding the capital of France. Based on the available source, Paris is identified as the capital city of France.\n\n## Key Findings\n- **Capital City**: Paris is the capital city of France [1]\n- **Geographic Details**: Paris has an approximate area of 41 square miles [1]\n- **Population**: As of 2018, Paris had a population of 2,206,488 people [1]\n- **Historical Name Origin**: The name \"Paris\" derives from the Celtic Parisii tribe, not from Greek mythology [1]\n- **Nickname**: Paris is sometimes called the \"City of Light\" [1]\n\n## Detailed Analysis\nThe single available source (WorldAtlas) provides a clear, direct statement identifying Paris as the capital of France. The article also includes supplementary information about the city's geography, demographics, etymology, and historical nickname. The source indicates that tourism is a major source of income for Paris.\n\nThe source does not provide a publication date, which limits the ability to assess the currency of the population statistic (2018 data).\n\n## Conflicting Evidence and Limitations\n- **Single Source**: Only one source was provided for verification\n- **No Publication Date**: The WorldAtlas article lacks a date, making it difficult to assess recency\n- **No Cross-Reference**: No additional authoritative sources (government websites, encyclopedias, etc.) were available for corroboration\n- **Population Data Age**: The population figure is from 2018, which may not reflect current demographics\n\n## Conclusion\nBased on the available source, Paris is the capital of France. However, this conclusion rests on a single, undated web source. For formal or official purposes, verification through additional authoritative sources such as the French government's official website, CIA World Factbook, or established encyclopedias would be recommended.\n\n---\n**Sources:**\n[1] What is the Capital of France? (worldatlas.com, date unknown) - https://www.worldatlas.com/articles/what-is-the-capital-of-france.html",
+ "sources": [
+  {
+   "n": 1,
+   "title": "What is the Capital of France?",
+   "domain": "worldatlas.com",
+   "url": "https://www.worldatlas.com/articles/what-is-the-capital-of-france.html",
+   "published": "",
+   "verified": true
+  }
+ ],
+ "inaccessible": [
+  "https://en.wikipedia.org/wiki/Paris",
+  "https://www.britannica.com/place/Paris",
+  "https://en.wikipedia.org/wiki/France"
+ ],
+ "searches": 1,
+ "pages": 4,
+ "notes": [
+  {
+   "title": "What is the Capital of France?",
+   "url": "https://www.worldatlas.com/articles/what-is-the-capital-of-france.html",
+   "domain": "worldatlas.com",
+   "excerpt": "What is the Capital of France? Tourism has always been a major source of income for Paris. Paris is the capital city of France . The city has an approximate area of 41 square miles with a population of 2,206,488 people as of 2018. Contrary to popular belief, the name of the city did not come from the Paris in Greek myths. Instead, the name Paris is derived from the city’s initial inhabitants who were part of the Celtic Parisii tribe. Sometimes, the city is called the City of Light for two reasons; it was among the first cities to adopt gas for lighting the streets and its role during the Age o",
+   "query": "What is the capital city of France",
+   "verified": true
+  }
+ ]
+}

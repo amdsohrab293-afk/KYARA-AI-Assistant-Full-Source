@@ -1,0 +1,402 @@
+{
+ "id": "4e97e67b7363",
+ "question": "Research: population of Tokyo city proper",
+ "mode": "followup",
+ "ts": "2026-11-24T10:12:33",
+ "report": "# Research Report: Population of Tokyo City Proper\n\n## Executive Summary\n\nResearch into the population of \"Tokyo city proper\" reveals a fundamental definitional challenge: Tokyo has not existed as a single incorporated city since 1943. The term typically refers either to the **23 Special Wards** (the area of the former City of Tokyo) or to the entire **Tokyo Metropolis** (including western cities and islands). Based on the available sources, the 23 Special Wards collectively hold approximately **9.94 million people** as of 2025/2026 [18][20]. No source excerpt provided the total Tokyo Metropolis population figure.\n\n## Key Findings\n\n| Metric | Value | Geographic Scope | Source Year | Source |\n|--------|-------|------------------|-------------|--------|\n| Population | 9.94 million | 23 Special Wards (former City of Tokyo) | 2025/2026 | [18][20] |\n| Administrative status | 23 separate municipalities | Each ward has its own mayor, assembly, and budget | 2026 | [20] |\n| Historical note | City of Tokyo abolished 1943 | \"Tokyo the city does not legally exist\" | 2026 | [20] |\n\n## Detailed Analysis\n\n### Definitional Complexity\n\nThe concept of \"Tokyo city proper\" is ambiguous because:\n- **Tokyo City (東京市)** existed from 1889 to 1943, when it was merged with Tokyo Prefecture to form **Tokyo Metropolis (東京都)** [12][20].\n- Today, **Tokyo Metropolis** functions as a prefecture-level jurisdiction comprising:\n  - **23 Special Wards (特別区)** – the core urban area, formerly Tokyo City\n  - **26 cities (市)** in the Tama area (western Tokyo)\n  - **5 towns (町) and 8 villages (村)** in the islands and mountains\n  - Remote islands (Izu and Ogasawara chains) [22]\n\n### 23 Special Wards Population\n\nMultiple sources confirm the 23 Special Wards population at **9.94 million**:\n- \"Tokyo's 23 Wards ... holding 9.94 million people between them\" [20]\n- \"Tokyo's 23 special wards — each a full municipality ... holding 9.94 million people between them\" [18]\n\nSource [19] (citypopulation.de) provides a detailed breakdown by ward with census data from 1995–2025, but specific ward-level figures are not visible in the excerpt.\n\n### Official Japanese Statistics\n\nThe Statistics Bureau of Japan (stat.go.jp) conducts the **Population Census** every five years (most recent: October 2025) and monthly **Population Estimates** [16][17]. The Tokyo Metropolitan Government publishes:\n- **2025 Population Census preliminary results** (速報) [23]\n- **TOKYO STATISTICAL YEARBOOK 2024** with population and household tables [24]\n\nHowever, the excerpts do not display the actual total population numbers for either the 23 wards or the full metropolis.\n\n### Alternative Population Concepts\n\nSource [22] notes that \"Tokyo\" can be measured in multiple ways:\n- **23 Special Wards** (former City of Tokyo) – ~9.94 million\n- **Tokyo Metropolis** (entire prefecture) – larger, figure not in excerpts\n- **Greater Tokyo Area** (continuous urban area spanning multiple prefectures) – largest, ~37+ million\n\n## Conflicting Evidence and Limitations\n\n1. **No total Tokyo Metropolis population in excerpts** – Sources [13], [14], [15], [16], [17], [21], [23], [24] likely contain this figure but it is not visible in the provided excerpts.\n\n2. **Date ambiguity** – Sources are undated; \"2025/2026\" references may reflect publication year or data vintage.\n\n3. **Definition mismatch** – The research question asks for \"Tokyo city proper,\" which has no current legal existence. Sources [18] and [20] explicitly state Tokyo as a city \"does not legally exist.\"\n\n4. **Source coverage** – 11 of 24 sources (1–11) are entirely unrelated (AI voice cloning, research methodology).\n\n## Conclusion\n\nThe population of the area historically known as **Tokyo city proper (the 23 Special Wards)** is **approximately 9.94 million** as of 2025/2026 [18][20]. This figure represents the aggregate of 23 independently governed special wards, each functioning as a full municipality.\n\nThe population of **Tokyo Metropolis as a whole** (including western cities, towns, villages, and islands) is not available in the provided excerpts but would be higher. For precise, current figures for any definition, consult the **Statistics Bureau of Japan** (stat.go.jp) or the **Tokyo Metropolitan Government Statistics Division** (toukei.metro.tokyo.lg.jp), which publish official census and estimate data [16][17][23][24].",
+ "sources": [
+  {
+   "n": 1,
+   "title": "8 Best AI Voice Cloning Tools in 2025 (Compared)Expand MenuCollapse MenuAll Features200+ Elements2,000+ LayoutsQuick SitesNo-Code DesignTheme BuilderEcommerceWo",
+   "domain": "elegantthemes.com",
+   "url": "https://www.elegantthemes.com/blog/business/best-ai-voice-cloning-tools",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 2,
+   "title": "Top AI Voice Platforms of 2025 | WellSaid",
+   "domain": "wellsaid.io",
+   "url": "https://www.wellsaid.io/resources/blog/top-ai-voice-platforms",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 3,
+   "title": "Why These AI Voice Cloning Platforms Lead the Market in 2025 | Oreate AI Guides",
+   "domain": "discover.oreateai.com",
+   "url": "https://discover.oreateai.com/discover/why-these-ai-voice-cloning-platforms-lead-the-market-in-2025",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 4,
+   "title": "Top Voice Cloning Platforms Compared - DEV CommunityNavigation menuSearchSearchCloseMore...Copy linkEnter fullscreen modeExit fullscreen modeEnter fullscreen mo",
+   "domain": "dev.to",
+   "url": "https://dev.to/voice_developer/top-voice-cloning-platforms-compared-2bj4",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 5,
+   "title": "Client Challenge",
+   "domain": "link.springer.com",
+   "url": "https://link.springer.com/chapter/10.1007/978-3-032-22830-7_14",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 6,
+   "title": "Voice Sample Guidelines | LALAL.AI Help",
+   "domain": "lalal.ai",
+   "url": "https://www.lalal.ai/guides/voice-sample-guidelines/",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 7,
+   "title": "Voice AI GPU Infrastructure: GPU Requirements for Sub-200ms Real-Time Inference | SpheronNvidiaNvidiaNvidiaNvidiaNvidiaNvidiaNvidiaNvidiaAMDNvidia",
+   "domain": "spheron.network",
+   "url": "https://www.spheron.network/blog/voice-ai-gpu-infrastructure/",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 8,
+   "title": "How to Write a Research Question (With Examples)",
+   "domain": "researchrabbit.ai",
+   "url": "https://www.researchrabbit.ai/articles/how-to-write-a-research-question",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 9,
+   "title": "50+ Research Question Examples for Every Academic Discipline",
+   "domain": "paperguide.ai",
+   "url": "https://paperguide.ai/blog/research-question-examples/",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 10,
+   "title": "Developing a Research Question - Literature Reviews - Research Guides at University of Michigan Library",
+   "domain": "guides.lib.umich.edu",
+   "url": "https://guides.lib.umich.edu/c.php?g=1209331&p=9129561",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 11,
+   "title": "Formulation of Research Question – Stepwise Approach - PMC\n        Lock",
+   "domain": "pmc.ncbi.nlm.nih.gov",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6322175/",
+   "published": "",
+   "verified": false
+  },
+  {
+   "n": 12,
+   "title": "What Is The Capital Of Japan?",
+   "domain": "worldatlas.com",
+   "url": "https://www.worldatlas.com/articles/what-is-the-capital-of-japan.html",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 13,
+   "title": "Tokyo Population 2026chevronchevronchevron",
+   "domain": "worldpopulationreview.com",
+   "url": "https://worldpopulationreview.com/cities/japan/tokyo",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 14,
+   "title": "Japan Population (2026) - Worldometer",
+   "domain": "worldometers.info",
+   "url": "https://www.worldometers.info/world-population/japan-population/",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 15,
+   "title": "Japan Cities by Population 2026chevronchevronchevron",
+   "domain": "worldpopulationreview.com",
+   "url": "https://worldpopulationreview.com/cities/japan",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 16,
+   "title": "Statistics Bureau Home Page/Population Census",
+   "domain": "stat.go.jp",
+   "url": "https://www.stat.go.jp/english/data/kokusei/index.html",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 17,
+   "title": "Statistics Bureau Home Page/Result of the Population Estimates",
+   "domain": "stat.go.jp",
+   "url": "https://www.stat.go.jp/english/data/jinsui/2.html",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 18,
+   "title": "Tokyo’s 23 Wards: 2025 Population & Area — tokyo.how",
+   "domain": "tokyo.how",
+   "url": "https://tokyo.how/guides/tokyo-23-wards-list",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 19,
+   "title": "Tokyo Special Wards Area (Japan): Special Wards - Population Statistics, Charts and Map",
+   "domain": "citypopulation.de",
+   "url": "https://www.citypopulation.de/en/japan/tokyocity/",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 20,
+   "title": "Tokyo's 23 Special Wards Ranked by Income, Population & Density | Japan Municipal Data｜自治体データ",
+   "domain": "japan-data-site.vercel.app",
+   "url": "https://japan-data-site.vercel.app/en/tokyo-wards",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 21,
+   "title": "Tokyo, Japan Population by Boundary | Tokyo Bureau",
+   "domain": "tokyobureau.com",
+   "url": "https://www.tokyobureau.com/2026/japan-population-tokyo",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 22,
+   "title": "Stats, Maps n Pix: How big is Tokyo?",
+   "domain": "statsmapsnpix.com",
+   "url": "http://www.statsmapsnpix.com/2022/09/how-big-is-tokyo.html",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 23,
+   "title": "国勢調査 令和７年国勢調査 人口及び世帯数（速報）｜東京都の統計",
+   "domain": "toukei.metro.tokyo.lg.jp",
+   "url": "https://www.toukei.metro.tokyo.lg.jp/kokutyo/2025/kt25s-data.htm",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 24,
+   "title": "TOKYO STATISTICAL YEARBOOK TOKYO STATISTICAL YEARBOOK 2024 Population and Households｜Statistics of Tokyo",
+   "domain": "toukei.metro.tokyo.lg.jp",
+   "url": "https://www.toukei.metro.tokyo.lg.jp/tnenkan/2024/tn24q3e002.htm",
+   "published": "",
+   "verified": true
+  }
+ ],
+ "inaccessible": [
+  "https://en.wikipedia.org/wiki/Special_wards_of_Tokyo",
+  "https://en.wikipedia.org/wiki/Demographics_of_Tokyo",
+  "https://en.wikipedia.org/wiki/Greater_Tokyo_Area"
+ ],
+ "searches": 3,
+ "pages": 10,
+ "notes": [
+  {
+   "title": "8 Best AI Voice Cloning Tools in 2025 (Compared)Expand MenuCollapse MenuAll Features200+ Elements2,000+ LayoutsQuick SitesNo-Code DesignTheme BuilderEcommerceWo",
+   "url": "https://www.elegantthemes.com/blog/business/best-ai-voice-cloning-tools",
+   "domain": "elegantthemes.com",
+   "excerpt": "Divi Divi Features All Features 200+ Elements 2,000+ Layouts Quick Sites No-Code Design Theme Builder Ecommerce Workflow Marketing Developers Site Examples Integrations Divi Products & Services It's The Divi Black Friday Sale! Save Up To 79% Off Today 👇 Divi Theme & Builder The #1 WordPress Theme & Builder Divi 5 Now Available! The Future Of Divi Has Arrived Divi Marketplace Divi Modules, Layouts & Themes Divi AI Build Divi Websites With AI Divi AI Agent Brand New Build Websites With Natural Language Divi Cloud Cloud Storage For Divi Designers Divi Hosting Fast WordPress Hosting For Divi Divi ",
+   "query": "What are the leading AI voice cloning platforms and models available as of 2024-2025",
+   "verified": true
+  },
+  {
+   "title": "Top AI Voice Platforms of 2025 | WellSaid",
+   "url": "https://www.wellsaid.io/resources/blog/top-ai-voice-platforms",
+   "domain": "wellsaid.io",
+   "excerpt": "Platform WellSaid Producer Voiceover production in your workflows WellSaid Studio Professional voiceover tools for teams How Microsoft scales global enablement with WellSaid All customer stories Voices Find a voice Discover the perfect voice for your project Rights & licensing How we manage usage rights and licensing Voice actor program Apply to join our voice talent network Find a voice Discover the perfect voice for your project or use case Solutions USE CASES Agentic content production Customer education Product marketing Courses & continuing ed Advertising Multilingual & localization Corpo",
+   "query": "What are the leading AI voice cloning platforms and models available as of 2024-2025",
+   "verified": true
+  },
+  {
+   "title": "Why These AI Voice Cloning Platforms Lead the Market in 2025 | Oreate AI Guides",
+   "url": "https://discover.oreateai.com/discover/why-these-ai-voice-cloning-platforms-lead-the-market-in-2025",
+   "domain": "discover.oreateai.com",
+   "excerpt": "Home July 27, 2026 Why These AI Voice Cloning Platforms Lead the Market in 2025 Ada Tech Trends Analyst The landscape of synthetic media has shifted from experimental novelties to essential infrastructure for global content production. AI voice cloning, once a compute-heavy task requiring hours of studio-grade samples, now operates with unprecedented speed and fidelity. In 2025, the proliferation of large-scale generative models has normalized the creation of high-fidelity digital voice replicas that capture not just the pitch, but the breath, hesitation, and emotional micro-expressions of a h",
+   "query": "What are the leading AI voice cloning platforms and models available as of 2024-2025",
+   "verified": true
+  },
+  {
+   "title": "Top Voice Cloning Platforms Compared - DEV CommunityNavigation menuSearchSearchCloseMore...Copy linkEnter fullscreen modeExit fullscreen modeEnter fullscreen mo",
+   "url": "https://dev.to/voice_developer/top-voice-cloning-platforms-compared-2bj4",
+   "domain": "dev.to",
+   "excerpt": "Skip to content Powered by Algolia Log in Create account DEV Community Add reaction Like Unicorn Exploding Head Raised Hands Fire Jump to Comments Save Boost Pick as gem Copy link Copied to Clipboard Share to X Share to LinkedIn Share to Facebook Share to Mastodon Share Post via... Report Abuse VoiceDeveloper Posted on Nov 7 Top Voice Cloning Platforms Compared # ai # webdev # programming # beginners Top Voice Cloning Platforms Compared Voice AI has moved from a niche research curiosity to a mainstream tool that powers chatbots, accessibility features, and even gaming. Whether you’re building ",
+   "query": "What are the leading AI voice cloning platforms and models available as of 2024-2025",
+   "verified": true
+  },
+  {
+   "title": "Client Challenge",
+   "url": "https://link.springer.com/chapter/10.1007/978-3-032-22830-7_14",
+   "domain": "link.springer.com",
+   "excerpt": "A required part of this site couldn’t load. This may be due to a browser\n      extension, network issues, or browser settings. Please check your\n      connection, disable any ad blockers, or try using a different browser.",
+   "query": "How do current voice cloning technologies compare in terms of naturalness, similarity, and emotional expressiveness",
+   "verified": true
+  },
+  {
+   "title": "Voice Sample Guidelines | LALAL.AI Help",
+   "url": "https://www.lalal.ai/guides/voice-sample-guidelines/",
+   "domain": "lalal.ai",
+   "excerpt": "Products NEW Vocal Remover Remove vocals and instrumentals from any music track, audio clip, or video. Stem Splitter Extract vocals, instrumental, drums, bass, guitar, synth, string & wind instruments. Voice Cleaner Remove background music, vocal plosives, mic rumble & other unwanted noises. Voice Changer Transform and change your voice in music, audio recordings, and video files. Voice Cloner Build a personalized AI voice model from your own recordings and audio samples. Echo & Reverb Remover Remove echo and reverb from vocals, voice recordings, songs, and videos. Lead/Back Splitter Separate ",
+   "query": "What are the technical requirements (audio sample length, compute, latency) for high-quality voice cloning across different systems",
+   "verified": true
+  },
+  {
+   "title": "Voice AI GPU Infrastructure: GPU Requirements for Sub-200ms Real-Time Inference | SpheronNvidiaNvidiaNvidiaNvidiaNvidiaNvidiaNvidiaNvidiaAMDNvidia",
+   "url": "https://www.spheron.network/blog/voice-ai-gpu-infrastructure/",
+   "domain": "spheron.network",
+   "excerpt": "Reserve Looking to reserve GPUs long-term? Talk to our sales team and lock in competitive rates. Reserve GPUs → GPUs Features Resources Customers Pricing Contact Sales Go to platform GPUs Vera Rubin Pre-Order Rubin · 288 GB HBM4 · 22 TB/s GB300 New Blackwell Ultra · 288 GB HBM3e · 8 TB/s B300 SXM6 32 vCPUs | 184 GB RAM | 288 GB VRAM B200 SXM6 30 vCPUs | 184 GB RAM | 192 GB VRAM H100 SXM5 26 vCPUs | 116 GB RAM | 80 GB VRAM H200 SXM5 44 CPUs | 182 GB RAM | 141 GB VRAM RTX PRO 6000 8 vCPUs | 24 GB RAM | 96 GB VRAM A100 SXM4 14 vCPUs | 100 GB RAM | 80 GB VRAM MI300X 8 vCPUs | 241 GB RAM | 192 GB V",
+   "query": "What are the technical requirements (audio sample length, compute, latency) for high-quality voice cloning across different systems",
+   "verified": true
+  },
+  {
+   "title": "How to Write a Research Question (With Examples)",
+   "url": "https://www.researchrabbit.ai/articles/how-to-write-a-research-question",
+   "domain": "researchrabbit.ai",
+   "excerpt": "About Features Help Guide Tutorials Blog Events Contact Us Uses Login Sign Up How to Write a Research Question (With Examples) Written by Mina September 24, 2026 Create a Free Account Table of Contents Turning a broad interest into a focused research question is harder than it sounds. But moving from vague curiosity to a clear, researchable inquiry is one of the most important steps in any research project. This guide walks you through how to write a strong research question step by step, with practical examples you can adapt to your own research. Quick answer: How do you write a research ques",
+   "query": "Please provide the research question you'd like me to break down.",
+   "verified": true
+  },
+  {
+   "title": "50+ Research Question Examples for Every Academic Discipline",
+   "url": "https://paperguide.ai/blog/research-question-examples/",
+   "domain": "paperguide.ai",
+   "excerpt": "Solutions Systematic Review Reference Manager AI Writer AI Search Extract Data Research Agent MCP Systematic Review Reference Manager AI Writer AI Search Extract Data Research Agent MCP Industries Medical Device & Diagnostics HEOR & Evidence-Synthesis Consultancies Pharma & Life Sciences Government & Policy Academic Research Research Institutions Medical Device & Diagnostics HEOR & Evidence-Synthesis Consultancies Pharma & Life Sciences Government & Policy Academic Research Research Institutions Resources Research Glossary Blog Tools Case studies Help center Research Glossary Blog Tools Case s",
+   "query": "Please provide the research question you'd like me to break down.",
+   "verified": true
+  },
+  {
+   "title": "Developing a Research Question - Literature Reviews - Research Guides at University of Michigan Library",
+   "url": "https://guides.lib.umich.edu/c.php?g=1209331&p=9129561",
+   "domain": "guides.lib.umich.edu",
+   "excerpt": "Skip to Main Content Research Guides Search University of Michigan Library Research Guides Literature Reviews Developing a Research Question Search this Guide Search Literature Reviews Information and resources on how to conduct different types of literature reviews in all disciplines. Getting Started Choosing a Type of Review Developing a Research Question Developing a Research Question Finding Example Literature Reviews Searching the Literature Searching Tips AI in Lit Reviews [beta] Organizing the Literature Documenting your Search Using Citation Managers Concept Mapping Writing the Review ",
+   "query": "Please provide the research question you'd like me to break down.",
+   "verified": true
+  },
+  {
+   "title": "Formulation of Research Question – Stepwise Approach - PMC\n        Lock",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6322175/",
+   "domain": "pmc.ncbi.nlm.nih.gov",
+   "excerpt": "Skip to main content An official website of the United States government Here's how you know Here's how you know Official websites use .gov A .gov website belongs to an official\n                            government organization in the United States. Secure .gov websites use HTTPS A lock ( ) or https:// means you've safely\n                                connected to the .gov website. Share sensitive\n                                information only on official, secure websites. Search Log in Dashboard Publications Account settings Log out Search… Search NCBI Primary site navigation Search Log",
+   "query": "Please provide the research question you'd like me to break down.",
+   "verified": false
+  },
+  {
+   "title": "What Is The Capital Of Japan?",
+   "url": "https://www.worldatlas.com/articles/what-is-the-capital-of-japan.html",
+   "domain": "worldatlas.com",
+   "excerpt": "What Is The Capital Of Japan? Shibuya Crossing, Tokyo, is one of the world's busiest. Tokyo is the capital city of Japan , a title the city has held since 1868 after it was renamed from Edo. Historically, the city became the country’s capital after the then Emperor established his seat of authority in the city. The first capital city in Japan’s history was Kashiwabara established during the reign of Japan’s first emperor, Emperor Jimmu. Over the course of its long history, Japan has had numerous cities serving as its capital. Nagaoka-Kyo (784-794) Nagaoka-Kyo was established as the capital cit",
+   "query": "What is the capital city of Japan",
+   "verified": true
+  },
+  {
+   "title": "Tokyo Population 2026chevronchevronchevron",
+   "url": "https://worldpopulationreview.com/cities/japan/tokyo",
+   "domain": "worldpopulationreview.com",
+   "excerpt": "World Population Review Search the site Data by Location Continents Countries World Cities US States US Counties US Cities ZIP Codes Ranking & Comparison Agriculture 204 Crime/Safety 89 Culture 560 Economics 397 Education 83 Environment 250 Facts/Trivia 261 Flags 27 Geography 241 Health 324 History 78 Infrastructure 111 Law 547 Manufacturing 100 Military 52 Politics 380 Population 348 Sports 78 Tech/Business 240 Travel 88 New: How Many People Died Accidents & Attacks Dangerous Places Wars View all articles Methodology Tools Random ZIP Code Generator Random State Generator What County Am I In? ",
+   "query": "What is the current population of Japan's capital city",
+   "verified": true
+  },
+  {
+   "title": "Japan Population (2026) - Worldometer",
+   "url": "https://www.worldometers.info/world-population/japan-population/",
+   "domain": "worldometers.info",
+   "excerpt": "Countries Population More Data topics CO2 emissions Coronavirus archive Energy Oil , Gas , Coal , Electricity Food & Agriculture GDP Water Reference Continents Country codes Flags World Map Tools Time Unit Converters English English Bahasa Indonesia Català Čeština Dansk Deutsch Eesti Español Français Hrvatski Italiano Magyar Nederlands Norsk Polski Português Română Suomi Svenska Türkçe Ελληνικά Русский Українська العربية 中文 日本語 Language English Bahasa Indonesia Català Čeština Dansk Deutsch Eesti Español Français Hrvatski Italiano Magyar Nederlands Norsk Polski Português Română Suomi Svenska Tü",
+   "query": "What is the current population of Japan's capital city",
+   "verified": true
+  },
+  {
+   "title": "Japan Cities by Population 2026chevronchevronchevron",
+   "url": "https://worldpopulationreview.com/cities/japan",
+   "domain": "worldpopulationreview.com",
+   "excerpt": "World Population Review Search the site Data by Location Continents Countries World Cities US States US Counties US Cities ZIP Codes Ranking & Comparison Agriculture 204 Crime/Safety 89 Culture 560 Economics 397 Education 83 Environment 250 Facts/Trivia 261 Flags 27 Geography 241 Health 324 History 78 Infrastructure 111 Law 547 Manufacturing 100 Military 52 Politics 380 Population 348 Sports 78 Tech/Business 240 Travel 88 New: How Many People Died Accidents & Attacks Dangerous Places Wars View all articles Methodology Tools Random ZIP Code Generator Random State Generator What County Am I In? ",
+   "query": "What is the current population of Japan's capital city",
+   "verified": true
+  },
+  {
+   "title": "Statistics Bureau Home Page/Population Census",
+   "url": "https://www.stat.go.jp/english/data/kokusei/index.html",
+   "domain": "stat.go.jp",
+   "excerpt": "Search the site Inquiry Site Map Japanese Search the site Inquiry Site Map Japanese HOME Statistics Public Relations FAQ ABOUT US close Home Statistics Population Census Main contents start here Population Census [2025 Population Census] Questionnaire(PDF:243KB) Summary of the results and statistical tables [2020 Population Census] Outline of the Survey(PDF:703KB) Explanation of terms(PDF:523KB) Questionnaire(PDF:358KB) Summary of the results and statistical tables [2015 Population Census] Outline of the Survey(PDF:104KB) Release schedule of the results(PDF:55KB) Summary of the results and sta",
+   "query": "What is the most recent official population estimate or census figure for Japan's capital",
+   "verified": true
+  },
+  {
+   "title": "Statistics Bureau Home Page/Result of the Population Estimates",
+   "url": "https://www.stat.go.jp/english/data/jinsui/2.html",
+   "domain": "stat.go.jp",
+   "excerpt": "Search the site Inquiry Site Map Japanese Search the site Inquiry Site Map Japanese HOME Statistics Public Relations FAQ ABOUT US close Home Statistics Population Estimates Result of the Population Estimates Main contents start here Result of the Population Estimates is \"Portal Site of Official Statistics of Japan\" (external site) where you can browse statistics tables and database. Monthly Report Statistical Tables Re-calculated based on the complete counts of the 2025 Population Census (Oct. 2025 - May 2026) Re-calculated based on the complete counts of the 2020 Population Census (Oct. 2020 ",
+   "query": "What is the most recent official population estimate or census figure for Japan's capital",
+   "verified": true
+  },
+  {
+   "title": "Tokyo’s 23 Wards: 2025 Population & Area — tokyo.how",
+   "url": "https://tokyo.how/guides/tokyo-23-wards-list",
+   "domain": "tokyo.how",
+   "excerpt": "Skip to content tokyo . how Home Find a guide Roadmaps 🇬🇧 English Language 🇬🇧 English ✓ 🇯🇵 日本語 🇰🇷 한국어 🇹🇼 繁體中文 🇩🇪 Deutsch 🇫🇷 Français 🇮🇹 Italiano 🇮🇳 हिन्दी 🇨🇳 中文 🇻🇳 Tiếng Việt 🇵🇹 Português 🇪🇸 Español 🇷🇺 Русский 🇹🇭 ไทย 🇮🇩 Bahasa Indonesia 🇲🇾 Bahasa Melayu 🇵🇭 Filipino 🇲🇲 မြန်မာ 🇳🇵 नेपाली 🇪🇪 Eesti 🇹🇷 Türkçe 🇵🇱 Polski 🇨🇿 Čeština 🇭🇺 Magyar 🇷🇴 Română 🇸🇪 Svenska 🇳🇱 Nederlands 🇸🇦 العربية 🇺🇦 Українська 🇫🇮 Suomi 🇩🇰 Dansk 🇳🇴 Norsk 🇭🇷 Hrvatski 🇬🇷 Ελληνικά 🇮🇱 עברית 🇧🇩 বাংলা Home Find a guide Roadmaps Saved guides tokyo.how / Guides / Tokyo’s 23 Special Wards: 2025 Population, Area & Neighborhoods Living Sav",
+   "query": "What is the current estimated population of Tokyo's 23 special wards",
+   "verified": true
+  },
+  {
+   "title": "Tokyo Special Wards Area (Japan): Special Wards - Population Statistics, Charts and Map",
+   "url": "https://www.citypopulation.de/en/japan/tokyocity/",
+   "domain": "citypopulation.de",
+   "excerpt": "Home → Asia → Japan Japan : Tokyo Special Wards Area Contents: Special Wards The population of the special wards which correspond to the area of the former City of Tokyo. The icon links to further information about a selected division including its population structure (gender, age groups, age distribution, citizenship). Name Status Native Population Census 1995-10-01 Population Census 2000-10-01 Population Census 2005-10-01 Population Census 2010-10-01 Population Census 2015-10-01 Population Census 2020-10-01 Population Census 2025-10-01 Adachi-ku Special Ward (tokubetsu-ku) 足立区 622,270 617,1",
+   "query": "What is the current estimated population of Tokyo's 23 special wards",
+   "verified": true
+  },
+  {
+   "title": "Tokyo's 23 Special Wards Ranked by Income, Population & Density | Japan Municipal Data｜自治体データ",
+   "url": "https://japan-data-site.vercel.app/en/tokyo-wards",
+   "domain": "japan-data-site.vercel.app",
+   "excerpt": "メインコンテンツへ移動 全国自治体データランキング ホーム ランキング 都道府県 市区町村検索 自治体比較 データ分析 サイトについて Japan Municipal Data — English / Tokyo wards Tokyo's 23 Wards, Compared Published November 15, 2026 \"Tokyo\" the city does not legally exist. Its centre is 23 special wards — each a full municipality with its own mayor, assembly and budget — holding 9.94 million people between them. They differ from each other as much as separate cities do: average taxpayer income runs from ¥3.90 million to ¥18.10 million inside the same urban fabric. Here they all are, in one table. All 23 wards: population, density, age, income Ward Populatio",
+   "query": "What is the current estimated population of Tokyo's 23 special wards",
+   "verified": true
+  },
+  {
+   "title": "Tokyo, Japan Population by Boundary | Tokyo Bureau",
+   "url": "https://www.tokyobureau.com/2026/japan-population-tokyo",
+   "domain": "tokyobureau.com",
+   "excerpt": "Neighborhood bases, station exits, and compact Tokyo days Search 79 entries · 0 scored · 12 sections · revised 2026-11-03 Directory Itineraries Japanese Culture Symbolism And Sensory Guides Neighborhoods Product Specifications And Buying Guides Rail Tokyo About Contact Jump B C E G H I J K M N P R S T U W All Home › Directory Index sections Itineraries 1 Japanese Culture Symbolism And Sensory Guides 4 Neighborhoods 1 Product Specifications And Buying Guides 1 Rail 1 Tokyo 30 Tokyo Activities Wellness And Entertainment 6 Tokyo Food And Dining 8 Tokyo Neighborhoods And Itineraries 7 Tokyo Parks ",
+   "query": "How does Tokyo city proper's population differ from the Tokyo metropolitan area population",
+   "verified": true
+  },
+  {
+   "title": "Stats, Maps n Pix: How big is Tokyo?",
+   "url": "http://www.statsmapsnpix.com/2022/09/how-big-is-tokyo.html",
+   "domain": "statsmapsnpix.com",
+   "excerpt": "Thursday, 15 September 2022 How big is Tokyo? How big is Tokyo? What's the population of Tokyo? What even is Tokyo? All excellent questions, so in this long read I'll try to explain my answers to these questions by way of data and maps, including some new analysis I've done. But first, here's a photo of the urban area, plus a map of Tokyo prefecture - I'll say more about it later on - including a bit about the remote Tokyo island shaped like a shark's tooth. Yodalica, CC BY-SA 4.0, via Wikimedia Commons The convex hull for Tokyo Prefecture The short-ish version If you look at a satellite image",
+   "query": "How does Tokyo city proper's population differ from the Tokyo metropolitan area population",
+   "verified": true
+  },
+  {
+   "title": "国勢調査 令和７年国勢調査 人口及び世帯数（速報）｜東京都の統計",
+   "url": "https://www.toukei.metro.tokyo.lg.jp/kokutyo/2025/kt25s-data.htm",
+   "domain": "toukei.metro.tokyo.lg.jp",
+   "excerpt": "東京都の統計 メニュー よくある質問 文字サイズ 小 大 背景色を変更 白 黒 通常 都庁総合トップ 日本語 やさしい日本語 English 中文简化 繁體中文 한국어 検索ページ 日本語 やさしい日本語 English 中文简化 繁體中文 한국어 STATISTICAL DATA 文字サイズ 小 大 背景色を変更 白 黒 通常 都庁総合トップ よくある質問 サイトマップ STATISTICAL DATA サイトマップ 検索ページ トップ 東京都の統計とは 分野から探す 検索ページ (統計データから探す) 東京都統計年鑑 キッズコーナー 統計資料室のご案内 トップ ＞ 国勢調査 ＞ 令和７年国勢調査 人口及び世帯数（速報） 国勢調査 LINEで共有 令和７年国勢調査 人口及び世帯数（速報） ■公表概要 PDF（231KB） ※令和７年国勢調査 人口及び世帯数（速報）の概要をまとめたものです。 <令和７年国勢調査 人口及び世帯数（速報）> ■目次 PDF（80KB） ■利用上の注意（P1）PDF（69KB） ■調査概要（P2）PDF（73KB） ■調査結果の概説（P3～11）PDF（1203KB） 統計表 第１表 人口及び世帯数の推移（大正９年～令和７年） Excel (13.9KB) CSV (2.2KB) 第２表 区・市・郡・島部別人口の推移（大正９年～令和７年） Excel (",
+   "query": "What are the latest official census figures for Tokyo city proper",
+   "verified": true
+  },
+  {
+   "title": "TOKYO STATISTICAL YEARBOOK TOKYO STATISTICAL YEARBOOK 2024 Population and Households｜Statistics of Tokyo",
+   "url": "https://www.toukei.metro.tokyo.lg.jp/tnenkan/2024/tn24q3e002.htm",
+   "domain": "toukei.metro.tokyo.lg.jp",
+   "excerpt": "東京都の統計 メニュー よくある質問 文字サイズ 小 大 背景色を変更 白 黒 通常 都庁総合トップ 日本語 やさしい日本語 English 中文简化 繁體中文 한국어 検索ページ 日本語 やさしい日本語 English 中文简化 繁體中文 한국어 STATISTICAL DATA 文字サイズ 小 大 背景色を変更 白 黒 通常 都庁総合トップ よくある質問 サイトマップ STATISTICAL DATA サイトマップ 検索ページ HOME About us Search by Field Advanced Search Tokyo Statistical Yearbook Statistics for Kids Our Reference Room Home ＞ STATISTICAL DATA ＞ TOKYO STATISTICAL YEARBOOK ＞ TOKYO STATISTICAL YEARBOOK 2024 Population and Households TOKYO STATISTICAL YEARBOOK Share on LINE TOKYO STATISTICAL YEARBOOK 2024 日本語 / English 2 Population and Households 2-1 Changes in Population Excel (20.1KB) C",
+   "query": "What are the latest official census figures for Tokyo city proper",
+   "verified": true
+  }
+ ]
+}

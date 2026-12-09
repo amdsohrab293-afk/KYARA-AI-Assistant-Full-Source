@@ -1,0 +1,446 @@
+[
+ {
+  "tool": "cloud_ls",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "cloud_pull",
+  "level": 5,
+  "category": "DESTRUCTIVE_OR_FINANCIAL",
+  "automatic": false
+ },
+ {
+  "tool": "cloud_push",
+  "level": 4,
+  "category": "SENSITIVE_SIDE_EFFECT",
+  "automatic": false
+ },
+ {
+  "tool": "cloud_sheets_export",
+  "level": 4,
+  "category": "SENSITIVE_SIDE_EFFECT",
+  "automatic": false
+ },
+ {
+  "tool": "cloud_sheets_list",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "cloud_sheets_upload",
+  "level": 4,
+  "category": "SENSITIVE_SIDE_EFFECT",
+  "automatic": false
+ },
+ {
+  "tool": "cloud_status",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "gmail_draft",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "gmail_list",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "gmail_read",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "gmail_search",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "gmail_send",
+  "level": 4,
+  "category": "SENSITIVE_SIDE_EFFECT",
+  "automatic": false
+ },
+ {
+  "tool": "pc_api_call",
+  "level": 3,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_api_list",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "pc_app_focus",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_apps",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "pc_battery",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "pc_brightness",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "pc_browser",
+  "level": 3,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_click_ui",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_clipboard",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "pc_cred_delete",
+  "level": 5,
+  "category": "SENSITIVE_SIDE_EFFECT",
+  "automatic": false
+ },
+ {
+  "tool": "pc_cred_list",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "pc_cred_read",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "pc_cred_write",
+  "level": 5,
+  "category": "SENSITIVE_SIDE_EFFECT",
+  "automatic": false
+ },
+ {
+  "tool": "pc_doctor",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "pc_explorer",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_explorer_nav",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_file_copy",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_file_delete",
+  "level": 5,
+  "category": "DESTRUCTIVE_OR_FINANCIAL",
+  "automatic": false
+ },
+ {
+  "tool": "pc_file_list",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "pc_file_mkdir",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_file_move",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_file_read",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "pc_file_rename",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_file_search",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "pc_file_write",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_gmail_login",
+  "level": 4,
+  "category": "SENSITIVE_SIDE_EFFECT",
+  "automatic": false
+ },
+ {
+  "tool": "pc_ip",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "pc_learn",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "pc_media",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_mouse",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_notify",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_ocr_status",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "pc_open_app",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_open_first",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_open_url",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_os_version",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "pc_screen_understand",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "pc_screenshot",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "pc_scroll",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_settings",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_system",
+  "level": 5,
+  "category": "SENSITIVE_SIDE_EFFECT",
+  "automatic": false
+ },
+ {
+  "tool": "pc_task_run",
+  "level": 3,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_volume",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "pc_whatsapp_compose",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_whatsapp_menu",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_whatsapp_search",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "pc_whatsapp_send",
+  "level": 4,
+  "category": "SENSITIVE_SIDE_EFFECT",
+  "automatic": false
+ },
+ {
+  "tool": "pc_win_click",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_win_controls",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "pc_win_focus",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_win_inspect",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "pc_win_keys",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_win_list",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "pc_win_locate",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "pc_win_read",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "pc_win_type",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_win_wait",
+  "level": 1,
+  "category": "READ_ONLY",
+  "automatic": true
+ },
+ {
+  "tool": "pc_window",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_youtube",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_youtube_media",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_youtube_play",
+  "level": 3,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ },
+ {
+  "tool": "pc_youtube_search",
+  "level": 2,
+  "category": "HARMLESS_REVERSIBLE",
+  "automatic": true
+ }
+]

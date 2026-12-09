@@ -1,0 +1,30 @@
+PASS intent true: send hello to Panoti on whatsapp 
+PASS intent true: whatsapp kholo, amit ko search karo, lik 
+PASS intent true: Panoti ko message bhejo 
+PASS intent true: amit ko send kar do ki meeting hai 
+PASS intent true: forward this video to Papa 
+PASS intent true: whatsapp par bhej do 
+PASS intent false:  
+PASS intent false: what is photosynthesis 
+PASS intent false: likho ki hello, par bhejo mat 
+PASS intent false: whatsapp mein message mat bhejo 
+PASS intent false: bhejo mat abhi 
+PASS intent false: don't send anything to anyone 
+PASS intent false: draft a message to Panoti saying hi 
+PASS intent expires with stale context 
+PASS explicit instruction sends without approval card requested=[]
+PASS duplicate identical send is blocked calls=1
+PASS duplicate flagged already_sent 
+PASS negated instruction still parks for approval ['pc_whatsapp_send']
+PASS compose dispatches draft-only (send=False in payload) {'action': 'whatsapp_compose', 'contact': 'P', 'message': 'x', 'send': False, 'timeout': 4
+PASS compose attempt did not send 
+PASS carve-out is send-tool only (menu still parks) 
+PASS other sensitive tools still require approval 
+PASS verified compose sends message sent to Panoti
+PASS unverified chat header aborts before typing no visible result row
+PASS nothing typed when header unverified 
+PASS unverified composer text never sends the typed message could not be verified in the composer; nothing was sent to Panoti
+PASS no Enter pressed when text unverified 
+PASS draft mode types but never sends 
+
+28/28 auto-send checks passed

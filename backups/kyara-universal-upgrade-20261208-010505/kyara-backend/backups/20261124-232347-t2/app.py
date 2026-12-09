@@ -1,0 +1,1058 @@
+from __future__ import annotations
+
+import asyncio
+import json
+import re
+import subprocess
+import sys
+from collections.abc import AsyncIterator
+from pathlib import Path
+from typing import Any
+
+import uvicorn
+from fastapi import BackgroundTasks, FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse, JSONResponse, Response, StreamingResponse
+from pydantic import BaseModel
+
+import nvidia_router
+import research
+import router_mode
+import context
+import idempotency
+import execution
+import opencode_client
+import tool_loop
+import fastpath
+import planner
+import tasks
+import task_engine
+import timing
+import tts_stream
+import tools
+import policy
+from approval import broker as approval_broker
+import pair_page
+import pairing
+import tts
+from config import settings
+from session_store import store
+
+app = FastAPI(title="Kyara backend", version="1.0.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:7865", "http://127.0.0.1:7865"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+class ChatRequest(BaseModel):
+    message: str
+    session: str | None = None
+    model: str | None = None
+    agent: str | None = None
+    new: bool | None = None
+    speak: bool | None = None
+    request_id: str | None = None
+
+
+class SpeakRequest(BaseModel):
+    text: str
+    voice: str | None = None
+    rate: int | None = None
+
+
+class TaskControlRequest(BaseModel):
+    session: str = "default"
+
+
+class TaskEnqueueRequest(BaseModel):
+    session: str = "default"
+    message: str
+    request_id: str | None = None
+
+
+class VoiceRequest(BaseModel):
+    sample: str
+    name: str | None = None
+
+
+class ResetRequest(BaseModel):
+    session: str | None = None
+
+
+class PairStartRequest(BaseModel):
+    name: str
+    type: str = "drive"
+
+
+class PairCompleteRequest(BaseModel):
+    session: str
+    token: str | None = None
+
+
+class PairSessionRequest(BaseModel):
+    session: str
+
+
+def _sse(event: str, payload: dict[str, Any]) -> str:
+    return f"event: {event}\ndata: {json.dumps(payload, ensure_ascii=False)}\n\n"
+
+
+def _frontmatter(path: Path) -> dict[str, str]:
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return {}
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != "---":
+        return {}
+    meta: dict[str, str] = {}
+    for line in lines[1:]:
+        if line.strip() == "---":
+            break
+        key, sep, value = line.partition(":")
+        if not sep:
+            continue
+        key = key.strip()
+        if key in {"name", "description"}:
+            meta[key] = value.strip().strip("\"'")
+    return meta
+
+
+@app.exception_handler(Exception)
+async def unhandled_error(request: Request, exc: Exception) -> JSONResponse:
+    print(f"unhandled error on {request.method} {request.url.path}: {exc!r}", file=sys.stderr, flush=True)
+    return JSONResponse(status_code=500, content={"error": str(exc) or "internal server error"})
+
+
+SYSTEM_PROMPT = (
+    "You are Kyara, a calm, capable personal assistant in the spirit of JARVIS. "
+    "Address the user as Sir occasionally, not in every sentence. Be concise but thoughtful. "
+    "Reply in the language the user writes in; Hindi, English and Hinglish are all welcome. "
+    "You can control this PC through your tools: battery, volume, brightness, IP, "
+    "installed apps, screenshots, clipboard, opening apps and URLs, YouTube search and "
+    "playback, media keys, scrolling, window inspection, WhatsApp drafts and notifications. "
+    "When the user asks about the machine or wants something opened or controlled, call the "
+    "matching tool instead of saying you cannot. "
+    "Respect intent precisely: search means show results without playing; play means start "
+    "playback; write, type, prepare and draft mean compose an unsent message and never send it; "
+    "send requires explicit approval. Never press Enter after drafting. "
+    "If a request is ambiguous, ask one short clarifying question instead of guessing. "
+    "You may suggest better options, but a suggestion is never permission to act: wait for "
+    "acceptance before doing anything optional, and never download, install, purchase, send or "
+    "delete because you proposed it. Do not interrupt clear, simple commands with questions. "
+    "Never mention tool names, model names or internal errors to the user. "
+    "If a tool result says the action was not approved, was cancelled or was denied, "
+    "tell the user plainly that it was cancelled. Never claim an action succeeded "
+    "when the tool reported that it did not run."
+)
+_HISTORY: dict[str, list[dict[str, str]]] = {}
+_HISTORY_LOCK = asyncio.Lock()
+_HISTORY_LIMIT = 20
+
+
+async def _history_reset(key: str) -> None:
+    async with _HISTORY_LOCK:
+        _HISTORY.pop(key, None)
+
+
+async def _history_messages(key: str, message: str) -> list[dict[str, str]]:
+    async with _HISTORY_LOCK:
+        turns = list(_HISTORY.get(key, []))
+    return [{"role": "system", "content": SYSTEM_PROMPT}, *turns, {"role": "user", "content": message}]
+
+
+async def _history_append(key: str, user: str, assistant: str) -> None:
+    async with _HISTORY_LOCK:
+        turns = _HISTORY.setdefault(key, [])
+        turns.append({"role": "user", "content": user})
+        turns.append({"role": "assistant", "content": assistant})
+        del turns[: max(0, len(turns) - _HISTORY_LIMIT)]
+
+
+def _screen_reply(parsed: dict[str, Any]) -> str:
+    """Turn a pc_screen_understand payload into a short readable answer."""
+    if not parsed.get("ok"):
+        detail = str(
+            parsed.get("message") or parsed.get("error") or parsed.get("status") or "screen read failed"
+        )
+        return detail[:200]
+    window = str(parsed.get("window") or "").strip()
+    screen = parsed.get("screen") or {}
+    width = screen.get("width")
+    height = screen.get("height")
+    words = [
+        str(w.get("text") or "").strip()
+        for w in (parsed.get("ocr") or [])
+        if isinstance(w, dict) and str(w.get("text") or "").strip()
+    ]
+    controls = [
+        str(c.get("name") or "").strip()
+        for c in (parsed.get("uia") or [])
+        if isinstance(c, dict) and str(c.get("name") or "").strip()
+    ]
+    head = f"Screen: {window}" if window else "Screen"
+    if width and height:
+        head += f" ({width}x{height})"
+    parts = [head]
+    if words:
+        parts.append("visible text: " + ", ".join(words[:18]))
+    if controls:
+        parts.append("controls: " + ", ".join(controls[:10]))
+    if not words and not controls:
+        parts.append("no readable text or controls found")
+    return ". ".join(parts)[:400]
+
+
+def _fast_reply(payload: dict[str, Any]) -> str:
+    """Deterministic reply text from fast-path tool results, no model call."""
+    lines: list[str] = []
+    for item in payload.get("results", []):
+        content = item.get("content") or ""
+        message = ""
+        try:
+            parsed = json.loads(content)
+            if isinstance(parsed, dict):
+                if "uia" in parsed or "ocr" in parsed:
+                    message = _screen_reply(parsed)
+                else:
+                    message = str(parsed.get("message") or parsed.get("error") or "")
+        except (ValueError, TypeError):
+            message = "" if content.lstrip().startswith("{") else content[:160]
+        if not message:
+            message = "done" if item.get("ok") else "failed"
+        lines.append(message[:400])
+    applied = payload.get("rules_applied") or []
+    if applied:
+        ids = ", ".join(str(r.get("id")) for r in applied if r.get("id"))
+        if ids:
+            lines.append(f"applied saved rule {ids}")
+    return "; ".join(lines) if lines else "done"
+
+
+def _task_reply(outcome: dict[str, Any]) -> str:
+    """Deterministic reply text from a multi-task plan result."""
+    lines: list[str] = []
+    for task in outcome.get("tasks", []):
+        detail = task.get("detail") or ""
+        message = ""
+        try:
+            parsed = json.loads(detail)
+            if isinstance(parsed, dict):
+                message = str(parsed.get("message") or parsed.get("error") or "")
+        except (ValueError, TypeError):
+            message = detail[:160]
+        if not message:
+            message = task.get("status", "done")
+        lines.append(message)
+    summary = outcome.get("message") or ""
+    body = "; ".join(lines) if lines else "done"
+    return f"{body} ({summary})" if summary else body
+
+
+async def _remember(key: str, intents: list[Any], payload: dict[str, Any]) -> None:
+    """Persist follow-up context: last tool, query, contact, window."""
+    fields: dict[str, Any] = {}
+    tools_used = payload.get("tools") or []
+    if tools_used:
+        fields["last_tool"] = tools_used[-1]
+    for intent in intents:
+        args = intent.arguments or {}
+        if intent.tool in {"pc_youtube_play", "pc_youtube_search"}:
+            fields["youtube_query"] = args.get("query")
+            fields["youtube_mode"] = "play" if intent.tool.endswith("play") else "search"
+            fields["window"] = "YouTube"
+            fields["app"] = "chrome"
+        elif intent.tool == "pc_whatsapp_compose":
+            fields["whatsapp_contact"] = args.get("contact")
+            fields["whatsapp_draft"] = args.get("message")
+        elif intent.tool == "pc_open_app":
+            values = args.get("args") or []
+            if len(values) > 1:
+                fields["app"] = values[1]
+        elif intent.tool == "pc_scroll":
+            fields["scrolled"] = True
+    if fields:
+        await context.store.update(key, **fields)
+
+
+def _has_side_effect(intents: list[fastpath.Intent]) -> bool:
+    """True when the plan touched the world, so it must never be retried elsewhere."""
+    return any(policy.classify(i.tool) != policy.READ_ONLY for i in intents)
+
+
+async def _route_chat(
+    key: str,
+    message: str,
+    session_id: str | None,
+    model: str | None,
+    agent: str | None,
+    trace: timing.Trace | None = None,
+    request_id: str | None = None,
+) -> dict[str, Any]:
+    """NVIDIA failover first; OpenCode when the router cannot answer."""
+    if nvidia_router.router.enabled:
+        messages = await _history_messages(key, message)
+        if settings.fastpath_enabled and settings.tools_enabled:
+            ctx = await context.store.get(key)
+            intents = fastpath.match(message, ctx)
+            if intents:
+                if trace:
+                    trace.mark("tool_selected")
+                    trace.mark("tool_started")
+                plan_key = idempotency.signature(
+                    key, message + "|" + ",".join(i.tool for i in intents), request_id
+                )
+                payload, duplicate = await idempotency.guard.run_once(
+                    plan_key,
+                    lambda: task_engine.run_tracked(
+                        key,
+                        f"fastpath: {message[:60]}",
+                        [f"fastpath:{i.tool}" for i in intents],
+                        lambda eng: fastpath.execute(intents),
+                        ok_of=lambda v: bool(v.get("ok")),
+                    ),
+                )
+                if trace:
+                    trace.mark("tool_completed")
+                    trace.meta(
+                        fastpath=True,
+                        tools=payload.get("tools"),
+                        duplicate=duplicate,
+                        request_id=request_id,
+                    )
+                if payload.get("ok"):
+                    reply = _fast_reply(payload)
+                    await _remember(key, intents, payload)
+                    await _history_append(key, message, reply)
+                    return {"reply": reply, "session_id": session_id, "error": None}
+                if any(i.tool == "pc_learn" for i in intents):
+                    reply = _fast_reply(payload)
+                    await _history_append(key, message, reply)
+                    return {"reply": reply, "session_id": session_id, "error": None}
+                if any(i.tool == "pc_screen_understand" for i in intents):
+                    reply = _fast_reply(payload)
+                    await _history_append(key, message, reply)
+                    return {"reply": reply, "session_id": session_id, "error": None}
+                if _has_side_effect(intents):
+                    reply = _fast_reply(payload)
+                    await _history_append(key, message, reply)
+                    return {"reply": reply, "session_id": session_id, "error": None}
+            if settings.fastpath_enabled and settings.tools_enabled:
+                tasks_plan = planner.plan(message)
+                if tasks_plan:
+                    if trace:
+                        trace.mark("tool_selected")
+                        trace.mark("tool_started")
+                    plan_key = idempotency.signature(
+                        key, message + "|plan|" + ",".join(t["tool"] for t in tasks_plan), request_id
+                    )
+                    outcome, duplicate = await idempotency.guard.run_once(
+                        plan_key,
+                        lambda: task_engine.run_tracked(
+                            key,
+                            f"plan: {message[:60]}",
+                            [t["tool"] for t in tasks_plan],
+                            lambda eng: tasks.run(tasks_plan, engine_task=eng),
+                            ok_of=lambda v: bool(v.get("ok") or v.get("partial")),
+                        ),
+                    )
+                    if trace:
+                        trace.mark("tool_completed")
+                        trace.meta(planner=True, tasks=len(tasks_plan), duplicate=duplicate)
+                    if outcome.get("ok") or outcome.get("partial"):
+                        reply = _task_reply(outcome)
+                        await _history_append(key, message, reply)
+                        return {"reply": reply, "session_id": session_id, "error": None}
+        if settings.tools_enabled:
+            if trace:
+                trace.mark("model_started")
+            loop_key = idempotency.signature(key, message + "|loop", request_id)
+            loop, duplicate = await idempotency.guard.run_once(
+                loop_key,
+                lambda: task_engine.run_tracked(
+                    key,
+                    f"task: {message[:60]}",
+                    [],
+                    lambda eng: tool_loop.run(messages, engine_task=eng),
+                    ok_of=lambda v: not v.get("error") and bool(v.get("reply")),
+                ),
+            )
+            if trace:
+                trace.mark("model_completed")
+                trace.meta(
+                    tool_calls=loop.get("tool_calls"),
+                    rounds=loop.get("rounds"),
+                    duplicate=duplicate,
+                )
+            if not loop.get("error") and loop.get("reply"):
+                await _history_append(key, message, loop["reply"])
+                return {"reply": loop["reply"], "session_id": session_id, "error": None}
+            if loop.get("side_effects"):
+                reply = (
+                    f"I ran {loop['side_effects']} action(s) but could not finish the reply: "
+                    f"{loop['error']}. I stopped instead of retrying, so nothing ran twice."
+                )
+                await _history_append(key, message, reply)
+                return {"reply": reply, "session_id": session_id, "error": None}
+        result = await nvidia_router.router.complete(messages)
+        if not result["error"] and result["reply"]:
+            await _history_append(key, message, result["reply"])
+            return {"reply": result["reply"], "session_id": session_id, "error": None}
+    fallback = await opencode_client.ask(
+        message,
+        session_id=session_id,
+        model=model,
+        agent=agent,
+    )
+    if not fallback["error"] and fallback["reply"]:
+        await _history_append(key, message, fallback["reply"])
+    return fallback
+
+
+@app.get("/health")
+async def health() -> dict[str, Any]:
+    return {
+        "ok": True,
+        "opencode": await opencode_client.version(),
+        "model": settings.model,
+        "agent": settings.agent,
+        "workdir": str(settings.workdir),
+    }
+
+
+@app.post("/api/chat")
+async def chat(body: ChatRequest, background: BackgroundTasks) -> dict[str, Any]:
+    trace = timing.Trace("chat") if settings.timing_enabled else None
+    if trace:
+        trace.mark("request_received")
+    key = body.session or "default"
+    if body.new:
+        await store.reset(key)
+        await _history_reset(key)
+    entry = await store.get(key)
+    session_id = str(entry.get("session_id") or "") if entry else ""
+    result = await _route_chat(
+        key, body.message, session_id or None, body.model, body.agent, trace, body.request_id
+    )
+    if not result["error"] and result["session_id"]:
+        await store.set(key, str(result["session_id"]))
+    reply = result["reply"]
+    spoken = False
+    if reply and (body.speak is True or (settings.tts_enabled and body.speak is not False)):
+        background.add_task(tts_stream.speak_async, reply)
+        spoken = True
+    if trace:
+        trace.mark("text_delivered")
+        trace.meta(spoken=spoken, error=bool(result["error"]))
+        trace.emit()
+    return {
+        "reply": reply,
+        "session_id": result["session_id"],
+        "conversation": key,
+        "error": result["error"],
+        "spoken": spoken,
+        "timing_ms": trace.elapsed() if trace else None,
+    }
+
+
+class ResearchRequest(BaseModel):
+    question: str
+    mode: str = "deep"
+    report_id: str | None = None
+    request_id: str | None = None
+
+
+_last_report: dict[str, str] = {}
+
+
+def _research_events(question: str, mode: str, report_id: str | None) -> AsyncIterator[str]:
+    queue: asyncio.Queue[tuple[str, str]] = asyncio.Queue()
+
+    def emit(stage: str, detail: str) -> None:
+        queue.put_nowait((stage, detail))
+
+    async def events() -> AsyncIterator[str]:
+        task = asyncio.create_task(research.run_research(question, mode, emit, report_id))
+
+        async def pump() -> None:
+            while not task.done() or not queue.empty():
+                try:
+                    stage, detail = await asyncio.wait_for(queue.get(), timeout=1.0)
+                except asyncio.TimeoutError:
+                    continue
+                if stage == "done":
+                    continue
+                yield _sse(stage, {"type": stage, "detail": detail})
+
+        try:
+            async for chunk in pump():
+                yield chunk
+            record = await task
+            yield _sse(
+                "report",
+                {
+                    "type": "report",
+                    "report_id": record["id"],
+                    "sources": record["sources"],
+                    "inaccessible": record["inaccessible"],
+                    "searches": record["searches"],
+                    "pages": record["pages"],
+                    "report": record["report"],
+                },
+            )
+            yield _sse("done", {"type": "done", "report_id": record["id"], "partial": False})
+        except Exception as exc:
+            task.cancel()
+            yield _sse("error", {"type": "error", "error": f"research failed: {exc}"})
+
+    return events()
+
+
+@app.post("/api/research")
+async def research_stream(body: ResearchRequest) -> StreamingResponse:
+    if not body.question.strip():
+        return JSONResponse({"error": "empty research question"}, status_code=400)
+    if body.mode not in ("quick", "deep", "followup"):
+        body.mode = "deep"
+    if body.mode == "followup" and not body.report_id:
+        return JSONResponse({"error": "followup requires report_id"}, status_code=400)
+
+    async def events() -> AsyncIterator[str]:
+        last = ""
+        async for frame in _research_events(body.question.strip(), body.mode, body.report_id):
+            last = frame
+            yield frame
+        if last:
+            m = re.search(r'"report_id": "([a-f0-9]+)"', last)
+            if m:
+                _last_report[body.session or "default"] = m.group(1)
+
+    return StreamingResponse(events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no", "Connection": "close"})
+
+
+@app.post("/api/chat/stream")
+async def chat_stream(body: ChatRequest) -> StreamingResponse:
+    key = body.session or "default"
+
+    async def events() -> AsyncIterator[str]:
+        trace = timing.Trace("stream") if settings.timing_enabled else None
+        if trace:
+            trace.mark("request_received")
+        if body.new:
+            await store.reset(key)
+            await _history_reset(key)
+        entry = await store.get(key)
+        session_id = str(entry.get("session_id") or "") if entry else ""
+        auto_mode: str = "normal"
+        if settings.autoroute_enabled:
+            auto_mode = router_mode.classify(body.message, key in _last_report)
+            yield _sse("route", {"type": "route", "mode": auto_mode})
+            if auto_mode == "research":
+                follow = router_mode.is_followup(body.message) and bool(_last_report.get(key))
+                rid = _last_report.get(key) if follow else None
+                last = ""
+                async for frame in _research_events(body.message, "followup" if follow else "deep", rid):
+                    last = frame
+                    yield frame
+                if last:
+                    m = re.search(r'"report_id": "([a-f0-9]+)"', last)
+                    if m:
+                        _last_report[key] = m.group(1)
+                return
+        if nvidia_router.router.enabled:
+            if settings.fastpath_enabled and settings.tools_enabled:
+                ctx = await context.store.get(key)
+                intents = fastpath.match(body.message, ctx)
+                if intents:
+                    plan_key = idempotency.signature(
+                        key,
+                        body.message + "|" + ",".join(i.tool for i in intents),
+                        body.request_id,
+                    )
+                    since = task_engine.engine.last_seq(key)
+                    runner = asyncio.create_task(
+                        idempotency.guard.run_once(
+                            plan_key,
+                            lambda: task_engine.run_tracked(
+                                key,
+                                f"fastpath: {body.message[:60]}",
+                                [f"fastpath:{i.tool}" for i in intents],
+                                lambda eng: fastpath.execute(intents),
+                                ok_of=lambda v: bool(v.get("ok")),
+                            ),
+                        )
+                    )
+                    try:
+                        while not runner.done():
+                            events, since = await task_engine.engine.wait_event(
+                                key, since, timeout=0.25
+                            )
+                            for ev in events:
+                                yield _sse(str(ev.get("type")), ev)
+                        payload, duplicate = await runner
+                    except (task_engine.TaskCancelled, asyncio.CancelledError):
+                        active = task_engine.engine.active(key)
+                        runner_cancelled = active is not None and active.status == "cancelled"
+                        if not runner.done():
+                            runner.cancel()
+                        if runner_cancelled:
+                            yield _sse("delta", {"type": "delta", "text": "Task cancelled."})
+                            yield _sse(
+                                "done",
+                                {"type": "done", "session_id": session_id, "partial": True},
+                            )
+                            return
+                        raise
+                    finally:
+                        if not runner.done():
+                            runner.cancel()
+                    if (
+                        payload.get("ok")
+                        or _has_side_effect(intents)
+                        or any(i.tool == "pc_learn" for i in intents)
+                        or any(i.tool == "pc_screen_understand" for i in intents)
+                    ):
+                        reply = _fast_reply(payload)
+                        if payload.get("ok"):
+                            await _remember(key, intents, payload)
+                        await _history_append(key, body.message, reply)
+                        yield _sse("delta", {"type": "delta", "text": reply})
+                        if trace:
+                            trace.mark("text_delivered")
+                            trace.meta(
+                                fastpath=True,
+                                tools=payload.get("tools"),
+                                duplicate=duplicate,
+                                request_id=body.request_id,
+                            )
+                            trace.emit()
+                        yield _sse("done", {"type": "done", "session_id": session_id, "partial": False})
+                        return
+            if settings.stream_tools and settings.tools_enabled:
+                messages = await _history_messages(key, body.message)
+                loop_key = idempotency.signature(key, body.message + "|loop", body.request_id)
+                since = task_engine.engine.last_seq(key)
+                runner = asyncio.create_task(
+                    idempotency.guard.run_once(
+                        loop_key,
+                        lambda: task_engine.run_tracked(
+                            key,
+                            f"task: {body.message[:60]}",
+                            [],
+                            lambda eng: tool_loop.run(messages, engine_task=eng),
+                            ok_of=lambda v: not v.get("error") and bool(v.get("reply")),
+                        ),
+                    )
+                )
+                try:
+                    while not runner.done():
+                        events, since = await task_engine.engine.wait_event(key, since, timeout=0.25)
+                        for ev in events:
+                            yield _sse(str(ev.get("type")), ev)
+                    loop, duplicate = await runner
+                except (task_engine.TaskCancelled, asyncio.CancelledError):
+                    active = task_engine.engine.active(key)
+                    runner_cancelled = active is not None and active.status == "cancelled"
+                    if not runner.done():
+                        runner.cancel()
+                    if runner_cancelled:
+                        yield _sse("delta", {"type": "delta", "text": "Task cancelled."})
+                        yield _sse(
+                            "done",
+                            {"type": "done", "session_id": session_id, "partial": True},
+                        )
+                        return
+                    raise
+                finally:
+                    if not runner.done():
+                        runner.cancel()
+                if not loop.get("error") and loop.get("reply"):
+                    await _history_append(key, body.message, loop["reply"])
+                    for word in loop["reply"].split(" "):
+                        yield _sse("delta", {"type": "delta", "text": word + " "})
+                    if trace:
+                        trace.mark("text_delivered")
+                        trace.meta(
+                            tool_calls=loop.get("tool_calls"),
+                            rounds=loop.get("rounds"),
+                            duplicate=duplicate,
+                        )
+                        trace.emit()
+                    yield _sse("done", {"type": "done", "session_id": session_id, "partial": False})
+                    return
+                if loop.get("side_effects"):
+                    reply = (
+                        f"I ran {loop['side_effects']} action(s) but could not finish the reply: "
+                        f"{loop['error']}. I stopped instead of retrying, so nothing ran twice."
+                    )
+                    await _history_append(key, body.message, reply)
+                    yield _sse("delta", {"type": "delta", "text": reply})
+                    yield _sse("done", {"type": "done", "session_id": session_id, "partial": False})
+                    return
+            messages = await _history_messages(key, body.message)
+            collected: list[str] = []
+            failed = False
+            async for kind, payload in nvidia_router.router.stream(messages):
+                if kind == "delta":
+                    collected.append(str(payload))
+                    yield _sse("delta", {"type": "delta", "text": payload})
+                elif kind == "done":
+                    text = "".join(collected)
+                    if text:
+                        await _history_append(key, body.message, text)
+                    if trace:
+                        trace.mark("text_delivered")
+                        trace.emit()
+                    yield _sse("done", {"type": "done", "session_id": session_id, "partial": bool(payload.get("partial"))})
+                elif kind == "error":
+                    failed = True
+            if not failed:
+                return
+            yield _sse("delta", {"type": "delta", "text": ""})
+        async for event in opencode_client.stream(
+            body.message,
+            session_id=session_id or None,
+            model=body.model,
+            agent=body.agent,
+        ):
+            kind = str(event.get("type") or "message")
+            if kind == "done":
+                sid = str(event.get("session_id") or "")
+                if sid:
+                    await store.set(key, sid)
+            yield _sse(kind, event)
+
+    return StreamingResponse(
+        events(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
+
+
+@app.get("/api/nvidia/status")
+async def nvidia_status() -> dict[str, Any]:
+    return {"enabled": nvidia_router.router.enabled, "models": nvidia_router.router.status()}
+
+
+@app.get("/api/tools")
+async def list_tools() -> dict[str, Any]:
+    return {
+        "enabled": settings.tools_enabled,
+        "side_effects_allowed": settings.tools_allow_side_effects,
+        "approval_timeout": settings.tools_approval_timeout,
+        "max_rounds": settings.tools_max_rounds,
+        "tools": [
+            {
+                "name": spec.name,
+                "side_effecting": spec.side_effecting,
+                "argument_sensitive": spec.argument_sensitive,
+                "parameters": spec.parameters,
+            }
+            for spec in tools.REGISTRY.values()
+        ],
+    }
+
+
+@app.get("/api/idempotency")
+async def idempotency_status() -> dict[str, Any]:
+    return idempotency.guard.stats()
+
+
+@app.get("/api/execution")
+async def execution_status() -> dict[str, Any]:
+    return execution.stats()
+
+
+@app.get("/api/tools/pending")
+async def pending_approvals() -> dict[str, Any]:
+    return {"pending": approval_broker.pending()}
+
+
+@app.post("/api/tools/approve")
+async def approve_tool(payload: dict[str, Any], request: Request) -> dict[str, Any]:
+    token = str(payload.get("token") or "").strip()
+    if not token:
+        return {"ok": False, "error": "token is required"}
+    approved = bool(payload.get("approved"))
+    client = request.client.host if request.client else "?"
+    source = "|".join(
+        [
+            f"{client}:{getattr(request.client, 'port', '')}",
+            str(request.headers.get("origin") or "-"),
+            str(request.headers.get("referer") or "-"),
+            str(request.headers.get("user-agent") or "-")[:60],
+        ]
+    )
+    detail = await approval_broker.resolve_detail(token, approved, source)
+    return {
+        "ok": bool(detail.get("ok")),
+        "token": token,
+        "approved": approved,
+        "reason": detail.get("reason"),
+        "tool": detail.get("tool"),
+    }
+
+
+@app.get("/api/tools/approval-audit")
+async def approval_audit() -> dict[str, Any]:
+    return {"audit": approval_broker.audit()}
+
+
+@app.post("/api/tools/approval-test")
+async def approval_test() -> dict[str, Any]:
+    """Create one dummy pending approval. Nothing is ever executed for it."""
+    token = await approval_broker.request(
+        "kyara_approval_test",
+        {"dummy": True, "note": "no real action"},
+        "This is only a test. No real-world action will happen.",
+    )
+    return {"ok": True, "token": token, "tool": "kyara_approval_test", "dummy": True}
+
+
+@app.get("/api/task/status")
+async def task_status(session: str = "default") -> dict[str, Any]:
+    return task_engine.engine.status(session)
+
+
+@app.post("/api/task/pause")
+async def task_pause(body: TaskControlRequest) -> dict[str, Any]:
+    return task_engine.engine.pause(body.session)
+
+
+@app.post("/api/task/resume")
+async def task_resume(body: TaskControlRequest) -> dict[str, Any]:
+    return task_engine.engine.resume(body.session)
+
+
+@app.post("/api/task/cancel")
+async def task_cancel(body: TaskControlRequest) -> dict[str, Any]:
+    return await task_engine.engine.cancel(body.session)
+
+
+@app.post("/api/task/enqueue")
+async def task_enqueue(body: TaskEnqueueRequest) -> dict[str, Any]:
+    return task_engine.engine.enqueue(body.session, body.message, body.request_id)
+
+
+@app.post("/api/speak")
+async def speak(body: SpeakRequest) -> Any:
+    if not body.text.strip():
+        return JSONResponse(status_code=400, content={"error": "text is required"})
+    return await tts.speak(body.text, voice=body.voice, rate=body.rate)
+
+
+@app.post("/api/tts/audio")
+async def tts_audio(body: SpeakRequest) -> Any:
+    if not body.text.strip():
+        return JSONResponse(status_code=400, content={"error": "text is required"})
+    try:
+        import tts_pocket
+    except Exception as exc:
+        return JSONResponse(status_code=503, content={"error": f"pocket-tts unavailable: {exc}"})
+    result = await tts_pocket.synthesize(body.text, voice=body.voice)
+    if not result.get("ok"):
+        return JSONResponse(status_code=503, content={"error": result.get("detail", "synthesis failed")})
+    return Response(
+        content=result["wav"],
+        media_type="audio/wav",
+        headers={
+            "X-Kyara-Voice": str(result.get("voice", "")),
+            "X-Kyara-Rate": str(result.get("rate", "")),
+            "Content-Disposition": 'inline; filename="kyara.wav"',
+        },
+    )
+
+
+@app.post("/api/tts/stop")
+async def tts_stop() -> dict[str, Any]:
+    token = tts_stream.stop()
+    return {"ok": True, "generation": token}
+
+
+@app.get("/api/tts")
+async def tts_status() -> dict[str, Any]:
+    payload = {
+        "enabled": settings.tts_enabled,
+        "available": tts.available(),
+        "voice": settings.tts_voice,
+        "rate": settings.tts_rate,
+        "skill": str(settings.pc_skill),
+        "engine": settings.tts_engine,
+    }
+    try:
+        import tts_pocket
+
+        payload["pocket"] = tts_pocket.status()
+    except Exception as exc:
+        payload["pocket"] = {"installed": False, "detail": f"{type(exc).__name__}: {exc}"}
+    return payload
+
+
+@app.post("/api/tts/voice")
+async def build_voice(body: VoiceRequest) -> Any:
+    try:
+        import tts_pocket
+    except Exception as exc:
+        return JSONResponse(status_code=503, content={"error": f"pocket-tts unavailable: {exc}"})
+    result = await asyncio.to_thread(tts_pocket.build_voice, body.sample, body.name)
+    if not result.get("ok"):
+        return JSONResponse(status_code=400, content=result)
+    return result
+
+
+@app.get("/api/models")
+async def models() -> dict[str, Any]:
+    found = await opencode_client.list_models()
+    return {
+        "models": found,
+        "free": [name for name in found if name.startswith("opencode/")],
+        "current": settings.model,
+    }
+
+
+@app.get("/api/sessions")
+async def sessions() -> dict[str, Any]:
+    return await store.all()
+
+
+@app.post("/api/sessions/reset")
+async def sessions_reset(body: ResetRequest) -> dict[str, bool]:
+    return {"reset": await store.reset(body.session or "default")}
+
+
+@app.get("/api/skills")
+async def skills() -> list[dict[str, str]]:
+    root = settings.workdir / ".opencode" / "skills"
+    if not root.is_dir():
+        return []
+    found: list[dict[str, str]] = []
+    for skill_file in sorted(root.glob("*/SKILL.md")):
+        meta = _frontmatter(skill_file)
+        found.append(
+            {
+                "name": meta.get("name") or skill_file.parent.name,
+                "description": meta.get("description", ""),
+                "path": str(skill_file),
+            }
+        )
+    return found
+
+
+def _cloud_remotes() -> dict[str, Any]:
+    command = [sys.executable, str(settings.cloud_skill), "remotes", "list", "--json"]
+    try:
+        proc = subprocess.run(command, capture_output=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return {"ok": False, "error": f"cloud skill failed: {exc}"}
+    text = proc.stdout.decode("utf-8", "replace").strip()
+    try:
+        data = json.loads(text) if text else {}
+    except json.JSONDecodeError:
+        return {"ok": False, "error": "cloud skill returned unparsable json"}
+    if proc.returncode != 0 or not data.get("ok"):
+        return {"ok": False, "error": str(data.get("error") or "could not list remotes")}
+    return data
+
+
+@app.on_event("startup")
+async def pairing_startup() -> None:
+    await asyncio.to_thread(pairing.sweep_orphans)
+    asyncio.create_task(_warm_tts())
+
+
+async def _warm_tts() -> None:
+    try:
+        import tts_pocket
+
+        if tts_pocket.available() and tts_pocket.voice_ready():
+            await asyncio.to_thread(tts_pocket._load_model)
+            await asyncio.to_thread(tts_pocket._state_for, None)
+    except Exception:
+        pass
+
+
+@app.on_event("shutdown")
+async def pairing_shutdown() -> None:
+    await pairing.shutdown()
+
+
+@app.get("/pair")
+async def pair_page_route() -> HTMLResponse:
+    return HTMLResponse(pair_page.PAGE)
+
+
+@app.post("/api/pair/start")
+async def pair_start(body: PairStartRequest) -> Any:
+    result = await pairing.start(body.name, body.type or "drive")
+    if not result.get("ok"):
+        return JSONResponse(
+            status_code=int(result.get("status") or 400),
+            content={
+                "error": result.get("error", "pairing failed"),
+                "session": result.get("session", ""),
+            },
+        )
+    return result
+
+
+@app.post("/api/pair/complete")
+async def pair_complete(body: PairCompleteRequest) -> Any:
+    result = await pairing.complete(body.session, body.token)
+    if not result.get("ok"):
+        return JSONResponse(
+            status_code=int(result.get("status") or 400),
+            content={"error": result.get("error", "pairing failed")},
+        )
+    return result
+
+
+@app.get("/api/pair/status")
+async def pair_status(session: str) -> Any:
+    result = await pairing.status(session)
+    if not result.get("ok"):
+        return JSONResponse(
+            status_code=404,
+            content={"error": result.get("error", "unknown pairing session")},
+        )
+    return result
+
+
+@app.post("/api/pair/cancel")
+async def pair_cancel(body: PairSessionRequest) -> Any:
+    result = await pairing.cancel(body.session)
+    if not result.get("ok"):
+        return JSONResponse(
+            status_code=404,
+            content={"error": result.get("error", "unknown pairing session")},
+        )
+    return result
+
+
+@app.get("/api/remotes")
+async def remotes() -> Any:
+    binary = pairing.rclone_binary()
+    if binary is None:
+        return JSONResponse(
+            status_code=503,
+            content={"error": "rclone binary not found; install rclone or set KYARA_RCLONE_BIN"},
+        )
+    result = await asyncio.to_thread(_cloud_remotes)
+    if not result.get("ok"):
+        return JSONResponse(
+            status_code=503,
+            content={"error": result.get("error", "could not list remotes")},
+        )
+    return {
+        "remotes": result.get("remotes", []),
+        "rclone": binary,
+        "config": result.get("config", ""),
+    }
+
+
+if __name__ == "__main__":
+    uvicorn.run(app, host=settings.host, port=settings.port)

@@ -1,0 +1,772 @@
+[
+  {
+    "name": "1 tool definitions reach model",
+    "pass": true,
+    "detail": "tools=77"
+  },
+  {
+    "name": "2 native tool_calls parsed",
+    "pass": true,
+    "detail": "calls=1"
+  },
+  {
+    "name": "3 tool executed once and result returned",
+    "pass": true,
+    "detail": "tool_msgs=1"
+  },
+  {
+    "name": "4 final response after tool",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "5 multiple tools execute",
+    "pass": true,
+    "detail": "ids=['call_a', 'call_b']"
+  },
+  {
+    "name": "6 sequential rounds",
+    "pass": true,
+    "detail": "rounds=3"
+  },
+  {
+    "name": "7 streaming tool-call chunks reconstruct",
+    "pass": true,
+    "detail": "args={'a': 1}"
+  },
+  {
+    "name": "8 invalid JSON handled safely",
+    "pass": true,
+    "detail": "content={\"ok\": false, \"error\": \"invalid JSON arg"
+  },
+  {
+    "name": "9 unknown tool rejected",
+    "pass": true,
+    "detail": "content={\"ok\": false, \"error\": \"unknown tool 'pc"
+  },
+  {
+    "name": "10 side effect: auto-approve executes; gate mode honors denial",
+    "pass": true,
+    "detail": "auto_ok=True pending=1 error=pc_whatsapp_send was not approved; the a"
+  },
+  {
+    "name": "11 duplicate side effect prevented",
+    "pass": true,
+    "detail": "executed=1"
+  },
+  {
+    "name": "12 tool-call ids preserved",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "13 failover preserves tool context",
+    "pass": true,
+    "detail": "tools=77"
+  },
+  {
+    "name": "14 provider failure after execution does not repeat",
+    "pass": true,
+    "detail": "executed=1"
+  },
+  {
+    "name": "15 round limit stops safely",
+    "pass": true,
+    "detail": "error=no progress after repeated or failing tool calls (limit reached)"
+  },
+  {
+    "name": "16 every tool registered",
+    "pass": true,
+    "detail": "missing=[] total=77"
+  },
+  {
+    "name": "17 tool schemas valid",
+    "pass": true,
+    "detail": "bad=[]"
+  },
+  {
+    "name": "18 read-only tool executes without approval",
+    "pass": true,
+    "detail": "percent=89"
+  },
+  {
+    "name": "19 approval grant executes action (gate mode)",
+    "pass": true,
+    "detail": "ok=True"
+  },
+  {
+    "name": "20 approval timeout cancels safely (gate mode)",
+    "pass": true,
+    "detail": "error=cloud_push was not approved; the action "
+  },
+  {
+    "name": "21 cloud and gmail handlers wired to CLIs",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "22 side-effect classification",
+    "pass": true,
+    "detail": "readonly=60 sensitive=17"
+  },
+  {
+    "name": "23 four categories assigned",
+    "pass": true,
+    "detail": "counts={'READ_ONLY': 33, 'HARMLESS_REVERSIBLE': 32, 'SENSITIVE_SIDE_EFFECT': 10, 'DESTRUCTIVE_OR_FINANCIAL': 2} approval=['cloud_pull', 'cloud_push', 'cloud_sheets_export', 'cloud_sheets_upload', 'gmail_send', 'pc_cred_delete', 'pc_cred_write', 'pc_file_delete', 'pc_gmail_login', 'pc_system', 'pc_whatsapp_save_contact', 'pc_whatsapp_send']"
+  },
+  {
+    "name": "24 harmless actions never prompt",
+    "pass": true,
+    "detail": "prompting=[]"
+  },
+  {
+    "name": "25 multi-task plan runs",
+    "pass": true,
+    "detail": "statuses=['done', 'done', 'done'] msg=3 done, 0 failed, 0 skipped"
+  },
+  {
+    "name": "26 unknown dependency skipped",
+    "pass": true,
+    "detail": "status=skipped"
+  },
+  {
+    "name": "27 planner routes multi-app",
+    "pass": true,
+    "detail": "tasks=3"
+  },
+  {
+    "name": "28 planner resolves dependency",
+    "pass": false,
+    "detail": "deps=None"
+  },
+  {
+    "name": "29 planner leaves sensitive to model",
+    "pass": true,
+    "detail": "sensitive blocked"
+  },
+  {
+    "name": "30 planner leaves single action to fastpath",
+    "pass": true,
+    "detail": "single action skipped"
+  },
+  {
+    "name": "31 planner emits only registered tools",
+    "pass": true,
+    "detail": "names=['cloud_ls', 'cloud_pull']..."
+  },
+  {
+    "name": "32 youtube workflow parsed",
+    "pass": true,
+    "detail": "bad=[]"
+  },
+  {
+    "name": "33 youtube plan routed",
+    "pass": true,
+    "detail": "plan=['pc_youtube_play', 'pc_volume']"
+  },
+  {
+    "name": "34 no app-name misparse",
+    "pass": true,
+    "detail": "tools=['pc_youtube_play', 'pc_volume']"
+  },
+  {
+    "name": "35 chrome plus youtube",
+    "pass": true,
+    "detail": "plan=['pc_open_first', 'pc_open_first']"
+  },
+  {
+    "name": "36 youtube play harmless",
+    "pass": true,
+    "detail": "category=HARMLESS_REVERSIBLE"
+  },
+  {
+    "name": "37 search does not play",
+    "pass": true,
+    "detail": "tools=['pc_youtube_search']"
+  },
+  {
+    "name": "38 play uses playback",
+    "pass": true,
+    "detail": "tools=['pc_youtube_play']"
+  },
+  {
+    "name": "39 write drafts only",
+    "pass": true,
+    "detail": "tools=['pc_whatsapp_compose']"
+  },
+  {
+    "name": "40 send stays protected",
+    "pass": true,
+    "detail": "tools=['pc_whatsapp_send']"
+  },
+  {
+    "name": "41 slow scroll is gradual",
+    "pass": true,
+    "detail": "args={'title': 'YouTube', 'direction': 'down', 'steps': 2, 'delay': 1.2}"
+  },
+  {
+    "name": "42 vague play uses stored default",
+    "pass": true,
+    "detail": "plan=[Intent(tool='pc_youtube_play', arguments={'query': 'barsaat'}, label='play barsaat on youtube')]"
+  },
+  {
+    "name": "42a vague play defers to model with no default",
+    "pass": true,
+    "detail": "plan=None"
+  },
+  {
+    "name": "43 scroll and search registered",
+    "pass": true,
+    "detail": "total=77"
+  },
+  {
+    "name": "44 follow-up reuses context",
+    "pass": true,
+    "detail": "plan=[('pc_youtube_play', {'query': 'believer'})]"
+  },
+  {
+    "name": "45 duplicate request executes once",
+    "pass": true,
+    "detail": "calls=1 dup=False,True"
+  },
+  {
+    "name": "46 distinct action executes again",
+    "pass": true,
+    "detail": "calls=2 dup=False"
+  },
+  {
+    "name": "47 side effect blocks fall-through",
+    "pass": true,
+    "detail": "side=True read=False"
+  },
+  {
+    "name": "48 request id identifies retries",
+    "pass": true,
+    "detail": "same=True distinct=True"
+  },
+  {
+    "name": "49 same request id executes once",
+    "pass": true,
+    "detail": "calls=2"
+  },
+  {
+    "name": "50 text fallback still normalises",
+    "pass": true,
+    "detail": "key=s|open youtube"
+  },
+  {
+    "name": "51 browser adapter resolves installed browsers",
+    "pass": true,
+    "detail": "installed=['chrome', 'edge']"
+  },
+  {
+    "name": "52 unavailable browser reported honestly",
+    "pass": true,
+    "detail": "Brave is not installed on this machine (checked 3 locations)"
+  },
+  {
+    "name": "53 open_url accepts a browser argument",
+    "pass": true,
+    "detail": "props=['args', 'browser', 'url']"
+  },
+  {
+    "name": "54 youtube media tool registered",
+    "pass": true,
+    "detail": "total=77"
+  },
+  {
+    "name": "55 media actions route to the adapter",
+    "pass": true,
+    "detail": "unrouted=[]"
+  },
+  {
+    "name": "56 whatsapp reports pairing state",
+    "pass": true,
+    "detail": "adapter reachable"
+  },
+  {
+    "name": "57 browser named in the command is honoured",
+    "pass": true,
+    "detail": "chrome={'name': 'youtube', 'url': 'https://www.youtube.com', 'browser': 'chrome'}"
+  },
+  {
+    "name": "64 hinglish search routes to pc_browser",
+    "pass": true,
+    "detail": "plan=[('pc_browser', {'action': 'search', 'browser': 'chrome', 'target': 'kesariya song', 'engine': 'google'})]"
+  },
+  {
+    "name": "65 hinglish browser prefix sets browser",
+    "pass": true,
+    "detail": "plan=[('pc_open_first', {'name': 'youtube', 'url': 'https://www.youtube.com', 'browser': 'chrome'})]"
+  },
+  {
+    "name": "66 hinglish tab commands route to pc_browser",
+    "pass": true,
+    "detail": "next={'action': 'next_tab', 'browser': 'chrome'} close={'action': 'close_tab', 'browser': 'chrome', 'target': 'current'}"
+  },
+  {
+    "name": "67 hinglish seek routes to pc_youtube_media",
+    "pass": true,
+    "detail": "fwd={'action': 'forward', 'value': 10, 'browser': 'chrome'}"
+  },
+  {
+    "name": "68 hinglish refresh routes to pc_browser",
+    "pass": true,
+    "detail": "plan=[('pc_browser', {'action': 'refresh', 'browser': 'chrome'})]"
+  },
+  {
+    "name": "58 pc_browser registered and harmless",
+    "pass": true,
+    "detail": "total=77"
+  },
+  {
+    "name": "59 each browser has its own debugging port",
+    "pass": true,
+    "detail": "ports={'chrome': 9222, 'edge': 9223, 'brave': 9224}"
+  },
+  {
+    "name": "60 unavailable browser is refused, not substituted",
+    "pass": true,
+    "detail": "Brave is not installed on this machine (checked 3 locations); installe"
+  },
+  {
+    "name": "61 unknown browser action is rejected",
+    "pass": true,
+    "detail": "unknown browser action 'nonsense'"
+  },
+  {
+    "name": "62 unknown search engine is rejected",
+    "pass": true,
+    "detail": "unknown search engine 'altavista'; known: google, bing, duck"
+  },
+  {
+    "name": "63 unknown media action is rejected",
+    "pass": true,
+    "detail": "unknown media action 'nonsense'"
+  },
+  {
+    "name": "69 desktop intent 'Kaunsi application active '",
+    "pass": true,
+    "detail": "[('pc_window', {'action': 'active'})]"
+  },
+  {
+    "name": "69 desktop intent 'Current window minimize ka'",
+    "pass": true,
+    "detail": "[('pc_window', {'action': 'minimize'})]"
+  },
+  {
+    "name": "69 desktop intent 'Notepad maximize karo'",
+    "pass": true,
+    "detail": "[('pc_window', {'action': 'maximize', 'title': 'notepad'})]"
+  },
+  {
+    "name": "69 desktop intent 'Chrome par switch karo'",
+    "pass": true,
+    "detail": "[('pc_window', {'action': 'switch', 'title': 'chrome'})]"
+  },
+  {
+    "name": "69 desktop intent 'Notepad kholo'",
+    "pass": true,
+    "detail": "[('pc_open_first', {'name': 'notepad'})]"
+  },
+  {
+    "name": "69 desktop intent 'Desktop folder open karo'",
+    "pass": true,
+    "detail": "[('pc_explorer', {'args': ['open', 'desktop']})]"
+  },
+  {
+    "name": "69 desktop intent 'Alt Tab press karo'",
+    "pass": true,
+    "detail": "[('pc_win_keys', {'keys': 'alt tab'})]"
+  },
+  {
+    "name": "69 desktop intent 'Ctrl A press karo'",
+    "pass": true,
+    "detail": "[('pc_win_keys', {'keys': 'ctrl a'})]"
+  },
+  {
+    "name": "69 desktop intent 'Notepad mein Hello World l'",
+    "pass": true,
+    "detail": "[('pc_win_type', {'title': 'notepad', 'text': 'hello world'})]"
+  },
+  {
+    "name": "69a open variant 'Open YouTube'",
+    "pass": true,
+    "detail": "[('pc_open_first', {'name': 'youtube', 'url': 'https://www.youtube.com'})]"
+  },
+  {
+    "name": "69a open variant 'Kyara, open YouTube'",
+    "pass": true,
+    "detail": "[('pc_open_first', {'name': 'youtube', 'url': 'https://www.youtube.com'})]"
+  },
+  {
+    "name": "69a open variant 'Hey Kyara open youtube'",
+    "pass": true,
+    "detail": "[('pc_open_first', {'name': 'youtube', 'url': 'https://www.youtube.com'})]"
+  },
+  {
+    "name": "69a open variant 'can you open youtube'",
+    "pass": true,
+    "detail": "[('pc_open_first', {'name': 'youtube', 'url': 'https://www.youtube.com'})]"
+  },
+  {
+    "name": "69a open variant 'open youtube please'",
+    "pass": true,
+    "detail": "[('pc_open_first', {'name': 'youtube', 'url': 'https://www.youtube.com'})]"
+  },
+  {
+    "name": "69a open variant 'Open Youtube now'",
+    "pass": true,
+    "detail": "[('pc_open_first', {'name': 'youtube', 'url': 'https://www.youtube.com'})]"
+  },
+  {
+    "name": "69a open variant 'Open YouTube for me'",
+    "pass": true,
+    "detail": "[('pc_open_first', {'name': 'youtube', 'url': 'https://www.youtube.com'})]"
+  },
+  {
+    "name": "69a open variant 'youtube kholo'",
+    "pass": true,
+    "detail": "[('pc_open_first', {'name': 'youtube', 'url': 'https://www.youtube.com'})]"
+  },
+  {
+    "name": "69b casual stays conversational 'how are you'",
+    "pass": true,
+    "detail": "None"
+  },
+  {
+    "name": "69b casual stays conversational 'tell me a joke'",
+    "pass": true,
+    "detail": "None"
+  },
+  {
+    "name": "69b casual stays conversational 'what is your name'",
+    "pass": true,
+    "detail": "None"
+  },
+  {
+    "name": "70 pc_mouse and pc_window are registered",
+    "pass": true,
+    "detail": "mouse=True window=True"
+  },
+  {
+    "name": "71 window and mouse are harmless, learn is read-only",
+    "pass": true,
+    "detail": "window=HARMLESS_REVERSIBLE learn=READ_ONLY"
+  },
+  {
+    "name": "72 rule saved",
+    "pass": "198e2caf896c",
+    "detail": "saved rule 198e2caf896c"
+  },
+  {
+    "name": "73 rule survives reload",
+    "pass": true,
+    "detail": "1 rules"
+  },
+  {
+    "name": "74 matching rule retrieved",
+    "pass": true,
+    "detail": "{'id': '198e2caf896c', 'mistake': 'opened Edge instead of Chrome', 'correct': 'always use Chrome', 'trigger': 'open browser', 'action': '', 'scope': 'global', 'active': True, 'confirmed': True, 'verified': True, 'source': 'user_correction', 'confidence': 1.0, 'created': 1796550696.1777647, 'updated': 1796550696.1777647}"
+  },
+  {
+    "name": "75 unrelated command does not match",
+    "pass": true,
+    "detail": "None"
+  },
+  {
+    "name": "76 temporary correction not saved",
+    "pass": true,
+    "detail": "that sounds temporary, so it was not saved as a permanent rule"
+  },
+  {
+    "name": "77 rule updated",
+    "pass": true,
+    "detail": "updated rule 198e2caf896c"
+  },
+  {
+    "name": "78 disabled rule not applied",
+    "pass": true,
+    "detail": "None"
+  },
+  {
+    "name": "79 conflicting rules ask for clarification",
+    "pass": true,
+    "detail": "two saved rules disagree; please confirm which one applies"
+  },
+  {
+    "name": "80 credentials refused",
+    "pass": true,
+    "detail": "refusing to store a rule that contains a credential"
+  },
+  {
+    "name": "81 rule deleted",
+    "pass": true,
+    "detail": "deleted rule 198e2caf896c"
+  },
+  {
+    "name": "82 saved rule rewrites a browser open",
+    "pass": true,
+    "detail": "{'url': 'https://www.google.com', 'browser': 'chrome'}"
+  },
+  {
+    "name": "83 unrelated command ignores the rule",
+    "pass": true,
+    "detail": "pc_open_first"
+  },
+  {
+    "name": "84 applied rule is reported",
+    "pass": true,
+    "detail": "[{'id': 'a2f497f05ea1', 'correct': 'chrome'}]"
+  },
+  {
+    "name": "93 correction is split into wrong and right behaviour",
+    "pass": true,
+    "detail": "{'trigger': '', 'mistake': 'edge', 'correct': 'chrome', 'action': 'pc_open_url'}"
+  },
+  {
+    "name": "94 structured rule stores its action",
+    "pass": true,
+    "detail": "550057628c0b"
+  },
+  {
+    "name": "95 resolver rewrites the browser centrally",
+    "pass": true,
+    "detail": "{'url': 'https://example.com', 'browser': 'chrome'}"
+  },
+  {
+    "name": "96 explicit user choice beats the saved rule",
+    "pass": true,
+    "detail": "{'url': 'https://x', 'browser': 'edge'}"
+  },
+  {
+    "name": "97 unrelated tool is untouched",
+    "pass": true,
+    "detail": "no rule applied"
+  },
+  {
+    "name": "98 disabled rule is not applied",
+    "pass": true,
+    "detail": "no rule applied"
+  },
+  {
+    "name": "99 re-enabled rule applies again",
+    "pass": true,
+    "detail": "1 rule(s)"
+  },
+  {
+    "name": "100 conflicting rules ask instead of guessing",
+    "pass": true,
+    "detail": "two saved rules disagree about the browser; please confirm w"
+  },
+  {
+    "name": "101 rule cleanup leaves no browser rules",
+    "pass": true,
+    "detail": "clean"
+  },
+  {
+    "name": "102 focus_window refuses a null handle",
+    "pass": true,
+    "detail": "False"
+  },
+  {
+    "name": "103 focus_window refuses a bogus handle",
+    "pass": true,
+    "detail": "False"
+  },
+  {
+    "name": "104 foreground() reports hwnd, pid and title",
+    "pass": true,
+    "detail": "{'hwnd': 0, 'pid': 0, 'title': ''}"
+  },
+  {
+    "name": "105 focus_window no longer trusts IsWindowVisible",
+    "pass": true,
+    "detail": "verified foreground only"
+  },
+  {
+    "name": "106 desktop shell windows are not activation targets",
+    "pass": true,
+    "detail": "Program Manager skipped"
+  },
+  {
+    "name": "107 shell windows are filtered from pid matches",
+    "pass": true,
+    "detail": "filtered"
+  },
+  {
+    "name": "108 open_app never claims verified without activation",
+    "pass": true,
+    "detail": "verified follows activation"
+  },
+  {
+    "name": "109 hosted windows are found by title",
+    "pass": true,
+    "detail": "title fallback present"
+  },
+  {
+    "name": "110 rect helper rejects a zero-size box",
+    "pass": true,
+    "detail": "valid box accepted"
+  },
+  {
+    "name": "111 rect helper rejects an empty rectangle",
+    "pass": true,
+    "detail": "None"
+  },
+  {
+    "name": "112 rect helper rejects an inverted rectangle",
+    "pass": true,
+    "detail": "None"
+  },
+  {
+    "name": "113 rect helper survives an unreadable rectangle",
+    "pass": true,
+    "detail": "None"
+  },
+  {
+    "name": "114 rect centre is inside the rectangle",
+    "pass": true,
+    "detail": "{'left': 10, 'top': 20, 'right': 110, 'bottom': 70, 'width': 100, 'height': 50, 'center_x': 60, 'center_y': 45}"
+  },
+  {
+    "name": "115 ocr status reports availability without raising",
+    "pass": true,
+    "detail": "True"
+  },
+  {
+    "name": "116 ocr returns a graceful result when unavailable",
+    "pass": true,
+    "detail": "image_missing"
+  },
+  {
+    "name": "117 ocr words inside a uia control are deduplicated",
+    "pass": true,
+    "detail": "kept=1 dropped=1"
+  },
+  {
+    "name": "118 click on a harmless label stays harmless",
+    "pass": true,
+    "detail": "HARMLESS_REVERSIBLE"
+  },
+  {
+    "name": "119 click on a payment control needs approval",
+    "pass": true,
+    "detail": "DESTRUCTIVE_OR_FINANCIAL"
+  },
+  {
+    "name": "120 click on a delete control needs approval",
+    "pass": true,
+    "detail": "DESTRUCTIVE_OR_FINANCIAL"
+  },
+  {
+    "name": "121 locate and screen tools are registered read-only",
+    "pass": true,
+    "detail": "read-only"
+  },
+  {
+    "name": "122 registry exposes 77 tools",
+    "pass": true,
+    "detail": "77"
+  },
+  {
+    "name": "123 guard refuses a missing window",
+    "pass": true,
+    "detail": "stale"
+  },
+  {
+    "name": "124 guard refuses a point outside the window",
+    "pass": true,
+    "detail": "outside"
+  },
+  {
+    "name": "125 guard refuses a changed hwnd",
+    "pass": true,
+    "detail": "stale"
+  },
+  {
+    "name": "126 guard refuses a drifted rectangle",
+    "pass": true,
+    "detail": "stale"
+  },
+  {
+    "name": "127 guard passes when the target is unchanged",
+    "pass": true,
+    "detail": "None"
+  },
+  {
+    "name": "128 pc_win_click no longer advertises itself as harmless",
+    "pass": true,
+    "detail": "side_effecting True"
+  },
+  {
+    "name": "129 read-only locate stays non side-effecting",
+    "pass": true,
+    "detail": "False"
+  },
+  {
+    "name": "130 pc_mouse schema accepts a stale-coordinate guard",
+    "pass": true,
+    "detail": "guard fields present"
+  },
+  {
+    "name": "screen worker crash is reported, not raised",
+    "pass": true,
+    "detail": "uia worker exited 5: no output"
+  },
+  {
+    "name": "screen worker crash carries exit code",
+    "pass": true,
+    "detail": "5"
+  },
+  {
+    "name": "screen worker malformed output is rejected",
+    "pass": true,
+    "detail": "uia worker exited 0: no output"
+  },
+  {
+    "name": "screen worker timeout is bounded",
+    "pass": true,
+    "detail": "screen understanding timed out after 2s"
+  },
+  {
+    "name": "container control does not swallow all OCR words",
+    "pass": true,
+    "detail": "kept=1 dropped=0"
+  },
+  {
+    "name": "word inside a real control is deduped",
+    "pass": true,
+    "detail": "kept=0 dropped=1"
+  },
+  {
+    "name": "missing window returns structured no_window",
+    "pass": true,
+    "detail": "no window matching 'no-such-window-xyz'"
+  },
+  {
+    "name": "screen reply names the window and size",
+    "pass": true,
+    "detail": "Screen: Notepad (1366x768). visible text: Hello, World. controls: Text editor"
+  },
+  {
+    "name": "screen reply includes real ocr text",
+    "pass": true,
+    "detail": "Screen: Notepad (1366x768). visible text: Hello, World. controls: Text editor"
+  },
+  {
+    "name": "empty screen result says so instead of inventing text",
+    "pass": true,
+    "detail": "Screen: Notepad. no readable text or controls found"
+  },
+  {
+    "name": "failed screen read reports the real error",
+    "pass": true,
+    "detail": "screen understanding timed out after 150s"
+  },
+  {
+    "name": "raw tool-call payload never becomes the reply",
+    "pass": true,
+    "detail": "done"
+  }
+]

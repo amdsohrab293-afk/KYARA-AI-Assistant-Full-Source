@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J.A.R.V.I.S.</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="orb"></canvas>
+    <form id="ring" autocomplete="off">
+      <span id="ringGlow"></span>
+      <input id="say" type="text" placeholder="speak to jarvis" spellcheck="false">
+      <button id="mic" type="button" aria-label="microphone">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/>
+          <path d="M5 11a7 7 0 0 0 14 0"/>
+          <path d="M12 18v3"/>
+        </svg>
+      </button>
+    </form>
+    <div id="reply"></div>
+    <div id="approval" aria-live="polite" aria-hidden="true">
+      <div id="approvalCard" role="dialog" aria-modal="true" aria-labelledby="approvalTool">
+        <div id="approvalHead">
+          <span id="approvalDot"></span>
+          <span id="approvalTool">tool</span>
+          <span id="approvalCount"></span>
+        </div>
+        <p id="approvalDesc"></p>
+        <pre id="approvalArgs"></pre>
+        <div id="approvalActions">
+          <button id="approvalDeny" type="button">deny</button>
+          <button id="approvalApprove" type="button">approve</button>
+        </div>
+        <div id="approvalStatus"></div>
+      </div>
+    </div>
+  </div>
+  <script src="js/orb.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/approvals.js"></script>
+</body>
+</html>

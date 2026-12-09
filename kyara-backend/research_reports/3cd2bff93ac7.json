@@ -1,0 +1,64 @@
+{
+ "id": "3cd2bff93ac7",
+ "question": "hello kyara",
+ "mode": "deep",
+ "ts": "2026-11-27T22:01:26",
+ "report": "# Research Report: Writing Effective Research Questions\n\n## Executive Summary\n\nThis report synthesizes guidance from three online resources on formulating research questions. The sources collectively address the process of transforming broad interests into focused, researchable inquiries, though the provided excerpts contain limited substantive content beyond general descriptions of the resources' purposes.\n\n## Key Findings\n\n1. **ResearchRabbit.ai** provides a step-by-step guide for writing strong research questions with practical examples [1]\n2. **Paperguide.ai** offers a compilation of 50+ research question examples across academic disciplines [2]\n3. **ResearchProspect.com** presents steps and examples for writing research questions, along with academic writing services [3]\n\n## Detailed Analysis\n\n### Source 1: ResearchRabbit.ai\nThe article \"How to Write a Research Question (With Examples)\" by Mina (dated September 24, 2026) emphasizes that moving from vague curiosity to a clear, researchable inquiry is one of the most important steps in any research project. The guide promises to walk readers through the process step by step with adaptable examples [1].\n\n### Source 2: Paperguide.ai\nThe blog post \"50+ Research Question Examples for Every Academic Discipline\" appears to provide a comprehensive collection of research question examples categorized by academic field. The page also features various research tools including systematic review capabilities, reference management, AI writing assistance, and data extraction services [2].\n\n### Source 3: ResearchProspect.com\nThis resource offers guidance on writing research questions with steps and examples. The website additionally promotes academic writing services including dissertation writing, thesis writing, essay services, and data analysis support [3].\n\n## Conflicting Evidence and Limitations\n\n**Significant limitations exist in this analysis:**\n\n1. **Limited excerpt content**: All three sources provide only landing page or navigation excerpts rather than the actual instructional content about research question formulation\n2. **No substantive methodology**: The excerpts do not reveal specific criteria, frameworks, or methodologies for evaluating research question quality\n3. **Commercial bias potential**: Sources 2 and 3 appear to promote commercial services alongside educational content\n4. **Date uncertainty**: Publication dates are listed as \"unknown\" for sources 2 and 3, with only source 1 showing a future date (September 24, 2026)\n5. **No direct comparison**: The excerpts don't allow for comparison of the actual advice given across sources\n\n## Conclusion\n\nWhile three resources on research question formulation were identified, the provided source excerpts contain insufficient substantive content to conduct a meaningful comparative analysis of research question writing guidance. The excerpts primarily show website navigation, service offerings, and general descriptions rather than the actual instructional content. To properly evaluate these resources, full article content would need to be accessed directly from each source.\n\nThe research question \"hello kyara\" appears to be a greeting rather than a research inquiry, and no information about \"Kyara\" was found in the provided sources.",
+ "sources": [
+  {
+   "n": 1,
+   "title": "How to Write a Research Question (With Examples)",
+   "domain": "researchrabbit.ai",
+   "url": "https://www.researchrabbit.ai/articles/how-to-write-a-research-question",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 2,
+   "title": "50+ Research Question Examples for Every Academic Discipline",
+   "domain": "paperguide.ai",
+   "url": "https://paperguide.ai/blog/research-question-examples/",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 3,
+   "title": "How to Write Research Questions: Steps & Examples",
+   "domain": "researchprospect.com",
+   "url": "https://www.researchprospect.com/how-to-write-research-questions/",
+   "published": "",
+   "verified": true
+  }
+ ],
+ "inaccessible": [
+  "https://www.scribbr.com/research-process/research-question-examples/"
+ ],
+ "searches": 1,
+ "pages": 4,
+ "notes": [
+  {
+   "title": "How to Write a Research Question (With Examples)",
+   "url": "https://www.researchrabbit.ai/articles/how-to-write-a-research-question",
+   "domain": "researchrabbit.ai",
+   "excerpt": "About Features Help Guide Tutorials Blog Events Contact Us Uses Login Sign Up How to Write a Research Question (With Examples) Written by Mina September 24, 2026 Create a Free Account Table of Contents Turning a broad interest into a focused research question is harder than it sounds. But moving from vague curiosity to a clear, researchable inquiry is one of the most important steps in any research project. This guide walks you through how to write a strong research question step by step, with practical examples you can adapt to your own research. Quick answer: How do you write a research ques",
+   "query": "That appears to be a greeting rather than a research question. Please provide a research question you'd like me to break down into sub-questions.",
+   "verified": true
+  },
+  {
+   "title": "50+ Research Question Examples for Every Academic Discipline",
+   "url": "https://paperguide.ai/blog/research-question-examples/",
+   "domain": "paperguide.ai",
+   "excerpt": "Solutions Systematic Review Reference Manager AI Writer AI Search Extract Data Research Agent MCP Systematic Review Reference Manager AI Writer AI Search Extract Data Research Agent MCP Industries Medical Device & Diagnostics HEOR & Evidence-Synthesis Consultancies Pharma & Life Sciences Government & Policy Academic Research Research Institutions Medical Device & Diagnostics HEOR & Evidence-Synthesis Consultancies Pharma & Life Sciences Government & Policy Academic Research Research Institutions Resources Research Glossary Blog Tools Case studies Help center Research Glossary Blog Tools Case s",
+   "query": "That appears to be a greeting rather than a research question. Please provide a research question you'd like me to break down into sub-questions.",
+   "verified": true
+  },
+  {
+   "title": "How to Write Research Questions: Steps & Examples",
+   "url": "https://www.researchprospect.com/how-to-write-research-questions/",
+   "domain": "researchprospect.com",
+   "excerpt": "Call +44 203 758 3459 info@researchprospect.com Login FAQs About us Company Team Careers Contact Ordering Process Reviews Offers Search Writing ◤ Dissertation & Thesis Long research writing projects Essay Services Short academic topic based writing Assignment Services Task based academic submissions Research Academic investigation and fact gathering Data Analysis Data collection & data interpretation PHD Doctoral level research and writing OUR EXPERTS CAN HELP WITH YOUR: Dissertation Outline Dissertation Proposal Dissertation Chapter Full Dissertation Write My Dissertation Thesis Writing Liter",
+   "query": "That appears to be a greeting rather than a research question. Please provide a research question you'd like me to break down into sub-questions.",
+   "verified": true
+  }
+ ]
+}

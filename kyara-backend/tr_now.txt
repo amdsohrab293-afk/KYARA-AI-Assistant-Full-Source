@@ -1,0 +1,179 @@
+[nvidia] {"ts": "2026-11-25T02:26:53", "event": "router_built", "router": "nvidia", "slots": 4, "distinct_keys": 4, "equal_priority": true}
+[nvidia] {"ts": "2026-11-25T02:26:54", "event": "success", "router": "nvidia", "priority": 1, "attempts": 1}
+PASS 1 tool definitions reach model - tools=56
+[nvidia] {"ts": "2026-11-25T02:26:55", "event": "success", "router": "nvidia", "priority": 1, "attempts": 1}
+[nvidia] {"ts": "2026-11-25T02:26:58", "event": "success", "router": "nvidia", "priority": 1, "attempts": 1}
+PASS 2 native tool_calls parsed - calls=1
+PASS 3 tool executed once and result returned - tool_msgs=1
+PASS 4 final response after tool
+[nvidia] {"ts": "2026-11-25T02:26:58", "event": "success", "router": "nvidia", "priority": 1, "attempts": 1}
+[nvidia] {"ts": "2026-11-25T02:27:01", "event": "success", "router": "nvidia", "priority": 1, "attempts": 1}
+PASS 5 multiple tools execute - ids=['call_a', 'call_b']
+[nvidia] {"ts": "2026-11-25T02:27:01", "event": "success", "router": "nvidia", "priority": 1, "attempts": 1}
+[nvidia] {"ts": "2026-11-25T02:27:03", "event": "success", "router": "nvidia", "priority": 1, "attempts": 1}
+[nvidia] {"ts": "2026-11-25T02:27:04", "event": "success", "router": "nvidia", "priority": 1, "attempts": 1}
+PASS 6 sequential rounds - rounds=3
+PASS 7 streaming tool-call chunks reconstruct - args={'a': 1}
+[nvidia] {"ts": "2026-11-25T02:27:06", "event": "success", "router": "nvidia", "priority": 1, "attempts": 1}
+[nvidia] {"ts": "2026-11-25T02:27:09", "event": "success", "router": "nvidia", "priority": 1, "attempts": 1}
+PASS 8 invalid JSON handled safely - content={"ok": false, "error": "invalid JSON arg
+[nvidia] {"ts": "2026-11-25T02:27:10", "event": "success", "router": "nvidia", "priority": 1, "attempts": 1}
+[nvidia] {"ts": "2026-11-25T02:27:11", "event": "success", "router": "nvidia", "priority": 1, "attempts": 1}
+PASS 9 unknown tool rejected - content={"ok": false, "error": "unknown tool 'pc
+PASS 10 side effect requires approval and denial cancels - pending=1 error=pc_whatsapp_send was not approved; the a
+PASS 11 duplicate side effect prevented - executed=1
+[nvidia] {"ts": "2026-11-25T02:27:12", "event": "success", "router": "nvidia", "priority": 1, "attempts": 1}
+[nvidia] {"ts": "2026-11-25T02:27:14", "event": "success", "router": "nvidia", "priority": 1, "attempts": 1}
+PASS 12 tool-call ids preserved
+[nvidia] {"ts": "2026-11-25T02:27:14", "event": "failover", "router": "nvidia", "priority": 1, "status": 503, "cooldown": 30.0}
+[nvidia] {"ts": "2026-11-25T02:27:16", "event": "success", "router": "nvidia", "priority": 2, "attempts": 2}
+PASS 13 failover preserves tool context - tools=56
+[nvidia] {"ts": "2026-11-25T02:27:20", "event": "success", "router": "nvidia", "priority": 2, "attempts": 1}
+[nvidia] {"ts": "2026-11-25T02:27:21", "event": "failover", "router": "nvidia", "priority": 2, "status": 503, "cooldown": 30.0}
+[nvidia] {"ts": "2026-11-25T02:27:22", "event": "success", "router": "nvidia", "priority": 3, "attempts": 2}
+PASS 14 provider failure after execution does not repeat - executed=1
+[nvidia] {"ts": "2026-11-25T02:27:22", "event": "success", "router": "nvidia", "priority": 3, "attempts": 1}
+[nvidia] {"ts": "2026-11-25T02:27:24", "event": "success", "router": "nvidia", "priority": 3, "attempts": 1}
+[nvidia] {"ts": "2026-11-25T02:27:27", "event": "success", "router": "nvidia", "priority": 3, "attempts": 1}
+[nvidia] {"ts": "2026-11-25T02:27:31", "event": "success", "router": "nvidia", "priority": 3, "attempts": 1}
+PASS 15 round limit stops safely - error=tool call limit reached after 4 rounds
+FAIL 16 every tool registered - missing=[] total=56
+PASS 17 tool schemas valid - bad=[]
+PASS 18 read-only tool executes without approval - percent=48
+PASS 19 approval grant executes action - ok=True
+PASS 20 approval timeout cancels safely - error=cloud_push was not approved; the action 
+PASS 21 cloud and gmail handlers wired to CLIs
+PASS 22 side-effect classification - readonly=44 sensitive=12
+FAIL 23 four categories assigned - counts={'READ_ONLY': 24, 'HARMLESS_REVERSIBLE': 24, 'SENSITIVE_SIDE_EFFECT': 7, 'DESTRUCTIVE_OR_FINANCIAL': 1} approval=['cloud_pull', 'cloud_push', 'cloud_sheets_export', 'cloud_sheets_upload', 'gmail_send', 'pc_system', 'pc_whatsapp_menu', 'pc_whatsapp_send']
+PASS 24 harmless actions never prompt - prompting=[]
+PASS 25 multi-task plan runs - statuses=['done', 'done', 'done'] msg=3 done, 0 failed, 0 skipped
+PASS 26 unknown dependency skipped - status=skipped
+PASS 27 planner routes multi-app - tasks=3
+PASS 28 planner resolves dependency - deps=[0]
+PASS 29 planner leaves sensitive to model - sensitive blocked
+PASS 30 planner leaves single action to fastpath - single action skipped
+PASS 31 planner emits only registered tools - names=['cloud_ls', 'cloud_pull']...
+PASS 32 youtube workflow parsed - bad=[]
+PASS 33 youtube plan routed - plan=['pc_youtube_play', 'pc_volume']
+PASS 34 no app-name misparse - tools=['pc_youtube_play', 'pc_volume']
+PASS 35 chrome plus youtube - plan=['pc_open_first', 'pc_open_first']
+PASS 36 youtube play harmless - category=HARMLESS_REVERSIBLE
+PASS 37 search does not play - tools=['pc_youtube_search']
+PASS 38 play uses playback - tools=['pc_youtube_play']
+PASS 39 write drafts only - tools=['pc_whatsapp_compose']
+PASS 40 send stays protected - tools=['pc_whatsapp_send']
+PASS 41 slow scroll is gradual - args={'title': 'YouTube', 'direction': 'down', 'steps': 2, 'delay': 1.2}
+PASS 42 vague play defers to model - plan=None
+PASS 43 scroll and search registered - total=56
+PASS 44 follow-up reuses context - plan=[('pc_youtube_play', {'query': 'believer'})]
+PASS 45 duplicate request executes once - calls=1 dup=False,True
+PASS 46 distinct action executes again - calls=2 dup=False
+PASS 47 side effect blocks fall-through - side=True read=False
+PASS 48 request id identifies retries - same=True distinct=True
+PASS 49 same request id executes once - calls=2
+PASS 50 text fallback still normalises - key=s|open youtube
+PASS 51 browser adapter resolves installed browsers - installed=['chrome', 'edge']
+PASS 52 unavailable browser reported honestly - Brave is not installed on this machine (checked 3 locations)
+PASS 53 open_url accepts a browser argument - props=['args', 'browser', 'url']
+PASS 54 youtube media tool registered - total=56
+PASS 55 media actions route to the adapter - unrouted=[]
+PASS 56 whatsapp reports pairing state - adapter reachable
+PASS 57 browser named in the command is honoured - chrome={'name': 'youtube', 'url': 'https://www.youtube.com', 'browser': 'chrome'}
+PASS 64 hinglish search routes to pc_browser - plan=[('pc_browser', {'action': 'search', 'browser': 'chrome', 'target': 'kesariya song', 'engine': 'google'})]
+PASS 65 hinglish browser prefix sets browser - plan=[('pc_open_first', {'name': 'youtube', 'url': 'https://www.youtube.com', 'browser': 'chrome'})]
+PASS 66 hinglish tab commands route to pc_browser - next={'action': 'next_tab', 'browser': 'chrome'} close={'action': 'close_tab', 'browser': 'chrome'}
+PASS 67 hinglish seek routes to pc_youtube_media - fwd={'action': 'forward', 'value': 10, 'browser': 'chrome'}
+PASS 68 hinglish refresh routes to pc_browser - plan=[('pc_browser', {'action': 'refresh', 'browser': 'chrome'})]
+PASS 58 pc_browser registered and harmless - total=56
+PASS 59 each browser has its own debugging port - ports={'chrome': 9222, 'edge': 9223, 'brave': 9224}
+PASS 60 unavailable browser is refused, not substituted - Brave is not installed on this machine (checked 3 locations); installe
+PASS 61 unknown browser action is rejected - unknown browser action 'nonsense'
+PASS 62 unknown search engine is rejected - unknown search engine 'altavista'; known: google, bing, duck
+PASS 63 unknown media action is rejected - unknown media action 'nonsense'
+PASS 69 desktop intent 'Kaunsi application active ' - [('pc_window', {'action': 'active'})]
+PASS 69 desktop intent 'Current window minimize ka' - [('pc_window', {'action': 'minimize'})]
+PASS 69 desktop intent 'Notepad maximize karo' - [('pc_window', {'action': 'maximize', 'title': 'notepad'})]
+PASS 69 desktop intent 'Chrome par switch karo' - [('pc_window', {'action': 'switch', 'title': 'chrome'})]
+PASS 69 desktop intent 'Notepad kholo' - [('pc_open_first', {'name': 'notepad'})]
+PASS 69 desktop intent 'Desktop folder open karo' - [('pc_explorer', {'args': ['open', 'desktop']})]
+PASS 69 desktop intent 'Alt Tab press karo' - [('pc_win_keys', {'keys': 'alt tab'})]
+PASS 69 desktop intent 'Ctrl A press karo' - [('pc_win_keys', {'keys': 'ctrl a'})]
+PASS 69 desktop intent 'Notepad mein Hello World l' - [('pc_win_type', {'title': 'notepad', 'text': 'hello world'})]
+PASS 69a open variant 'Open YouTube' - [('pc_open_first', {'name': 'youtube', 'url': 'https://www.youtube.com'})]
+PASS 69a open variant 'Kyara, open YouTube' - [('pc_open_first', {'name': 'youtube', 'url': 'https://www.youtube.com'})]
+PASS 69a open variant 'Hey Kyara open youtube' - [('pc_open_first', {'name': 'youtube', 'url': 'https://www.youtube.com'})]
+PASS 69a open variant 'can you open youtube' - [('pc_open_first', {'name': 'youtube', 'url': 'https://www.youtube.com'})]
+PASS 69a open variant 'open youtube please' - [('pc_open_first', {'name': 'youtube', 'url': 'https://www.youtube.com'})]
+PASS 69a open variant 'Open Youtube now' - [('pc_open_first', {'name': 'youtube', 'url': 'https://www.youtube.com'})]
+PASS 69a open variant 'Open YouTube for me' - [('pc_open_first', {'name': 'youtube', 'url': 'https://www.youtube.com'})]
+PASS 69a open variant 'youtube kholo' - [('pc_open_first', {'name': 'youtube', 'url': 'https://www.youtube.com'})]
+PASS 69b casual stays conversational 'how are you' - None
+PASS 69b casual stays conversational 'tell me a joke' - None
+PASS 69b casual stays conversational 'what is your name' - None
+PASS 70 pc_mouse and pc_window are registered - mouse=True window=True
+PASS 71 window and mouse are harmless, learn is read-only - window=HARMLESS_REVERSIBLE learn=READ_ONLY
+PASS 72 rule saved - saved rule 0897c05036cd
+PASS 73 rule survives reload - 1 rules
+PASS 74 matching rule retrieved - {'id': '0897c05036cd', 'mistake': 'opened Edge instead of Chrome', 'correct': 'always use Chrome', 'trigger': 'open browser', 'action': '', 'scope': 'global', 'active': True, 'confirmed': True, 'created': 1795602484.7384324, 'updated': 1795602484.7384324}
+PASS 75 unrelated command does not match - None
+PASS 76 temporary correction not saved - that sounds temporary, so it was not saved as a permanent rule
+PASS 77 rule updated - updated rule 0897c05036cd
+PASS 78 disabled rule not applied - None
+PASS 79 conflicting rules ask for clarification - two saved rules disagree; please confirm which one applies
+PASS 80 credentials refused - refusing to store a rule that contains a credential
+PASS 81 rule deleted - deleted rule 0897c05036cd
+PASS 82 saved rule rewrites a browser open - {'url': 'https://www.google.com', 'browser': 'chrome'}
+PASS 83 unrelated command ignores the rule - pc_open_first
+PASS 84 applied rule is reported - [{'id': 'a2f497f05ea1', 'correct': 'chrome'}]
+PASS 93 correction is split into wrong and right behaviour - {'trigger': '', 'mistake': 'edge', 'correct': 'chrome', 'action': 'pc_open_url'}
+PASS 94 structured rule stores its action - a3758ba5e58e
+PASS 95 resolver rewrites the browser centrally - {'url': 'https://example.com', 'browser': 'chrome'}
+PASS 96 explicit user choice beats the saved rule - {'url': 'https://x', 'browser': 'edge'}
+PASS 97 unrelated tool is untouched - no rule applied
+PASS 98 disabled rule is not applied - no rule applied
+PASS 99 re-enabled rule applies again - 1 rule(s)
+PASS 100 conflicting rules ask instead of guessing - two saved rules disagree about the browser; please confirm w
+PASS 101 rule cleanup leaves no browser rules - clean
+PASS 102 focus_window refuses a null handle - False
+PASS 103 focus_window refuses a bogus handle - False
+PASS 104 foreground() reports hwnd, pid and title - {'hwnd': 3211990, 'pid': 15472, 'title': 'Google - Google Chrome'}
+PASS 105 focus_window no longer trusts IsWindowVisible - verified foreground only
+PASS 106 desktop shell windows are not activation targets - Program Manager skipped
+PASS 107 shell windows are filtered from pid matches - filtered
+PASS 108 open_app never claims verified without activation - verified follows activation
+PASS 109 hosted windows are found by title - title fallback present
+PASS 110 rect helper rejects a zero-size box - valid box accepted
+PASS 111 rect helper rejects an empty rectangle - None
+PASS 112 rect helper rejects an inverted rectangle - None
+PASS 113 rect helper survives an unreadable rectangle - None
+PASS 114 rect centre is inside the rectangle - {'left': 10, 'top': 20, 'right': 110, 'bottom': 70, 'width': 100, 'height': 50, 'center_x': 60, 'center_y': 45}
+PASS 115 ocr status reports availability without raising - True
+PASS 116 ocr returns a graceful result when unavailable - image_missing
+PASS 117 ocr words inside a uia control are deduplicated - kept=1 dropped=1
+PASS 118 click on a harmless label stays harmless - HARMLESS_REVERSIBLE
+PASS 119 click on a payment control needs approval - DESTRUCTIVE_OR_FINANCIAL
+PASS 120 click on a delete control needs approval - DESTRUCTIVE_OR_FINANCIAL
+PASS 121 locate and screen tools are registered read-only - read-only
+FAIL 122 registry exposes 55 tools - 56
+PASS 123 guard refuses a missing window - stale
+PASS 124 guard refuses a point outside the window - outside
+PASS 125 guard refuses a changed hwnd - stale
+PASS 126 guard refuses a drifted rectangle - stale
+PASS 127 guard passes when the target is unchanged - None
+PASS 128 pc_win_click no longer advertises itself as harmless - side_effecting True
+PASS 129 read-only locate stays non side-effecting - False
+PASS 130 pc_mouse schema accepts a stale-coordinate guard - guard fields present
+PASS screen worker crash is reported, not raised - uia worker exited 5: no output
+PASS screen worker crash carries exit code - 5
+PASS screen worker malformed output is rejected - uia worker exited 0: no output
+PASS screen worker timeout is bounded - screen understanding timed out after 2s
+PASS container control does not swallow all OCR words - kept=1 dropped=0
+PASS word inside a real control is deduped - kept=0 dropped=1
+PASS missing window returns structured no_window - no window matching 'no-such-window-xyz'
+PASS screen reply names the window and size - Screen: Notepad (1366x768). visible text: Hello, World. controls: Text editor
+PASS screen reply includes real ocr text - Screen: Notepad (1366x768). visible text: Hello, World. controls: Text editor
+PASS empty screen result says so instead of inventing text - Screen: Notepad. no readable text or controls found
+PASS failed screen read reports the real error - screen understanding timed out after 150s
+PASS raw tool-call payload never becomes the reply - done
+
+150/153 tool-calling checks passed

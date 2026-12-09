@@ -1,0 +1,83 @@
+PASS 1 classify 'pause' -> control
+PASS 1 classify 'stop it' -> control
+PASS 1 classify 'ruko' -> control
+PASS 1 classify 'rok do' -> control
+PASS 1 classify 'chalu karo' -> control
+PASS 1 classify 'wapas shuru' -> control
+PASS 1 classify 'cancel' -> control
+PASS 1 classify 'rahad do' -> control
+PASS 1 classify 'open it' -> follow_up
+PASS 1 classify 'send this' -> follow_up
+PASS 1 classify 'do the same' -> follow_up
+PASS 1 classify 'second result' -> follow_up
+PASS 1 classify 'first one' -> follow_up
+PASS 1 classify 'also open chrome' -> follow_up
+PASS 1 classify 'and then close it' -> follow_up
+PASS 1 classify 'after that tell me' -> follow_up
+PASS 1 classify 'open chrome' -> new_task
+PASS 1 classify 'find papa' -> new_task
+PASS 1 classify 'what is the battery' -> new_task
+PASS 1 classify '' -> new_task
+PASS 2 chain ok
+PASS 2 chain marked
+PASS 2 chain dedupe text
+PASS 2 chain dedupe id
+PASS 2 chain queue_full
+PASS 2 next_chained fifo
+PASS 2 next_chained shrinks
+PASS 2 next_chained empty
+PASS 2 chain after drain
+[nvidia] {"ts": "2026-11-26T22:40:04", "event": "router_built", "router": "nvidia", "slots": 4, "distinct_keys": 4, "equal_priority": true}
+PASS 3 app importable
+PASS 3 new_task classification
+PASS 3 new_task queued
+PASS 3 follow_up classification
+PASS 3 follow_up chained
+PASS 3 control classification
+PASS 3 control paused
+PASS 3 control ok
+PASS 3 control resume
+PASS 3 control cancel
+PASS 3 task cancelled
+PASS 3 max chained bound
+PASS 4 pages non-empty
+PASS 4 every uri is ms-settings
+PASS 4 page home
+PASS 4 page display
+PASS 4 page sound
+PASS 4 page bluetooth
+PASS 4 page network
+PASS 4 page update
+PASS 4 page power
+PASS 4 page about
+PASS 4 page apps
+PASS 4 home uri
+PASS 5 pc_system lock sensitive
+PASS 5 pc_system sleep sensitive
+PASS 5 pc_system restart sensitive
+PASS 5 pc_system shutdown sensitive
+PASS 5 pc_system wifi sensitive
+PASS 5 pc_system bluetooth sensitive
+PASS 5 pc_system volume harmless
+PASS 5 pc_system volume_set harmless
+PASS 5 pc_system mute harmless
+PASS 5 pc_system unmute harmless
+PASS 5 pc_system brightness harmless
+PASS 5 pc_system brightness_set harmless
+PASS 5 pc_system taskmgr harmless
+PASS 5 pc_system shutdown_cancel harmless
+PASS 5 pc_system battery harmless
+PASS 5 pc_system status harmless
+PASS 5 pc_system unknown sensitive
+PASS 5 pc_open_first harmless
+PASS 5 pc_settings harmless
+PASS 6 ambiguous prefix returns None
+PASS 6 exact shortcut wins
+PASS 6 packaged entry found
+PASS 6 unique prefix resolves
+PASS 6 launch callable
+PASS 7 abacus site
+PASS 7 site opens app first
+PASS 7 site carries url
+PASS 7 unknown name stays pc_open_first
+task2: 81/81 checks passed

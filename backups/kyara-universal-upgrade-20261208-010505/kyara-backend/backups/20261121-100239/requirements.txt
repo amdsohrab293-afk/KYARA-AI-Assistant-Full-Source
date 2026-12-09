@@ -1,0 +1,5 @@
+fastapi
+uvicorn[standard]
+httpx
+# Optional: Pocket TTS with a cloned voice. Heavy (pulls torch).
+# pocket-tts

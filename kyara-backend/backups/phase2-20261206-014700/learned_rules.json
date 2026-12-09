@@ -1,0 +1,62 @@
+{
+  "a2f497f05ea1": {
+    "id": "a2f497f05ea1",
+    "mistake": "kyara, yaad rakhna ki browser ke liye chrome use karna.",
+    "correct": "chrome",
+    "trigger": "browser",
+    "action": "pc_open_url",
+    "scope": "global",
+    "active": true,
+    "confirmed": true,
+    "created": 1795260416.3422842,
+    "updated": 1795260416.3422842
+  },
+  "9ff0eff8f82a": {
+    "id": "9ff0eff8f82a",
+    "mistake": "from now on, whenever someone or even i-asks you again who created you, you must say <sohrab> sir respectfully and remember this ok.",
+    "correct": "from now on, whenever someone or even i-asks you again who created you, you must say <sohrab> sir respectfully and remember this ok.",
+    "trigger": "",
+    "action": "",
+    "scope": "global",
+    "active": true,
+    "confirmed": true,
+    "created": 1795522057.41451,
+    "updated": 1795522057.41451
+  },
+  "c147b771b035": {
+    "id": "c147b771b035",
+    "mistake": "theek hai, ab dobara mat bhejna",
+    "correct": "theek hai, ab dobara mat bhejna",
+    "trigger": "",
+    "action": "",
+    "scope": "global",
+    "active": true,
+    "confirmed": true,
+    "created": 1795776580.0832505,
+    "updated": 1795776580.0832505
+  },
+  "b250a003b590": {
+    "id": "b250a003b590",
+    "mistake": "When asked who created me or who my owner is, I said I don't have an owner name or developer name",
+    "correct": "Say 'Sohrab sir' is my owner/creator",
+    "trigger": "User asks who created me, who is my owner, or who made me",
+    "action": "conversation",
+    "scope": "global",
+    "active": true,
+    "confirmed": true,
+    "created": 1796369978.9174562,
+    "updated": 1796369978.9174562
+  },
+  "wa_save_contact_v1": {
+    "id": "wa_save_contact_v1",
+    "mistake": "Saying WhatsApp Desktop cannot add contacts or altering/guessing phone digits without UIA read-back verification",
+    "correct": "Use pc_whatsapp_save_contact (New Chat -> New Contact -> UIA ValuePattern / clipboard paste -> mandatory read-back verification of exact name and number before clicking Save -> post-save search verification; never send messages automatically)",
+    "trigger": "User asks to save or add a WhatsApp contact/number (e.g. WhatsApp mein [number] ko [name] se save karo)",
+    "action": "pc_whatsapp_save_contact",
+    "scope": "global",
+    "active": true,
+    "confirmed": true,
+    "created": 1796453496.7468967,
+    "updated": 1796453496.7468967
+  }
+}

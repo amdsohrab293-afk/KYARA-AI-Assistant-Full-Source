@@ -1,0 +1,41 @@
+PASS 1 value returned
+PASS 1 task_started published
+PASS 1 task_done completed
+PASS 1 active cleared
+PASS 1 history has one entry
+PASS 2 one step recorded
+PASS 2 step done
+PASS 2 step detail kept
+PASS 3 awaiting_approval published
+PASS 3 category carried
+PASS 3 policy gates whatsapp send
+PASS 4 pause ok
+PASS 4 status paused
+PASS 4 gate blocks while paused
+PASS 4 resume ok
+PASS 4 gate passes after resume
+PASS 4 gate raises after cancel
+PASS 5 cancel ok
+PASS 5 runner stopped
+PASS 5 no active task
+PASS 5 history cancelled
+PASS 5 task_done cancelled event
+PASS 6 enqueue ok
+PASS 6 duplicate_recent
+PASS 6 rid first
+PASS 6 rid duplicate
+PASS 6 queue_full
+PASS 6 drain fifo
+PASS 6 drain empties
+PASS 6 enqueue after drain
+PASS 7 plan ok
+PASS 7 pc_doctor step done
+PASS 8 first finish transitions
+PASS 8 second finish ignored
+PASS 8 stays completed
+PASS 8 cancel then finish ignored
+PASS 8 stays cancelled
+PASS 9 three events
+PASS 9 cursor advanced
+PASS 9 no new events
+task engine: 40/40 checks passed

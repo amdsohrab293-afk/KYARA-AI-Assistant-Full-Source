@@ -1,0 +1,28 @@
+{
+	"Version": 3,
+	"FileReferences": {
+		"Moc": "Kyara_Final-Project.moc3",
+		"Textures": [
+			"Kyara_Final-Project.1024/texture_00.png"
+		],
+		"Physics": "Kyara_Final-Project.physics3.json",
+		"DisplayInfo": "Kyara_Final-Project.cdi3.json"
+	},
+	"Groups": [
+		{
+			"Target": "Parameter",
+			"Name": "EyeBlink",
+			"Ids": [
+				"ParamEyeROpen",
+				"ParamEyeLOpen"
+			]
+		},
+		{
+			"Target": "Parameter",
+			"Name": "LipSync",
+			"Ids": [
+				"ParamMouthOpenY"
+			]
+		}
+	]
+}

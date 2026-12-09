@@ -1,0 +1,306 @@
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+import time
+import winreg
+from pathlib import Path
+from typing import Any
+
+from .util import fail, ok, require_force, require_windows
+
+START_MENU_DIRS = (
+    Path("C:/ProgramData/Microsoft/Windows/Start Menu/Programs"),
+    Path(os.environ.get("APPDATA", "")) / "Microsoft/Windows/Start Menu/Programs",
+)
+APP_PATH_KEYS = (
+    (winreg.HKEY_LOCAL_MACHINE, r"Software\Microsoft\Windows\CurrentVersion\App Paths"),
+    (winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\App Paths"),
+)
+CACHE: dict[str, dict[str, Any]] = {}
+
+
+def _shortcuts() -> dict[str, Path]:
+    found: dict[str, Path] = {}
+    for root in START_MENU_DIRS:
+        if not root.is_dir():
+            continue
+        for path in root.rglob("*.lnk"):
+            key = path.stem.lower()
+            found.setdefault(key, path)
+    return found
+
+
+def _app_paths() -> dict[str, str]:
+    found: dict[str, str] = {}
+    for hive, subkey in APP_PATH_KEYS:
+        try:
+            with winreg.OpenKey(hive, subkey) as key:
+                count = winreg.QueryInfoKey(key)[0]
+                for index in range(count):
+                    name = winreg.EnumKey(key, index)
+                    try:
+                        with winreg.OpenKey(key, name) as entry:
+                            target, _ = winreg.QueryValueEx(entry, "")
+                    except OSError:
+                        continue
+                    if isinstance(target, str) and target:
+                        found.setdefault(name.lower(), target)
+        except OSError:
+            continue
+    return found
+
+
+def build_cache() -> dict[str, dict[str, Any]]:
+    if CACHE:
+        return CACHE
+    for name, path in _shortcuts().items():
+        CACHE[name] = {"kind": "shortcut", "target": str(path)}
+    for name, target in _app_paths().items():
+        CACHE.setdefault(name, {"kind": "apppath", "target": target})
+    return CACHE
+
+
+def resolve(name: str) -> dict[str, Any] | None:
+    key = name.strip().lower()
+    if not key:
+        return None
+    if key.endswith(".exe") and Path(key).is_file():
+        return {"kind": "path", "target": str(Path(name).resolve())}
+    found = shutil.which(name)
+    if found:
+        return {"kind": "path", "target": found}
+    if not key.endswith(".exe"):
+        found = shutil.which(f"{name}.exe")
+        if found:
+            return {"kind": "path", "target": found}
+    cache = build_cache()
+    if key in cache:
+        return dict(cache[key])
+    if f"{key}.exe" in cache:
+        return dict(cache[f"{key}.exe"])
+    for cached_name, entry in cache.items():
+        if cached_name.startswith(key):
+            return dict(entry)
+    return None
+
+
+def _processes(name: str) -> list[Any]:
+    import psutil
+
+    wanted = name.strip().lower()
+    if wanted.endswith(".exe"):
+        wanted = wanted[:-4]
+    matches = []
+    for proc in psutil.process_iter(["pid", "name"]):
+        proc_name = (proc.info.get("name") or "").lower()
+        if proc_name.endswith(".exe"):
+            proc_name = proc_name[:-4]
+        if proc_name == wanted:
+            matches.append(proc)
+    return matches
+
+
+def _windows_for_pids(pids: set[int]) -> list[tuple[int, str]]:
+    import win32gui
+    import win32process
+
+    found: list[tuple[int, str]] = []
+
+    def callback(hwnd: int, _extra: Any) -> bool:
+        if win32gui.IsWindowVisible(hwnd):
+            title = win32gui.GetWindowText(hwnd)
+            if title and win32process.GetWindowThreadProcessId(hwnd)[1] in pids:
+                found.append((hwnd, title))
+        return True
+
+    win32gui.EnumWindows(callback, None)
+    return found
+
+
+def _activate_window(hwnd: int) -> None:
+    import win32con
+    import win32gui
+
+    win32gui.ShowWindow(hwnd, win32con.SW_RESTORE)
+    try:
+        win32gui.SetForegroundWindow(hwnd)
+    except Exception:
+        win32gui.BringWindowToTop(hwnd)
+
+
+def open_app(args: list[str], ctx: dict[str, Any]) -> dict[str, Any]:
+    guard = require_windows()
+    if guard:
+        return guard
+    if not args:
+        return fail("usage: app open NAME")
+    name = " ".join(args)
+    if ctx.get("dry_run"):
+        return ok(f"dry-run: would open {name}", app=name, dry_run=True)
+    running = _processes(name)
+    if running:
+        windows = _windows_for_pids({proc.pid for proc in running})
+        if windows:
+            _activate_window(windows[0][0])
+            return ok(
+                f"{name} already running, activated {windows[0][1]!r}",
+                app=name,
+                pid=running[0].pid,
+                activated=True,
+            )
+        return ok(f"{name} already running (pid {running[0].pid})", app=name, pid=running[0].pid)
+    entry = resolve(name)
+    if not entry:
+        return fail(f"could not resolve app {name!r} (process, PATH, Start Menu, App Paths)")
+    target = entry["target"]
+    try:
+        if entry["kind"] == "shortcut":
+            os.startfile(target)
+        else:
+            subprocess.Popen([target], close_fds=True)
+    except OSError as exc:
+        return fail(f"failed to launch {name!r} from {target}: {exc}")
+    deadline = time.time() + 10
+    while time.time() < deadline:
+        running = _processes(name)
+        if running:
+            return ok(
+                f"opened {name} (pid {running[0].pid}) via {entry['kind']}",
+                app=name,
+                pid=running[0].pid,
+                source=entry["kind"],
+                target=target,
+            )
+        time.sleep(0.25)
+    return ok(f"launched {name} via {entry['kind']} ({target})", app=name, source=entry["kind"], target=target)
+
+
+def quit_app(args: list[str], ctx: dict[str, Any]) -> dict[str, Any]:
+    guard = require_windows()
+    if guard:
+        return guard
+    if not args:
+        return fail("usage: app quit NAME [--force]")
+    name = " ".join(args)
+    force = bool(ctx.get("force"))
+    if ctx.get("dry_run"):
+        return ok(f"dry-run: would quit {name}", app=name, dry_run=True, force=force)
+    running = _processes(name)
+    if not running:
+        return fail(f"{name} is not running")
+    import win32con
+    import win32gui
+
+    pids = {proc.pid for proc in running}
+    windows = _windows_for_pids(pids)
+    window_deadline = time.time() + 5
+    while not windows and time.time() < window_deadline:
+        time.sleep(0.25)
+        windows = _windows_for_pids(pids)
+    for hwnd, _title in windows:
+        try:
+            win32gui.PostMessage(hwnd, win32con.WM_CLOSE, 0, 0)
+        except Exception:
+            continue
+    deadline = time.time() + 8
+    while time.time() < deadline:
+        if not any(proc.is_running() for proc in running):
+            return ok(f"quit {name} gracefully", app=name, forced=False, pids=sorted(pids))
+        time.sleep(0.25)
+    if not force:
+        return fail(
+            f"{name} did not close within 8s; rerun with --force to terminate it",
+            app=name,
+            pids=sorted(pids),
+        )
+    for proc in running:
+        try:
+            proc.terminate()
+        except Exception:
+            continue
+    deadline = time.time() + 5
+    while time.time() < deadline:
+        if not any(proc.is_running() for proc in running):
+            return ok(f"force-terminated {name}", app=name, forced=True, pids=sorted(pids))
+        time.sleep(0.25)
+    for proc in running:
+        try:
+            proc.kill()
+        except Exception:
+            continue
+    return ok(f"force-killed {name}", app=name, forced=True, pids=sorted(pids))
+
+
+def activate_app(args: list[str], ctx: dict[str, Any]) -> dict[str, Any]:
+    guard = require_windows()
+    if guard:
+        return guard
+    if not args:
+        return fail("usage: app activate NAME")
+    name = " ".join(args)
+    if ctx.get("dry_run"):
+        return ok(f"dry-run: would activate {name}", app=name, dry_run=True)
+    running = _processes(name)
+    if not running:
+        return fail(f"{name} is not running")
+    windows = _windows_for_pids({proc.pid for proc in running})
+    if not windows:
+        return fail(f"{name} is running but has no visible window")
+    _activate_window(windows[0][0])
+    return ok(f"activated {windows[0][1]!r}", app=name, title=windows[0][1], hwnd=windows[0][0])
+
+
+def front(args: list[str], ctx: dict[str, Any]) -> dict[str, Any]:
+    guard = require_windows()
+    if guard:
+        return guard
+    import psutil
+    import win32gui
+    import win32process
+
+    hwnd = win32gui.GetForegroundWindow()
+    title = win32gui.GetWindowText(hwnd)
+    pid = win32process.GetWindowThreadProcessId(hwnd)[1]
+    try:
+        process = psutil.Process(pid).name()
+    except Exception:
+        process = "unknown"
+    return ok(f"front window {title!r} ({process}, pid {pid})", title=title, process=process, pid=pid)
+
+
+def running(args: list[str], ctx: dict[str, Any]) -> dict[str, Any]:
+    guard = require_windows()
+    if guard:
+        return guard
+    if not args:
+        return fail("usage: app running NAME")
+    name = " ".join(args)
+    matches = _processes(name)
+    if not matches:
+        return ok(f"{name} is not running", app=name, running=False, pids=[])
+    return ok(
+        f"{name} is running (pids {', '.join(str(proc.pid) for proc in matches)})",
+        app=name,
+        running=True,
+        pids=[proc.pid for proc in matches],
+    )
+
+
+def dispatch(args: list[str], ctx: dict[str, Any]) -> dict[str, Any]:
+    if not args:
+        return fail("usage: app open|quit|activate|front|running")
+    action = args[0].lower()
+    rest = args[1:]
+    if action == "open":
+        return open_app(rest, ctx)
+    if action == "quit":
+        return quit_app(rest, ctx)
+    if action == "activate":
+        return activate_app(rest, ctx)
+    if action == "front":
+        return front(rest, ctx)
+    if action == "running":
+        return running(rest, ctx)
+    return fail(f"unknown app action {action!r}")

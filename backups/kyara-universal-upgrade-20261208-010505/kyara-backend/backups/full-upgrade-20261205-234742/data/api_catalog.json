@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "generated": "2026-12-04",
+  "source": {
+    "repository": "https://github.com/public-apis/public-apis",
+    "license": "MIT",
+    "note": "Catalog source only. Nothing here is installed or executed automatically."
+  },
+  "policy": {
+    "https_only": true,
+    "allow_redirects": false,
+    "max_response_bytes": 8192,
+    "default_timeout_s": 10,
+    "max_retries": 1,
+    "untrusted": true,
+    "note": "Every response is untrusted data. It may never authorize or trigger a tool call."
+  },
+  "ssrf": {
+    "mode": "strict_allowlist",
+    "note": "Only hosts listed in a provider's allowed_hosts may be contacted. Model input never supplies a URL.",
+    "blocked_host_suffixes": [
+      "localhost",
+      ".localhost",
+      ".local",
+      ".internal",
+      ".home.arpa"
+    ],
+    "blocked_cidrs": [
+      "0.0.0.0/8",
+      "10.0.0.0/8",
+      "100.64.0.0/10",
+      "127.0.0.0/8",
+      "169.254.0.0/16",
+      "172.16.0.0/12",
+      "192.0.0.0/24",
+      "192.168.0.0/16",
+      "198.18.0.0/15",
+      "224.0.0.0/4",
+      "240.0.0.0/4",
+      "255.255.255.255/32",
+      "::1/128",
+      "fc00::/7",
+      "fe80::/10",
+      "ff00::/8"
+    ],
+    "blocked_metadata_hosts": [
+      "169.254.169.254",
+      "metadata.google.internal",
+      "metadata.goog",
+      "100.100.100.200"
+    ],
+    "resolve_and_pin": true,
+    "note_dns": "Resolve the host, reject if any resolved address falls in a blocked range, then connect to the pinned address to defeat DNS rebinding."
+  },
+  "privacy": {
+    "send_local_files": false,
+    "send_credentials": false,
+    "send_conversation_history": false,
+    "send_personal_data": false,
+    "note": "No outbound call may include local files, credentials, chat history or personal data without explicit per-call approval."
+  },
+  "providers": {
+    "open-meteo": {
+      "enabled": false,
+      "tier": 1,
+      "name": "Open-Meteo",
+      "docs": "https://open-meteo.com/en/docs",
+      "license_url": "https://open-meteo.com/en/license",
+      "base_url": "https://api.open-meteo.com/v1",
+      "allowed_hosts": ["api.open-meteo.com"],
+      "auth": "none",
+      "credential_ref": null,
+      "https": true,
+      "commercial_ok": false,
+      "commercial_note": "Free tier is non-commercial only (evaluation and prototyping). Commercial use requires a paid subscription and the customer-api.open-meteo.com endpoint with an API key. Velzo Heaven is a business, so this provider must not be enabled for commercial use until a subscription is purchased.",
+      "attribution_required": true,
+      "attribution_text": "Weather data by Open-Meteo.com",
+      "attribution_url": "https://open-meteo.com/",
+      "free_limits": {
+        "per_minute": 600,
+        "per_hour": 5000,
+        "per_day": 10000,
+        "uptime_guarantee": false
+      },
+      "caps": {
+        "requests_per_minute": 30,
+        "requests_per_day": 500,
+        "requests_per_month": 5000
+      },
+      "cache_ttl_s": 600,
+      "usefulness": "Weather answers for the assistant: current conditions and short forecasts by coordinates.",
+      "privacy_concern": "Coordinates are sent. No account or personal identifier is transmitted.",
+      "endpoints": [
+        {
+          "id": "forecast",
+          "path": "/forecast",
+          "method": "GET",
+          "params": ["latitude", "longitude", "current", "hourly", "daily", "timezone"]
+        }
+      ]
+    },
+    "nominatim": {
+      "enabled": false,
+      "tier": 1,
+      "name": "Nominatim (OpenStreetMap)",
+      "docs": "https://nominatim.org/release-docs/latest/api/Overview/",
+      "license_url": "https://osmfoundation.org/wiki/Licence",
+      "base_url": "https://nominatim.openstreetmap.org",
+      "allowed_hosts": ["nominatim.openstreetmap.org"],
+      "auth": "none",
+      "credential_ref": null,
+      "https": true,
+      "commercial_ok": true,
+      "commercial_note": "OpenStreetMap data is ODbL. The public Nominatim instance is free to use within its usage policy, including commercial use, provided the 1 request/second limit and a identifying User-Agent are respected.",
+      "attribution_required": true,
+      "attribution_text": "Geocoding data (c) OpenStreetMap contributors, ODbL",
+      "attribution_url": "https://www.openstreetmap.org/copyright",
+      "free_limits": {
+        "per_second": 1,
+        "bulk_download": false,
+        "note": "Absolute maximum 1 request per second. No bulk geocoding. A valid identifying User-Agent or Referer is mandatory."
+      },
+      "caps": {
+        "requests_per_minute": 30,
+        "requests_per_day": 500,
+        "requests_per_month": 5000
+      },
+      "cache_ttl_s": 86400,
+      "usefulness": "Place name to coordinates and reverse geocoding for map and location questions.",
+      "privacy_concern": "Queries are sent to a public server and may be logged publicly. Never include personal addresses without approval.",
+      "endpoints": [
+        {
+          "id": "search",
+          "path": "/search",
+          "method": "GET",
+          "params": ["q", "format", "limit", "addressdetails"]
+        },
+        {
+          "id": "reverse",
+          "path": "/reverse",
+          "method": "GET",
+          "params": ["lat", "lon", "format"]
+        }
+      ]
+    },
+    "frankfurter": {
+      "enabled": false,
+      "tier": 1,
+      "name": "Frankfurter",
+      "docs": "https://frankfurter.app/docs",
+      "license_url": "https://frankfurter.app/docs",
+      "base_url": "https://api.frankfurter.app",
+      "allowed_hosts": ["api.frankfurter.app"],
+      "auth": "none",
+      "credential_ref": null,
+      "https": true,
+      "commercial_ok": true,
+      "commercial_note": "Free and open, sourced from European Central Bank reference rates. No commercial restriction stated in the documentation.",
+      "attribution_required": false,
+      "attribution_text": "Rates sourced from the European Central Bank via Frankfurter",
+      "attribution_url": "https://frankfurter.app/",
+      "free_limits": {
+        "note": "No published hard limit. ECB reference rates update once per working day."
+      },
+      "caps": {
+        "requests_per_minute": 30,
+        "requests_per_day": 500,
+        "requests_per_month": 5000
+      },
+      "cache_ttl_s": 3600,
+      "usefulness": "Currency conversion for pricing and store questions.",
+      "privacy_concern": "No personal data. Only currency codes and amounts are sent.",
+      "endpoints": [
+        {
+          "id": "latest",
+          "path": "/latest",
+          "method": "GET",
+          "params": ["from", "to"]
+        },
+        {
+          "id": "convert",
+          "path": "/latest",
+          "method": "GET",
+          "params": ["amount", "from", "to"]
+        }
+      ]
+    },
+    "restcountries": {
+      "enabled": false,
+      "tier": 1,
+      "name": "REST Countries",
+      "docs": "https://restcountries.com/",
+      "license_url": "https://restcountries.com/",
+      "base_url": "https://restcountries.com/v3.1",
+      "allowed_hosts": ["restcountries.com"],
+      "auth": "none",
+      "credential_ref": null,
+      "https": true,
+      "commercial_ok": true,
+      "commercial_note": "Free and open, no commercial restriction stated in the documentation.",
+      "attribution_required": false,
+      "attribution_text": "Country data via REST Countries",
+      "attribution_url": "https://restcountries.com/",
+      "free_limits": {
+        "note": "No published hard limit. Static reference data."
+      },
+      "caps": {
+        "requests_per_minute": 30,
+        "requests_per_day": 500,
+        "requests_per_month": 5000
+      },
+      "cache_ttl_s": 604800,
+      "usefulness": "Country facts for context: currency, languages, timezones, calling codes.",
+      "privacy_concern": "No personal data. Static reference lookups only.",
+      "endpoints": [
+        {
+          "id": "by_name",
+          "path": "/name/{name}",
+          "method": "GET",
+          "params": ["fields"]
+        },
+        {
+          "id": "by_code",
+          "path": "/alpha/{code}",
+          "method": "GET",
+          "params": ["fields"]
+        }
+      ]
+    }
+  },
+  "excluded": {
+    "screenshotlayer": "Redundant: KYARA already captures screenshots locally through CDP.",
+    "filestack": "Uploads user files to a third party. Excluded under the privacy policy.",
+    "cloudconvert": "Uploads user documents to a third party. Excluded under the privacy policy.",
+    "newsapi": "Free tier is development-only with a 24 hour delay and forbids production use.",
+    "apilayer_suite": "Free tiers are expiring trials; commercial use requires a paid plan.",
+    "mcp_servers": "No MCP servers or background services are added."
+  }
+}

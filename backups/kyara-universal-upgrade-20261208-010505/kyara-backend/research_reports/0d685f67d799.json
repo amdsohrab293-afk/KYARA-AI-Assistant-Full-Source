@@ -1,0 +1,85 @@
+{
+ "id": "0d685f67d799",
+ "question": "Research: what is the capital of Japan and its population?",
+ "mode": "deep",
+ "ts": "2026-11-24T10:15:38",
+ "report": "**Research Report: Capital of Japan and Its Population**\n\n---\n\n### Executive Summary\nJapan's capital is Tokyo, a status it has held since 1868 when the city was renamed from Edo and the Emperor established his seat there. The most recent population estimate for Tokyo (2026) is approximately 14.26 million residents, making it Japan's largest city and the 18th most populous city globally.\n\n---\n\n### Key Findings\n| Aspect | Detail | Source |\n|--------|--------|--------|\n| **Capital city** | Tokyo | [1] |\n| **Year capital status established** | 1868 (renamed from Edo) | [1] |\n| **Population (2026 estimate)** | 14,264,798 residents | [3] |\n| **National ranking** | #1 largest city in Japan (of 360) | [3] |\n| **Global ranking** | #18 among world's most populated cities | [3] |\n\n---\n\n### Detailed Analysis\n\n#### Capital of Japan\nTokyo has been Japan's capital since 1868, following the Meiji Restoration when the Emperor moved his seat from Kyoto to Edo, which was subsequently renamed Tokyo (\"Eastern Capital\"). Historically, Japan has had multiple capital cities, including Kashiwabara (first capital under Emperor Jimmu) and Nagaoka-Kyo (784‑794) [1].\n\n#### Population of Tokyo\nThe most specific and recent population figure available in the provided sources is from **citypopulationdata.com**, which reports a 2026 estimate of **14,264,798 residents** for Tokyo proper [3]. This figure places Tokyo as the largest city in Japan and the 18th largest globally.\n\nThe **World Population Review** page for Tokyo (source [2]) is cited as a population source, but the excerpt supplied does not contain the actual population number—only site navigation and metadata. Therefore, the concrete figure comes solely from source [3].\n\nSource [4] (tokyobureau.com) appears to be a directory/guide site; the excerpt does not include a clear population statistic.\n\n---\n\n### Conflicting Evidence and Limitations\n- **Single population data point**: Only one source ([3]) provides a specific 2026 population figure. No other source in the set offers a comparable or contradictory number for the same year.\n- **Missing data from World Population Review**: Source [2] is a known population-data aggregator, but the excerpt lacks the actual population value, preventing cross‑validation.\n- **Boundary definitions unclear**: None of the excerpts specify whether the population refers to the 23 special wards, the Tokyo Metropolis (including outlying islands), or the Greater Tokyo Area. This ambiguity affects comparability with other datasets.\n- **Date uncertainty**: All sources are listed with “date unknown”; the 2026 figure from [3] may be a projection rather than an official census count.\n\n---\n\n### Conclusion\nTokyo is unequivocally the capital of Japan, a position held continuously since 1868 [1]. The best available population estimate from the provided materials is **14,264,798 (2026)** for the city of Tokyo [3], making it Japan’s most populous city and the 18th largest worldwide. However, the absence of corroborating figures from other cited sources and the lack of clarity on geographic boundaries mean this number should be treated as a single‑source estimate pending verification from official Japanese statistics (e.g., Statistics Bureau of Japan) or multiple independent demographic databases.",
+ "sources": [
+  {
+   "n": 1,
+   "title": "What Is The Capital Of Japan?",
+   "domain": "worldatlas.com",
+   "url": "https://www.worldatlas.com/articles/what-is-the-capital-of-japan.html",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 2,
+   "title": "Tokyo Population 2026chevronchevronchevron",
+   "domain": "worldpopulationreview.com",
+   "url": "https://worldpopulationreview.com/cities/japan/tokyo",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 3,
+   "title": "Tokyo Population 2026 — 14,264,798 People | Growth & Area",
+   "domain": "citypopulationdata.com",
+   "url": "https://citypopulationdata.com/city/tokyo-japan",
+   "published": "",
+   "verified": true
+  },
+  {
+   "n": 4,
+   "title": "Tokyo, Japan Population by Boundary | Tokyo Bureau",
+   "domain": "tokyobureau.com",
+   "url": "https://www.tokyobureau.com/2026/japan-population-tokyo",
+   "published": "",
+   "verified": true
+  }
+ ],
+ "inaccessible": [
+  "https://en.wikipedia.org/wiki/Capital_of_Japan",
+  "https://www.britannica.com/question/What-is-the-capital-of-Japan",
+  "https://en.wikipedia.org/wiki/Japan",
+  "https://en.wikipedia.org/wiki/Demographics_of_Tokyo",
+  "https://en.wikipedia.org/wiki/Greater_Tokyo_Area",
+  "https://en.wikipedia.org/wiki/Demographics_of_Tokyo"
+ ],
+ "searches": 3,
+ "pages": 10,
+ "notes": [
+  {
+   "title": "What Is The Capital Of Japan?",
+   "url": "https://www.worldatlas.com/articles/what-is-the-capital-of-japan.html",
+   "domain": "worldatlas.com",
+   "excerpt": "What Is The Capital Of Japan? Shibuya Crossing, Tokyo, is one of the world's busiest. Tokyo is the capital city of Japan , a title the city has held since 1868 after it was renamed from Edo. Historically, the city became the country’s capital after the then Emperor established his seat of authority in the city. The first capital city in Japan’s history was Kashiwabara established during the reign of Japan’s first emperor, Emperor Jimmu. Over the course of its long history, Japan has had numerous cities serving as its capital. Nagaoka-Kyo (784-794) Nagaoka-Kyo was established as the capital cit",
+   "query": "What is the capital city of Japan",
+   "verified": true
+  },
+  {
+   "title": "Tokyo Population 2026chevronchevronchevron",
+   "url": "https://worldpopulationreview.com/cities/japan/tokyo",
+   "domain": "worldpopulationreview.com",
+   "excerpt": "World Population Review Search the site Data by Location Continents Countries World Cities US States US Counties US Cities ZIP Codes Ranking & Comparison Agriculture 204 Crime/Safety 89 Culture 560 Economics 397 Education 83 Environment 250 Facts/Trivia 261 Flags 27 Geography 241 Health 324 History 78 Infrastructure 111 Law 547 Manufacturing 100 Military 52 Politics 380 Population 348 Sports 78 Tech/Business 240 Travel 88 New: How Many People Died Accidents & Attacks Dangerous Places Wars View all articles Methodology Tools Random ZIP Code Generator Random State Generator What County Am I In? ",
+   "query": "What is the current population of Tokyo",
+   "verified": true
+  },
+  {
+   "title": "Tokyo Population 2026 — 14,264,798 People | Growth & Area",
+   "url": "https://citypopulationdata.com/city/tokyo-japan",
+   "domain": "citypopulationdata.com",
+   "excerpt": "Skip to main content City Population Data Cities Countries Largest Cities Home › Cities › Japan › Tokyo Population of Tokyo, Japan Megacity with 14,264,798 residents in Tokyo, Japan. 14,264,798 Residents (2026) #18 World Ranking #1 In Japan (of 360) About Tokyo Tokyo is a megacity located in Japan, in the Tokyo region.\n            According to the latest available data (2026), the population of Tokyo is approximately 14,264,798 residents, making it\n                            the largest city in Japan. Globally, Tokyo ranks #18 among the world's most populated cities.\n                         ",
+   "query": "What is the current population of Tokyo",
+   "verified": true
+  },
+  {
+   "title": "Tokyo, Japan Population by Boundary | Tokyo Bureau",
+   "url": "https://www.tokyobureau.com/2026/japan-population-tokyo",
+   "domain": "tokyobureau.com",
+   "excerpt": "Neighborhood bases, station exits, and compact Tokyo days Search 79 entries · 0 scored · 12 sections · revised 2026-11-03 Directory Itineraries Japanese Culture Symbolism And Sensory Guides Neighborhoods Product Specifications And Buying Guides Rail Tokyo About Contact Jump B C E G H I J K M N P R S T U W All Home › Directory Index sections Itineraries 1 Japanese Culture Symbolism And Sensory Guides 4 Neighborhoods 1 Product Specifications And Buying Guides 1 Rail 1 Tokyo 30 Tokyo Activities Wellness And Entertainment 6 Tokyo Food And Dining 8 Tokyo Neighborhoods And Itineraries 7 Tokyo Parks ",
+   "query": "What is the current population of Tokyo",
+   "verified": true
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+# Secrets and local state — never commit.
+.env
+.env.*
+!.env.example
+*.log
+logs/
+telegram.lock
+sessions.json
+voices/
+__pycache__/
+*.pyc
+.venv/

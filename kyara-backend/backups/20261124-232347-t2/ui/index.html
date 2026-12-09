@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kyara</title>
+<link rel="stylesheet" href="styles.css?v=research1">
+<script src="/live2d/live2dcubismcore.min.js"></script>
+</head>
+<body>
+  <div id="scene">
+    <div id="glow"></div>
+    <canvas id="kyara"></canvas>
+
+    <div id="status" data-state="idle">
+      <span id="statusDot"></span>
+      <span id="statusText">idle</span>
+    </div>
+
+    <div id="reply"></div>
+
+    <div id="dock" aria-hidden="true">
+      <button id="zoomOut" class="ctl" title="Zoom out (-)">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+      </button>
+      <span id="zoomLabel">100%</span>
+      <button id="zoomIn" class="ctl" title="Zoom in (+)">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <span class="sep"></span>
+      <button id="reset" class="ctl" title="Reset zoom (0)">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+      </button>
+      <button id="lock" class="ctl" title="Lock / unlock (L)">
+        <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      </button>
+      <button id="full" class="ctl" title="Full screen (F)">
+        <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5"/></svg>
+      </button>
+      <span class="sep"></span>
+      <select id="micLang" class="ctl" title="Microphone language" aria-label="microphone language">
+        <option value="en-IN">en-IN</option>
+        <option value="hi-IN">hi-IN</option>
+      </select>
+      <button id="voice" class="ctl on" title="Voice output (V)">
+        <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>
+      </button>
+    </div>
+
+    <form id="ask" autocomplete="off">
+      <span id="askDot"></span>
+      <input id="say" type="text" placeholder="ask kyara" spellcheck="false">
+      <button id="mic" class="askBtn" type="button" title="Speak to Kyara (M)" aria-label="microphone">
+        <svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+      </button>
+      <button id="send" class="askBtn send" type="submit" title="Send (Enter)" aria-label="send">
+        <svg viewBox="0 0 24 24"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+
+    <div id="hudClock">
+      <div id="clockTime">--:--:--</div>
+      <div id="clockDate">---</div>
+      <div id="clockZone">---</div>
+    </div>
+
+    <aside id="hudFeed">
+      <header id="feedHead">
+        <span id="feedTitle">activity</span>
+        <span id="feedCount">0</span>
+      </header>
+      <ul id="feedList"></ul>
+    </aside>
+
+    <div id="hudLoc">
+      <canvas id="mapCanvas" width="150" height="150"></canvas>
+      <div id="locMeta">
+        <div id="locName">locating</div>
+        <div id="locCoords">--</div>
+        <div id="locAcc">--</div>
+      </div>
+    </div>
+  </div>
+  <div id="focus" aria-hidden="true">
+    <header id="focusHead">
+      <span id="focusTitle">kyara</span>
+      <span id="focusMode">focus</span>
+      <button id="focusResearch" type="button" title="deep research off">research</button>
+    </header>
+    <main id="focusScroll">
+      <div id="focusThread"></div>
+      <div id="focusSpacer"></div>
+    </main>
+    <button id="focusLatest" type="button" aria-label="scroll to latest">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>
+      <span>latest</span>
+    </button>
+    <form id="focusAsk" autocomplete="off">
+      <textarea id="focusSay" rows="1" placeholder="message kyara" spellcheck="false"></textarea>
+      <button id="focusSend" type="submit" aria-label="send">
+        <svg viewBox="0 0 24 24"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+  </div>
+
+  <div id="modeToast" role="status" aria-live="polite"></div>
+
+  <div id="approval" aria-hidden="true" role="dialog" aria-modal="false" aria-labelledby="approvalTool">
+    <div id="approvalCard">
+      <div class="approvalHead">
+        <span id="approvalTool">tool</span>
+        <span id="approvalCount"></span>
+      </div>
+      <p id="approvalDesc"></p>
+      <pre id="approvalArgs"></pre>
+      <div class="approvalActions">
+        <button id="approvalApprove" type="button">Approve</button>
+        <button id="approvalDeny" type="button">Deny</button>
+      </div>
+      <div id="approvalStatus"></div>
+    </div>
+  </div>
+  <script src="js/live2d.bundle.js"></script>
+  <script src="js/kyara.js?v=auto4"></script>
+  <script src="js/hud.js"></script>
+  <script src="js/focus.js?v=auto4"></script>
+  <script src="js/approvals.js"></script>
+</body>
+</html>

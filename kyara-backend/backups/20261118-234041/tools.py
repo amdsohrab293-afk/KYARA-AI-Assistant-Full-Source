@@ -1,0 +1,706 @@
+from __future__ import annotations
+
+import asyncio
+import json
+import subprocess
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Callable
+
+from config import settings
+from approval import broker as approval_broker
+
+PC_SCRIPT = settings.workdir / ".opencode" / "skills" / "pc-control" / "scripts" / "pc.py"
+CLOUD_SCRIPT = settings.workdir / ".opencode" / "skills" / "cloud-drive" / "scripts" / "cloud.py"
+GMAIL_SCRIPT = settings.workdir / ".opencode" / "skills" / "gmail" / "scripts" / "gmail.py"
+TOOL_TIMEOUT = 30.0
+
+READ_ONLY_VERBS = {
+    "doctor",
+    "battery",
+    "volume",
+    "brightness",
+    "ip",
+    "apps",
+    "screenshot",
+    "clipboard",
+    "mic-test",
+    "speaker-test",
+}
+
+SIDE_EFFECT_VERBS = {
+    "app",
+    "web",
+    "youtube",
+    "keys",
+    "type",
+    "browser",
+    "yt",
+    "media",
+    "notify",
+    "say",
+}
+
+
+@dataclass
+class ToolSpec:
+    name: str
+    description: str
+    parameters: dict[str, Any]
+    handler: Callable[[dict[str, Any]], Any]
+    side_effecting: bool = False
+    timeout: float = TOOL_TIMEOUT
+
+    def schema(self) -> dict[str, Any]:
+        return {
+            "type": "function",
+            "function": {
+                "name": self.name,
+                "description": self.description,
+                "parameters": self.parameters,
+            },
+        }
+
+
+@dataclass
+class ToolResult:
+    call_id: str
+    name: str
+    ok: bool
+    content: str
+    error: str = ""
+
+    def as_message(self) -> dict[str, Any]:
+        return {"role": "tool", "tool_call_id": self.call_id, "content": self.content}
+
+
+def _pc(verb: str, args: list[str]) -> dict[str, Any]:
+    if not PC_SCRIPT.is_file():
+        return {"ok": False, "error": f"pc-control script missing at {PC_SCRIPT}"}
+    command = [sys.executable, str(PC_SCRIPT), verb, *args, "--json"]
+    try:
+        completed = subprocess.run(
+            command,
+            capture_output=True,
+            text=True,
+            timeout=TOOL_TIMEOUT,
+            cwd=str(settings.workdir),
+        )
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "error": f"{verb} timed out after {TOOL_TIMEOUT}s"}
+    except OSError as exc:
+        return {"ok": False, "error": f"{verb} could not start: {type(exc).__name__}"}
+    stdout = (completed.stdout or "").strip()
+    if not stdout:
+        return {"ok": False, "error": f"{verb} produced no output (exit {completed.returncode})"}
+    try:
+        return json.loads(stdout)
+    except json.JSONDecodeError:
+        pass
+    for line in reversed(stdout.splitlines()):
+        candidate = line.strip()
+        if not candidate.startswith("{"):
+            continue
+        try:
+            return json.loads(candidate)
+        except json.JSONDecodeError:
+            continue
+    return {"ok": False, "error": f"{verb} returned non-json output"}
+
+
+def _cli(script: Path, verb: str, args: list[str]) -> dict[str, Any]:
+    """Run a skill CLI verb and return its parsed JSON result."""
+    if not script.is_file():
+        return {"ok": False, "error": f"skill script missing at {script}"}
+    command = [sys.executable, str(script), verb, *args, "--json"]
+    try:
+        completed = subprocess.run(
+            command,
+            capture_output=True,
+            text=True,
+            timeout=TOOL_TIMEOUT,
+            cwd=str(settings.workdir),
+        )
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "error": f"{verb} timed out after {TOOL_TIMEOUT}s"}
+    except OSError as exc:
+        return {"ok": False, "error": f"{verb} could not start: {type(exc).__name__}"}
+    stdout = (completed.stdout or "").strip()
+    if not stdout:
+        return {"ok": False, "error": f"{verb} produced no output (exit {completed.returncode})"}
+    try:
+        return json.loads(stdout)
+    except json.JSONDecodeError:
+        pass
+    for line in reversed(stdout.splitlines()):
+        candidate = line.strip()
+        if not candidate.startswith("{"):
+            continue
+        try:
+            return json.loads(candidate)
+        except json.JSONDecodeError:
+            continue
+    return {"ok": False, "error": f"{verb} returned non-json output"}
+
+
+def _str_list(values: Any) -> list[str]:
+    if not isinstance(values, list):
+        return []
+    return [str(item) for item in values]
+
+
+def _handle_pc(verb: str) -> Callable[[dict[str, Any]], Any]:
+    def handler(arguments: dict[str, Any]) -> Any:
+        return _pc(verb, _str_list(arguments.get("args")))
+
+    return handler
+
+
+def _auto(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
+    """Sync bridge: the executor runs handlers in a worker thread."""
+    import asyncio
+
+    import apps_auto
+    import uia
+
+    def text(key: str, default: str = "") -> str:
+        value = arguments.get(key)
+        return default if value is None else str(value)
+
+    def number(key: str, default: float) -> float:
+        try:
+            return float(arguments.get(key, default))
+        except (TypeError, ValueError):
+            return default
+
+    def integer(key: str, default: int) -> int:
+        try:
+            return int(arguments.get(key, default))
+        except (TypeError, ValueError):
+            return default
+
+    verb_args = _str_list(arguments.get("args"))
+    target = verb_args[1] if len(verb_args) > 1 else (verb_args[0] if verb_args else "")
+
+    async def dispatch() -> dict[str, Any]:
+        if name == "pc_win_list":
+            return await uia.windows(integer("limit", 40))
+        if name == "pc_win_focus":
+            return await uia.focus(text("title"), number("timeout", uia.DEFAULT_TIMEOUT))
+        if name == "pc_win_inspect":
+            return await uia.inspect(text("title"), integer("depth", 3), integer("limit", 60))
+        if name == "pc_win_click":
+            kind = text("kind") or None
+            return await uia.click(text("title"), text("name"), kind)
+        if name == "pc_win_type":
+            control = text("name") or None
+            return await uia.type_text(text("title"), text("text"), control)
+        if name == "pc_win_keys":
+            return await uia.keys(text("title"), text("keys"))
+        if name == "pc_win_read":
+            return await uia.read(text("title"), integer("limit", 40))
+        if name == "pc_win_wait":
+            control = text("name") or None
+            return await uia.wait_for(text("title"), control, number("timeout", uia.DEFAULT_TIMEOUT))
+        if name == "pc_explorer":
+            return await uia.explorer_open(target or "downloads")
+        if name == "pc_os_version":
+            return await uia.windows_version()
+        if name == "pc_youtube_play":
+            return await apps_auto.youtube_play(text("query"))
+        if name == "pc_whatsapp_compose":
+            return await apps_auto.whatsapp_compose(text("contact"), text("message"), send=False)
+        if name == "pc_whatsapp_send":
+            return await apps_auto.whatsapp_compose(text("contact"), text("message"), send=True)
+        return {"ok": False, "message": f"unknown automation tool {name}"}
+
+    try:
+        return asyncio.run(dispatch())
+    except Exception as exc:
+        return {"ok": False, "message": f"{type(exc).__name__}: {exc}"}
+
+
+def _build() -> dict[str, ToolSpec]:
+    specs: dict[str, ToolSpec] = {}
+
+    def add(
+        name: str,
+        description: str,
+        verb: str,
+        properties: dict[str, Any] | None = None,
+        required: list[str] | None = None,
+    ) -> None:
+        specs[name] = ToolSpec(
+            name=name,
+            description=description,
+            parameters={
+                "type": "object",
+                "properties": properties or {},
+                "required": required or [],
+                "additionalProperties": False,
+            },
+            handler=_handle_pc(verb),
+            side_effecting=verb in SIDE_EFFECT_VERBS,
+        )
+
+    add("pc_doctor", "Report which PC control features work on this machine.", "doctor")
+    add("pc_battery", "Read battery level and charging state.", "battery")
+    add("pc_volume", "Read the current system volume level.", "volume")
+    add("pc_brightness", "Read the current display brightness.", "brightness")
+    add("pc_ip", "Read local and public IP addresses.", "ip")
+    add("pc_apps", "List installed applications that can be launched.", "apps")
+    add("pc_screenshot", "Capture a screenshot and return its file path.", "screenshot")
+    add("pc_clipboard", "Read the current clipboard text.", "clipboard")
+    add(
+        "pc_open_app",
+        "Open an installed application by name on this PC.",
+        "app",
+        {
+            "args": {
+                "type": "array",
+                "items": {"type": "string"},
+                "description": "Verb arguments, e.g. ['open', 'notepad'].",
+            }
+        },
+        ["args"],
+    )
+    add(
+        "pc_open_url",
+        "Open a website in the default browser.",
+        "web",
+        {
+            "args": {
+                "type": "array",
+                "items": {"type": "string"},
+                "description": "Verb arguments, e.g. ['open', 'https://example.com'].",
+            }
+        },
+        ["args"],
+    )
+    add(
+        "pc_youtube",
+        "Open YouTube or search YouTube for a query.",
+        "youtube",
+        {
+            "args": {
+                "type": "array",
+                "items": {"type": "string"},
+                "description": "Verb arguments, e.g. ['search', 'lofi beats'].",
+            }
+        },
+        ["args"],
+    )
+    add(
+        "pc_media",
+        "Control media playback: play, pause, next, previous.",
+        "media",
+        {
+            "args": {
+                "type": "array",
+                "items": {"type": "string"},
+                "description": "Verb arguments, e.g. ['play'] or ['next'].",
+            }
+        },
+        ["args"],
+    )
+    add(
+        "pc_notify",
+        "Show a desktop notification.",
+        "notify",
+        {
+            "args": {
+                "type": "array",
+                "items": {"type": "string"},
+                "description": "Verb arguments, e.g. ['Kyara', 'Task finished'].",
+            }
+        },
+        ["args"],
+    )
+    def add_cli(
+        name: str,
+        description: str,
+        script: Path,
+        verb: str,
+        side_effecting: bool,
+        properties: dict[str, Any] | None = None,
+        required: list[str] | None = None,
+    ) -> None:
+        specs[name] = ToolSpec(
+            name=name,
+            description=description,
+            parameters={
+                "type": "object",
+                "properties": properties or {},
+                "required": required or [],
+                "additionalProperties": False,
+            },
+            handler=lambda arguments: _cli(script, verb, _str_list(arguments.get("args"))),
+            side_effecting=side_effecting,
+        )
+
+    args_schema = {
+        "args": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Verb arguments passed to the skill CLI.",
+        }
+    }
+
+    add_cli(
+        "cloud_status",
+        "Report cloud-drive readiness: rclone presence, configured remotes and auth state.",
+        CLOUD_SCRIPT,
+        "doctor",
+        False,
+    )
+    add_cli(
+        "cloud_ls",
+        "List files in a cloud-drive remote path.",
+        CLOUD_SCRIPT,
+        "files",
+        False,
+        args_schema,
+        ["args"],
+    )
+    add_cli(
+        "cloud_push",
+        "Upload a local file or folder to a cloud-drive remote.",
+        CLOUD_SCRIPT,
+        "files",
+        True,
+        args_schema,
+        ["args"],
+    )
+    add_cli(
+        "cloud_pull",
+        "Download a file or folder from a cloud-drive remote to local disk.",
+        CLOUD_SCRIPT,
+        "files",
+        True,
+        args_schema,
+        ["args"],
+    )
+    add_cli(
+        "cloud_sheets_export",
+        "Export a Google Sheet to a local file.",
+        CLOUD_SCRIPT,
+        "sheets",
+        True,
+        args_schema,
+        ["args"],
+    )
+    add_cli(
+        "cloud_sheets_upload",
+        "Upload a local file into a Google Sheet.",
+        CLOUD_SCRIPT,
+        "sheets",
+        True,
+        args_schema,
+        ["args"],
+    )
+    add_cli(
+        "cloud_sheets_list",
+        "List the worksheets inside a Google Sheet.",
+        CLOUD_SCRIPT,
+        "sheets",
+        False,
+        args_schema,
+        ["args"],
+    )
+    add_cli(
+        "gmail_list",
+        "List recent Gmail messages in the inbox.",
+        GMAIL_SCRIPT,
+        "messages",
+        False,
+        args_schema,
+        ["args"],
+    )
+    add_cli(
+        "gmail_search",
+        "Search Gmail with a query string.",
+        GMAIL_SCRIPT,
+        "messages",
+        False,
+        args_schema,
+        ["args"],
+    )
+    add_cli(
+        "gmail_read",
+        "Read a single Gmail message by id.",
+        GMAIL_SCRIPT,
+        "messages",
+        False,
+        args_schema,
+        ["args"],
+    )
+    add_cli(
+        "gmail_draft",
+        "Create a Gmail draft without sending it.",
+        GMAIL_SCRIPT,
+        "compose",
+        True,
+        args_schema,
+        ["args"],
+    )
+    add_cli(
+        "gmail_send",
+        "Send an email through Gmail.",
+        GMAIL_SCRIPT,
+        "compose",
+        True,
+        args_schema,
+        ["args"],
+    )
+    def add_auto(
+        name: str,
+        description: str,
+        side_effecting: bool,
+        properties: dict[str, Any] | None = None,
+        required: list[str] | None = None,
+    ) -> None:
+        specs[name] = ToolSpec(
+            name=name,
+            description=description,
+            parameters={
+                "type": "object",
+                "properties": properties or {},
+                "required": required or [],
+                "additionalProperties": False,
+            },
+            handler=lambda arguments: _auto(name, arguments),
+            side_effecting=side_effecting,
+        )
+
+    str_prop = {"type": "string"}
+    add_auto("pc_win_list", "List visible top-level windows with titles and process ids.", False)
+    add_auto(
+        "pc_win_focus",
+        "Bring a window to the foreground by (partial) title.",
+        False,
+        {"title": {**str_prop, "description": "Part of the window title."}},
+        ["title"],
+    )
+    add_auto(
+        "pc_win_inspect",
+        "List named controls inside a window so they can be clicked or typed into.",
+        False,
+        {
+            "title": {**str_prop, "description": "Part of the window title."},
+            "depth": {"type": "integer", "description": "Tree depth, 1-6."},
+            "limit": {"type": "integer", "description": "Maximum controls to return."},
+        },
+        ["title"],
+    )
+    add_auto(
+        "pc_win_click",
+        "Click a named control inside a window.",
+        True,
+        {
+            "title": {**str_prop, "description": "Part of the window title."},
+            "name": {**str_prop, "description": "Control name or label to click."},
+            "kind": {**str_prop, "description": "Optional control type filter, e.g. Button."},
+        },
+        ["title", "name"],
+    )
+    add_auto(
+        "pc_win_type",
+        "Type text into a window, optionally into a named control.",
+        True,
+        {
+            "title": {**str_prop, "description": "Part of the window title."},
+            "text": {**str_prop, "description": "Text to type."},
+            "name": {**str_prop, "description": "Optional control to focus first."},
+        },
+        ["title", "text"],
+    )
+    add_auto(
+        "pc_win_keys",
+        "Send keyboard keys to a window, e.g. {Enter} or ^s.",
+        True,
+        {
+            "title": {**str_prop, "description": "Part of the window title."},
+            "keys": {**str_prop, "description": "Key sequence to send."},
+        },
+        ["title", "keys"],
+    )
+    add_auto(
+        "pc_win_read",
+        "Read visible text from a window.",
+        False,
+        {
+            "title": {**str_prop, "description": "Part of the window title."},
+            "limit": {"type": "integer", "description": "Maximum text nodes."},
+        },
+        ["title"],
+    )
+    add_auto(
+        "pc_win_wait",
+        "Wait until a window, or a named control inside it, appears.",
+        False,
+        {
+            "title": {**str_prop, "description": "Part of the window title."},
+            "name": {**str_prop, "description": "Optional control name to wait for."},
+            "timeout": {"type": "number", "description": "Seconds to wait."},
+        },
+        ["title"],
+    )
+    add_auto(
+        "pc_explorer",
+        "Open a Windows folder such as Downloads, Documents or Desktop, or an absolute path.",
+        False,
+        {"args": {"type": "array", "items": {"type": "string"}, "description": "['open', 'downloads']"}},
+        ["args"],
+    )
+    add_auto("pc_os_version", "Report the Windows version and build.", False)
+    add_auto(
+        "pc_youtube_play",
+        "Search YouTube for a title and start playing the first matching result.",
+        False,
+        {"query": {**str_prop, "description": "Song or video title to play."}},
+        ["query"],
+    )
+    add_auto(
+        "pc_whatsapp_compose",
+        "Open a WhatsApp chat and type a message without sending it.",
+        True,
+        {
+            "contact": {**str_prop, "description": "Contact name to open."},
+            "message": {**str_prop, "description": "Message text to type."},
+        },
+        ["contact", "message"],
+    )
+    add_auto(
+        "pc_whatsapp_send",
+        "Open a WhatsApp chat, type a message and send it.",
+        True,
+        {
+            "contact": {**str_prop, "description": "Contact name to open."},
+            "message": {**str_prop, "description": "Message text to send."},
+        },
+        ["contact", "message"],
+    )
+    return specs
+
+
+REGISTRY: dict[str, ToolSpec] = _build()
+
+
+def specs() -> list[dict[str, Any]]:
+    return [spec.schema() for spec in REGISTRY.values()]
+
+
+def names() -> list[str]:
+    return sorted(REGISTRY)
+
+
+def get(name: str) -> ToolSpec | None:
+    return REGISTRY.get(name)
+
+
+def _validate(spec: ToolSpec, arguments: dict[str, Any]) -> str:
+    schema = spec.parameters
+    properties = schema.get("properties") or {}
+    for key in schema.get("required") or []:
+        if key not in arguments:
+            return f"missing required argument {key!r}"
+    if schema.get("additionalProperties") is False:
+        for key in arguments:
+            if key not in properties:
+                return f"unexpected argument {key!r}"
+    for key, value in arguments.items():
+        rule = properties.get(key) or {}
+        expected = rule.get("type")
+        if expected == "array" and not isinstance(value, list):
+            return f"argument {key!r} must be an array"
+        if expected == "string" and not isinstance(value, str):
+            return f"argument {key!r} must be a string"
+        if expected == "array":
+            items = (rule.get("items") or {}).get("type")
+            if items == "string" and any(not isinstance(item, str) for item in value):
+                return f"argument {key!r} must contain only strings"
+    return ""
+
+
+def parse_arguments(raw: Any) -> tuple[dict[str, Any], str]:
+    if isinstance(raw, dict):
+        return raw, ""
+    if raw is None or raw == "":
+        return {}, ""
+    if not isinstance(raw, str):
+        return {}, "arguments must be a JSON object"
+    try:
+        parsed = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        return {}, f"invalid JSON arguments: {exc.msg}"
+    if not isinstance(parsed, dict):
+        return {}, "arguments must be a JSON object"
+    return parsed, ""
+
+
+async def execute(name: str, arguments: dict[str, Any]) -> ToolResult:
+    spec = REGISTRY.get(name)
+    if spec is None:
+        return ToolResult("", name, False, json.dumps({"ok": False, "error": f"unknown tool {name!r}"}), "unknown tool")
+    problem = _validate(spec, arguments)
+    if problem:
+        return ToolResult("", name, False, json.dumps({"ok": False, "error": problem}), problem)
+    if spec.side_effecting:
+        if not settings.tools_allow_side_effects:
+            message = f"{name} is side-effecting and side effects are disabled; it was not executed"
+            return ToolResult("", name, False, json.dumps({"ok": False, "error": message}), message)
+        token = await approval_broker.request(name, arguments, spec.description)
+        approved = await approval_broker.wait(token)
+        if not approved:
+            message = f"{name} was not approved; the action was cancelled"
+            return ToolResult(
+                "",
+                name,
+                False,
+                json.dumps({"ok": False, "error": message, "approval": "denied_or_timeout"}),
+                message,
+            )
+    try:
+        outcome = await asyncio.wait_for(asyncio.to_thread(spec.handler, arguments), timeout=spec.timeout)
+    except asyncio.TimeoutError:
+        message = f"{name} timed out after {spec.timeout}s"
+        return ToolResult("", name, False, json.dumps({"ok": False, "error": message}), message)
+    except Exception as exc:
+        message = f"{name} raised {type(exc).__name__}"
+        return ToolResult("", name, False, json.dumps({"ok": False, "error": message}), message)
+    ok = bool(outcome.get("ok")) if isinstance(outcome, dict) else True
+    return ToolResult("", name, ok, json.dumps(outcome, ensure_ascii=False, default=str))
+
+
+@dataclass
+class ExecutionState:
+    """Per-logical-request tool execution ledger.
+
+    Guarantees a side-effecting tool runs at most once per request even when a
+    provider fails mid-cycle and the next model replays the same tool call.
+    """
+
+    results: dict[str, ToolResult] = field(default_factory=dict)
+    executed: set[str] = field(default_factory=set)
+    _lock: asyncio.Lock = field(default_factory=asyncio.Lock)
+
+    def key(self, call_id: str, name: str, arguments: dict[str, Any]) -> str:
+        if call_id:
+            return call_id
+        return f"{name}:{json.dumps(arguments, sort_keys=True, default=str)}"
+
+    async def run(self, call_id: str, name: str, arguments: dict[str, Any]) -> ToolResult:
+        key = self.key(call_id, name, arguments)
+        async with self._lock:
+            cached = self.results.get(key)
+            if cached is not None:
+                return cached
+            if key in self.executed:
+                return ToolResult(call_id, name, False, json.dumps({"ok": False, "error": "already executed"}), "already executed")
+            self.executed.add(key)
+        result = await execute(name, arguments)
+        result.call_id = call_id or key
+        async with self._lock:
+            self.results[key] = result
+        return result

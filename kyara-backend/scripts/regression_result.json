@@ -1,0 +1,137 @@
+[
+  {
+    "name": "A-D 429 -> secondary",
+    "pass": true,
+    "detail": "seq=['nvidia/nemotron-3-ultra-550b-a55b', 'minimaxai/minimax-m3.1-flash']"
+  },
+  {
+    "name": "A-D 502 -> secondary",
+    "pass": true,
+    "detail": "seq=['nvidia/nemotron-3-ultra-550b-a55b', 'minimaxai/minimax-m3.1-flash']"
+  },
+  {
+    "name": "A-D 503 -> secondary",
+    "pass": true,
+    "detail": "seq=['nvidia/nemotron-3-ultra-550b-a55b', 'minimaxai/minimax-m3.1-flash']"
+  },
+  {
+    "name": "A-D 504 -> secondary",
+    "pass": true,
+    "detail": "seq=['nvidia/nemotron-3-ultra-550b-a55b', 'minimaxai/minimax-m3.1-flash']"
+  },
+  {
+    "name": "A-D 408 -> secondary",
+    "pass": true,
+    "detail": "seq=['nvidia/nemotron-3-ultra-550b-a55b', 'minimaxai/minimax-m3.1-flash']"
+  },
+  {
+    "name": "A-D 500 -> secondary",
+    "pass": true,
+    "detail": "seq=['nvidia/nemotron-3-ultra-550b-a55b', 'minimaxai/minimax-m3.1-flash']"
+  },
+  {
+    "name": "E read timeout -> secondary",
+    "pass": true,
+    "detail": "seq=['nvidia/nemotron-3-ultra-550b-a55b', 'minimaxai/minimax-m3.1-flash']"
+  },
+  {
+    "name": "E connect error -> secondary",
+    "pass": true,
+    "detail": "seq=['nvidia/nemotron-3-ultra-550b-a55b', 'minimaxai/minimax-m3.1-flash']"
+  },
+  {
+    "name": "F primary+secondary fail -> third",
+    "pass": true,
+    "detail": "seq=['nvidia/nemotron-3-ultra-550b-a55b', 'minimaxai/minimax-m3.1-flash', 'z-ai/glm-5.3-flash']"
+  },
+  {
+    "name": "G all four unavailable -> graceful",
+    "pass": true,
+    "detail": "attempts=8 max=8"
+  },
+  {
+    "name": "H retry-after seconds",
+    "pass": true,
+    "detail": "until=1007.0"
+  },
+  {
+    "name": "H retry-after http-date",
+    "pass": true,
+    "detail": "until=1792567680.0"
+  },
+  {
+    "name": "H reset header ms",
+    "pass": true,
+    "detail": "until=1000.25"
+  },
+  {
+    "name": "I cooldown opens circuit",
+    "pass": true,
+    "detail": "state=OPEN"
+  },
+  {
+    "name": "I sticky continues after recovery",
+    "pass": true,
+    "detail": "last=minimaxai/minimax-m3.1-flash"
+  },
+  {
+    "name": "I recovered model eligible again",
+    "pass": true,
+    "detail": "state=HALF_OPEN available=True"
+  },
+  {
+    "name": "I recovered model chosen when sticky limited",
+    "pass": true,
+    "detail": "last=nvidia/nemotron-3-ultra-550b-a55b third=SECOND OK"
+  },
+  {
+    "name": "J per-model timeouts",
+    "pass": true,
+    "detail": "[30.0, 30.0, 12.0, 12.0]"
+  },
+  {
+    "name": "K concurrent requests",
+    "pass": true,
+    "detail": "6/6"
+  },
+  {
+    "name": "L stream failover before first token",
+    "pass": true,
+    "detail": "text='SECOND'"
+  },
+  {
+    "name": "M stream failure after partial output",
+    "pass": true,
+    "detail": "text='PART' attempts=1"
+  },
+  {
+    "name": "N tool call retry safety",
+    "pass": true,
+    "detail": "executed=['call_1']"
+  },
+  {
+    "name": "O duplicate request protection",
+    "pass": true,
+    "detail": "calls=1"
+  },
+  {
+    "name": "P half-open after cooldown",
+    "pass": true,
+    "detail": "state=HALF_OPEN"
+  },
+  {
+    "name": "P single concurrent probe",
+    "pass": true,
+    "detail": "probes=1 seq=['nvidia/nemotron-3-ultra-550b-a55b', 'minimaxai/minimax-m3.1-flash', 'minimaxai/minimax-m3.1-flash']"
+  },
+  {
+    "name": "Q probe success restores traffic",
+    "pass": true,
+    "detail": "state=RECOVERED failures=0"
+  },
+  {
+    "name": "R probe failure reopens circuit",
+    "pass": true,
+    "detail": "state=OPEN cooldown=29.6"
+  }
+]

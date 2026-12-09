@@ -1,0 +1,34 @@
+{
+ "id": "293c66c4a442",
+ "question": "why is the sky blue?",
+ "mode": "quick",
+ "ts": "2026-11-24T06:54:49",
+ "report": "# Research Report: Why Is the Sky Blue?\n\n## Executive Summary\nThe provided source material does not contain sufficient information to answer the research question \"why is the sky blue?\" The single source provided is a GeeksforGeeks page titled \"Scattering of Light,\" but the excerpt only shows website navigation elements and course listings without any substantive content about light scattering phenomena or atmospheric optics.\n\n## Key Findings\n- **Source coverage**: Only one source was provided ([1])\n- **Content relevance**: The excerpt from source [1] contains no information about why the sky appears blue, Rayleigh scattering, or atmospheric light scattering mechanisms\n- **Information gap**: The research question cannot be answered from the provided materials\n\n## Detailed Analysis\n\n### Source [1] Assessment\nThe provided excerpt from GeeksforGeeks \"Scattering of Light\" page shows only:\n- Website navigation/menu structure\n- Course categories (Physics, Biology, Chemistry, Maths)\n- Class-level notes listings (Class 11, Class 12)\n- Physics topic headings (Mechanics, Kinematics, Wave Theory, Electromagnetic Induction, etc.)\n\nNo explanatory content about light scattering, wavelength-dependent scattering, or atmospheric phenomena appears in the excerpt.\n\n### Missing Information Required\nTo properly answer \"why is the sky blue?\" the following scientific concepts would need to be sourced:\n- Rayleigh scattering theory\n- Wavelength dependence of scattering (1/λ⁴ relationship)\n- Solar spectrum composition\n- Human eye sensitivity curves\n- Atmospheric composition and particle sizes\n\n## Conflicting Evidence and Limitations\n- **Critical limitation**: The single provided source contains zero relevant content for the research question\n- **No conflicting evidence**: Since no relevant claims are made in the source, there are no contradictions to report\n- **Source insufficiency**: One source with no relevant excerpt makes any substantive conclusion impossible\n\n## Conclusion\nBased exclusively on the provided source material, the research question \"why is the sky blue?\" cannot be answered. The source [1] excerpt contains only website structural elements without any scientific explanation of atmospheric light scattering or the blue sky phenomenon. Additional authoritative sources covering Rayleigh scattering and atmospheric optics would be required to address this question.",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Scattering of Light - GeeksforGeeks",
+   "domain": "geeksforgeeks.org",
+   "url": "https://www.geeksforgeeks.org/physics/what-is-scattering-of-light/",
+   "published": "",
+   "verified": true
+  }
+ ],
+ "inaccessible": [
+  "https://en.wikipedia.org/wiki/Rayleigh_scattering",
+  "https://en.wikipedia.org/wiki/Diffuse_sky_radiation",
+  "https://scied.ucar.edu/learning-zone/atmosphere/appearance-sky"
+ ],
+ "searches": 1,
+ "pages": 4,
+ "notes": [
+  {
+   "title": "Scattering of Light - GeeksforGeeks",
+   "url": "https://www.geeksforgeeks.org/physics/what-is-scattering-of-light/",
+   "domain": "geeksforgeeks.org",
+   "excerpt": "Courses Tutorials Practice Jobs Physics Acoustics Kinematics Wave Theory Electromagnetic Induction Biology Chemistry School Resources Maths Notes Class 11 Notes Class 12 Share Your Experiences Mechanics Rest and Motion Force Pressure in Physics Friction Inertia Newton's Laws of Motion Universal Law of Gravitation Gravity in Physics Law of Conservation of Energy Free Body Diagram Inclined Planes Work Done Conservative Forces Energy Frame of Reference Kinematics Kinematics Motion Distance and Displacement Speed and Velocity Acceleration Momentum Equations of Motion: Derivations and Examples Unif",
+   "query": "What physical process causes shorter wavelengths of light to scatter more than longer wavelengths in Earth's atmosphere",
+   "verified": true
+  }
+ ]
+}
